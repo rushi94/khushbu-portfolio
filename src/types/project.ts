@@ -12,4 +12,5 @@ export interface Project extends CaseStudyContent {
   tools: string;
   summary: string;
   artwork: () => ReactNode;
+  thumbnailArtwork?: () => ReactNode;
 }

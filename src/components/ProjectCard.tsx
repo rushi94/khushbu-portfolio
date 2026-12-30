@@ -20,7 +20,9 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
         aria-label={`Open case study: ${project.title}`}
         className="project-artwork-trigger relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#E5E7EB] bg-white mb-4 sm:mb-5 shadow-[0_8px_24px_-16px_rgba(17,24,39,0.12)] transition-shadow duration-500 group-hover:shadow-[0_20px_40px_-18px_rgba(17,24,39,0.2)] cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#93315E] focus-visible:ring-offset-2"
       >
-        <div className="card-zoom w-full h-full">{project.artwork()}</div>
+        <div className="card-zoom w-full h-full">
+          {project.thumbnailArtwork ? project.thumbnailArtwork() : project.artwork()}
+        </div>
       </button>
 
       <div className="flex items-start justify-between gap-3 sm:gap-4">

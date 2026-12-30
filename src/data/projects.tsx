@@ -166,9 +166,9 @@ export const PROJECTS = [
 		id: 'trade-show-inventory-app',
 		title: 'Trade Show Inventory App',
 		category: 'UI/UX',
-		year: '2024',
-		role: 'Product Designer (UI/UX)',
-		tools: 'Figma, Design Systems, Mobile UX',
+		year: '2025',
+		role: 'UX/UI Designer',
+		tools: 'Figma',
 		summary: 'A mobile-first tracking app helping event teams scan, reserve, and monitor booths, banners, and promo assets across trade shows.',
 		objective: 'Eliminate missing booth hardware and spreadsheet drift across concurrent expo schedules.',
 		challenge: 'Teams relied on fragile spreadsheets to manage shipping crates across multiple events, leading to missing hardware and last-minute stress.',
@@ -176,14 +176,28 @@ export const PROJECTS = [
 		outcome: 'Streamlined pre-event packing workflows and gave operations leads instant visibility into asset availability across simultaneous shows.',
 		learnings: 'High-contrast status chips and thumb-zone actions matter most when crews work in dim convention halls.',
 		artwork: () => (
-			<div className="w-full h-full bg-gradient-to-br from-[#18181B] to-[#27272A] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-				<div className="w-32 sm:w-40 max-w-full bg-white rounded-[1.5rem] p-2 shadow-2xl border border-white/10 transition-transform duration-500 ease-out group-hover:-translate-y-1">
-					<div className="w-9 sm:w-10 h-1 bg-zinc-200 rounded-full mx-auto mb-2" />
-					<div className="px-1 space-y-2"><div className="flex items-center justify-between"><span className="text-[9px] font-semibold text-[#111827]">Booth Assets</span><span className="px-1.5 py-0.5 text-[7px] rounded bg-emerald-100 text-emerald-800 font-medium">24 Ready</span></div>
-						<div className="p-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] space-y-1"><div className="h-1.5 w-16 bg-[#111827]/80 rounded" /><div className="h-1 w-10 bg-zinc-300 rounded" /></div>
-						<div className="p-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] space-y-1"><div className="h-1.5 w-20 bg-[#111827]/80 rounded" /><div className="h-1 w-12 bg-[#B45309]/70 rounded" /></div>
-						<div className="h-7 rounded-lg bg-[#111827] flex items-center justify-center"><span className="text-[8px] text-white font-medium tracking-wide">Scan Asset QR</span></div>
-					</div>
+			<img
+				src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.png"
+				alt="Trade show inventory app product interface"
+				className="w-full h-full object-cover object-center"
+			/>
+		),
+		thumbnailArtwork: () => (
+			<div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#152333] via-[#24394A] to-[#111827] p-5 sm:p-7">
+				<img
+					src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.png"
+					alt=""
+					aria-hidden="true"
+					className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
+				/>
+				<div className="absolute -left-10 -top-12 h-40 w-40 rounded-full bg-cyan-300/20 blur-3xl" />
+				<div className="absolute -bottom-14 -right-10 h-44 w-44 rounded-full bg-emerald-300/20 blur-3xl" />
+				<div className="relative h-full w-full -rotate-1 rounded-2xl border border-white/70 bg-white/95 p-2 shadow-[0_24px_55px_-22px_rgba(0,0,0,0.65)] transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-[1.02] sm:p-2.5">
+					<img
+						src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.png"
+						alt="Trade show inventory app interface shown in a floating preview"
+						className="h-full w-full rounded-xl object-contain"
+					/>
 				</div>
 			</div>
 		),
