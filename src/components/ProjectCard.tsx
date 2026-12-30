@@ -47,21 +47,14 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
       </div>
 
       <div className="flex justify-end mt-4 pt-3.5 border-t border-[#E5E7EB]/80">
-        <button
-          type="button"
-          onClick={(event) => {
-            const artworkElement = event.currentTarget
-              .closest('article')
-              ?.querySelector<HTMLElement>('.project-artwork-trigger');
-            onOpen(project, artworkElement ?? event.currentTarget);
-          }}
-          aria-haspopup="dialog"
-          aria-label={`Open case study: ${project.title}`}
-          className="ml-auto inline-flex items-center gap-1 cursor-pointer text-xs font-medium text-[#111827] hover:text-[#93315E] focus-visible:ring-2 focus-visible:ring-[#93315E] focus-visible:ring-offset-2 rounded-md transition-colors"
+        <a
+          href={`/case-studies/${project.id}/`}
+          aria-label={`Read full case study: ${project.title}`}
+          className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[#111827] hover:text-[#93315E] focus-visible:ring-2 focus-visible:ring-[#93315E] focus-visible:ring-offset-2 rounded-md transition-colors"
         >
-          Case study
+          Read case study
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
     </article>
   );

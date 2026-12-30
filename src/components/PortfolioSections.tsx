@@ -201,6 +201,9 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
             <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
               Available for full-time UX/UI roles, brand refreshes, and selective freelance collaborations.
             </p>
+            <p className="mt-3 max-w-2xl text-xs sm:text-sm text-[#71717A] leading-relaxed">
+              Based in Toronto and open to opportunities across the Greater Toronto Area, including Brampton, Mississauga, Scarborough, Markham, Vaughan, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Whitby, and Oshawa, as well as nearby Southern Ontario communities such as Hamilton, Guelph, Kitchener-Waterloo, Barrie, and Peterborough within approximately 150 km. Remote and hybrid collaborations considered.
+            </p>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-3">
             <button
