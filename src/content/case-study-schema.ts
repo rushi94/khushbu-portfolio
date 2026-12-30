@@ -9,12 +9,6 @@ export interface CaseStudyMedia {
   autoplay?: boolean;
 }
 
-export interface CaseStudyContentBlock {
-  type: 'heading' | 'paragraph' | 'quote' | 'callout';
-  text: string;
-  emphasis?: 'normal' | 'accent' | 'bold';
-}
-
 export interface CaseStudyGalleryItem {
   label: string;
   bg: string;
@@ -27,6 +21,5 @@ export interface CaseStudyContent {
   solution: string;
   outcome: string;
   learnings: string;
-  blocks?: CaseStudyContentBlock[];
   gallery: CaseStudyGalleryItem[];
 }

@@ -1,26 +1,15 @@
 import { ArrowRight } from 'lucide-react';
-
-export interface ProjectCardData {
-  id: string;
-  title: string;
-  category: string;
-  year: string;
-  summary: string;
-  artwork: () => React.ReactNode;
-  metrics?: Array<{ direction: string; value: string; label: string }>;
-}
+import type { Project } from '../types/project';
 
 interface ProjectCardProps {
-  project: ProjectCardData;
-  activeFilter: string;
+  project: Project;
   index: number;
-  onOpen: (project: ProjectCardData, artworkElement: HTMLElement) => void;
+  onOpen: (project: Project, artworkElement: HTMLElement) => void;
 }
 
-export default function ProjectCard({ project, activeFilter, index, onOpen }: ProjectCardProps) {
+export default function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   return (
     <article
-      key={`${activeFilter}-${project.id}`}
       style={{ animationDelay: `${index * 60}ms` }}
       className="project-card card-stagger group flex flex-col min-w-0 rounded-2xl"
     >

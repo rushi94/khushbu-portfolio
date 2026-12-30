@@ -1,0 +1,203 @@
+import type { Project } from '../types/project';
+import { Gauge, Layers, Sparkles } from 'lucide-react';
+
+export const PROJECTS = [
+	{
+		id: 'digital-kiosk',
+		title: 'Digital Smart Kiosk',
+		category: 'UI/UX',
+		year: '2025',
+		role: 'Sr. Lead UX/UI Designer',
+		tools: 'Figma, Prototyping, Usability Testing',
+		summary: 'A touch-first self-service ordering and wayfinding kiosk designed to reduce queue times and eliminate checkout friction.',
+		objective: 'Cut average self-serve ordering time and eliminate queue bottlenecks during lunch and dinner rushes.',
+		challenge: 'First-time visitors struggled with dense multi-level menus and small touch targets, causing frequent walk-aways during peak hours.',
+		solution: 'Redesigned the flow around large visual cards, progressive customization steps, clear price anchors, and an accessible bottom-reach action bar.',
+		outcome: 'Cut average ordering time by 38% in usability sessions and achieved a 96% first-attempt task completion rate across all age groups.',
+		learnings: 'Bottom-anchored primary CTAs and upfront modifier counts dramatically lower hesitation for first-time kiosk users.',
+		artwork: () => (
+			<div className="w-full h-full bg-gradient-to-br from-[#F3F0EA] to-[#E6DFD3] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+				<div className="w-36 sm:w-44 lg:w-48 max-w-full bg-[#111827] rounded-[1.5rem] p-2 sm:p-2.5 shadow-[0_24px_50px_-14px_rgba(17,24,39,0.28)] border border-black/10 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+					<div className="bg-[#FAFAFA] rounded-[1.1rem] p-2.5 sm:p-3 space-y-2">
+						<div className="flex items-center justify-between"><span className="h-2 w-11 rounded-full bg-[#B45309]" /><span className="h-2 w-5 rounded-full bg-[#E5E7EB]" /></div>
+						<div className="grid grid-cols-2 gap-2">
+							<div className="aspect-square rounded-lg bg-[#FEF3C7] border border-[#F59E0B]/25 flex flex-col justify-end p-2"><span className="h-1.5 w-8 bg-[#B45309]/70 rounded" /></div>
+							<div className="aspect-square rounded-lg bg-[#E5E7EB] flex flex-col justify-end p-2"><span className="h-1.5 w-8 bg-[#111827]/35 rounded" /></div>
+							<div className="aspect-square rounded-lg bg-[#F4F4F5] flex flex-col justify-end p-2"><span className="h-1.5 w-10 bg-[#111827]/25 rounded" /></div>
+							<div className="aspect-square rounded-lg bg-[#111827] flex flex-col justify-end p-2"><span className="h-1.5 w-8 bg-white/80 rounded" /></div>
+						</div>
+						<div className="h-7 w-full rounded-lg bg-[#111827] flex items-center justify-center"><span className="h-1.5 w-14 rounded-full bg-white/90" /></div>
+					</div>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'Touch-Target Wireframe System', bg: 'from-[#F4F4F5] to-[#E4E4E7]' },
+			{ label: 'High-Contrast Accessibility States', bg: 'from-[#FEF3C7] to-[#FDE68A]' },
+		],
+	},
+	{
+		id: 'grill-house',
+		title: 'Grill House',
+		category: 'Branding',
+		year: '2025',
+		role: 'Brand & Visual Designer',
+		tools: 'Illustrator, InDesign, Photoshop',
+		summary: 'Warm, contemporary restaurant identity spanning logo mark, print menus, packaging systems, and digital social templates.',
+		objective: 'Elevate brand perception and direct-order conversion across physical packaging and digital menus.',
+		challenge: 'The restaurant needed to evolve from a generic takeout spot into a memorable neighborhood dining destination.',
+		solution: 'Created an editorial wordmark paired with terracotta accents, textured kraft packaging graphics, and scannable typographic menu hierarchies.',
+		outcome: 'Launched a cohesive brand across signage, menus, and delivery packaging, helping lift direct online orders and brand recall.',
+		learnings: 'Consistent typography between print menus and mobile order cards builds immediate trust at checkout.',
+		artwork: () => (
+			<div className="w-full h-full bg-gradient-to-br from-[#2C1A12] via-[#3F2317] to-[#1F120C] flex items-center justify-center p-4 sm:p-6 lg:p-8 text-[#FAFAFA]">
+				<div className="w-full max-w-[210px] sm:max-w-[235px] border border-[#D97706]/40 bg-black/20 rounded-sm px-4 py-5 sm:px-6 sm:py-6 text-center shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
+					<div className="text-[8px] sm:text-[9px] tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#F59E0B] mb-2">Est. 2025</div>
+					<div className="text-3xl sm:text-4xl leading-none tracking-tight" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
+						Grill<br /><span className="italic text-[#FBBF24]">House</span>
+					</div>
+					<div className="mt-3 pt-2.5 border-t border-white/15 text-[8px] sm:text-[9px] tracking-[0.2em] uppercase text-white/65">Wood-Fired Kitchen</div>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'Menu Typography & Grid', bg: 'from-[#3F2317] to-[#2C1A12]' },
+			{ label: 'Takeout Packaging Suite', bg: 'from-[#E7E5E4] to-[#D6D3D1]' },
+		],
+	},
+	{
+		id: 'interlink-physiotherapy',
+		title: 'Interlink Physiotherapy Branding',
+		category: 'Branding',
+		year: '2024',
+		role: 'Brand Identity Designer',
+		tools: 'Illustrator, Figma, InDesign',
+		summary: 'Calm, clinical-yet-human visual identity for a multidisciplinary physiotherapy clinic focused on mobility and recovery.',
+		objective: 'Replace a clinical, fragmented look with a reassuring identity system and clearer intake collateral.',
+		challenge: 'Healthcare clinics often feel sterile or intimidating; Interlink wanted to communicate expertise while feeling welcoming and reassuring.',
+		solution: 'Developed a balanced geometric mark symbolizing connected movement, paired with calm slate-indigo tones, clean sans-serif type, and patient guides.',
+		outcome: 'Delivered a full brand guideline book, clinic signage, business stationery, and modular social graphics used across all patient touchpoints.',
+		learnings: 'Pairing clinical clarity with warm accent tokens reduces intake anxiety for first-time patients.',
+		artwork: () => (
+			<div className="w-full h-full bg-gradient-to-br from-[#EEF2FF] to-[#E0E7FF] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+				<div className="w-full max-w-[230px] sm:max-w-[255px] bg-white rounded-xl border border-indigo-100 shadow-[0_20px_40px_-14px_rgba(30,27,75,0.16)] p-4 sm:p-5 space-y-3.5 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+					<div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+						<svg className="w-9 h-9 text-indigo-950 shrink-0" viewBox="0 0 40 40" fill="none"><circle cx="15" cy="20" r="10" stroke="currentColor" strokeWidth="2.5" /><circle cx="25" cy="20" r="10" stroke="#B45309" strokeWidth="2.5" /></svg>
+						<div className="min-w-0"><div className="text-xs sm:text-sm font-semibold tracking-tight text-[#111827] truncate">INTERLINK</div><div className="text-[9px] uppercase tracking-[0.18em] text-[#52525B] truncate">Physiotherapy</div></div>
+					</div>
+					<div className="grid grid-cols-4 gap-1.5 pt-1"><span className="h-5 rounded bg-indigo-950" /><span className="h-5 rounded bg-indigo-200" /><span className="h-5 rounded bg-[#B45309]" /><span className="h-5 rounded bg-[#F4F4F5] border border-[#E5E7EB]" /></div>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'Logo Construction & Clear Space', bg: 'from-[#E0E7FF] to-[#C7D2FE]' },
+			{ label: 'Stationery & Patient Welcome Kit', bg: 'from-[#FAFAFA] to-[#E5E7EB]' },
+		],
+	},
+	{
+		id: 'website-migration-redesign',
+		title: 'Website Migration & Redesign',
+		category: 'Web',
+		year: '2024',
+		role: 'Web & UX Designer',
+		tools: 'Figma, WordPress, Webflow',
+		summary: 'End-to-end architecture audit, visual redesign, and seamless platform migration for a content-heavy corporate website.',
+		objective: 'Consolidate 40+ legacy pages into a faster, maintainable design system without losing search equity.',
+		challenge: 'An outdated legacy site suffered from broken navigation, slow mobile load times, and inconsistent page templates across 40+ URLs.',
+		solution: 'Consolidated the sitemap, designed a modular component library in Figma, preserved SEO equity with redirect mapping, and launched responsive layouts.',
+		outcome: 'Improved mobile usability scores significantly, reduced bounce rates, and empowered the internal marketing team to publish pages independently.',
+		learnings: 'Auditing content hierarchy before visual polish prevents carrying legacy clutter into the new system.',
+		artwork: () => (
+			<div className="w-full h-full bg-gradient-to-br from-[#F4F4F5] to-[#E4E4E7] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+				<div className="w-full max-w-[245px] sm:max-w-[275px] bg-white rounded-xl shadow-[0_20px_40px_-14px_rgba(0,0,0,0.14)] border border-black/5 overflow-hidden transition-transform duration-500 ease-out group-hover:-translate-y-1">
+					<div className="h-5 sm:h-6 bg-[#FAFAFA] border-b border-[#E5E7EB] flex items-center px-3 gap-1.5"><span className="w-2 h-2 rounded-full bg-zinc-300" /><span className="w-2 h-2 rounded-full bg-zinc-300" /><span className="w-2 h-2 rounded-full bg-zinc-300" /></div>
+					<div className="p-4 space-y-3"><div className="flex justify-between items-center"><div className="h-2 w-14 bg-[#111827] rounded" /><div className="flex gap-1.5"><div className="h-1.5 w-7 bg-zinc-200 rounded" /><div className="h-1.5 w-7 bg-zinc-200 rounded" /></div></div><div className="space-y-1.5 py-1"><div className="h-4 w-4/5 bg-[#111827] rounded" /><div className="h-4 w-3/5 bg-[#B45309]/85 rounded" /></div><div className="grid grid-cols-3 gap-2"><div className="h-11 rounded-lg bg-[#F4F4F5] border border-[#E5E7EB]" /><div className="h-11 rounded-lg bg-[#FEF3C7] border border-amber-200/70" /><div className="h-11 rounded-lg bg-[#F4F4F5] border border-[#E5E7EB]" /></div></div>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'Before/After Sitemap Architecture', bg: 'from-[#F4F4F5] to-[#E5E7EB]' },
+			{ label: 'Responsive Component Library', bg: 'from-[#E0E7FF] to-[#F3F4F6]' },
+		],
+	},
+	{
+		id: 'trade-show-inventory-app',
+		title: 'Trade Show Inventory App',
+		category: 'UI/UX',
+		year: '2024',
+		role: 'Product Designer (UI/UX)',
+		tools: 'Figma, Design Systems, Mobile UX',
+		summary: 'A mobile-first tracking app helping event teams scan, reserve, and monitor booths, banners, and promo assets across trade shows.',
+		objective: 'Eliminate missing booth hardware and spreadsheet drift across concurrent expo schedules.',
+		challenge: 'Teams relied on fragile spreadsheets to manage shipping crates across multiple events, leading to missing hardware and last-minute stress.',
+		solution: 'Designed a clean barcode-scan check-in/out workflow, real-time asset status badges, and event calendar views optimized for one-handed use.',
+		outcome: 'Streamlined pre-event packing workflows and gave operations leads instant visibility into asset availability across simultaneous shows.',
+		learnings: 'High-contrast status chips and thumb-zone actions matter most when crews work in dim convention halls.',
+		artwork: () => (
+			<div className="w-full h-full bg-gradient-to-br from-[#18181B] to-[#27272A] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+				<div className="w-32 sm:w-40 max-w-full bg-white rounded-[1.5rem] p-2 shadow-2xl border border-white/10 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+					<div className="w-9 sm:w-10 h-1 bg-zinc-200 rounded-full mx-auto mb-2" />
+					<div className="px-1 space-y-2"><div className="flex items-center justify-between"><span className="text-[9px] font-semibold text-[#111827]">Booth Assets</span><span className="px-1.5 py-0.5 text-[7px] rounded bg-emerald-100 text-emerald-800 font-medium">24 Ready</span></div>
+						<div className="p-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] space-y-1"><div className="h-1.5 w-16 bg-[#111827]/80 rounded" /><div className="h-1 w-10 bg-zinc-300 rounded" /></div>
+						<div className="p-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] space-y-1"><div className="h-1.5 w-20 bg-[#111827]/80 rounded" /><div className="h-1 w-12 bg-[#B45309]/70 rounded" /></div>
+						<div className="h-7 rounded-lg bg-[#111827] flex items-center justify-center"><span className="text-[8px] text-white font-medium tracking-wide">Scan Asset QR</span></div>
+					</div>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'One-Handed Mobile Flow', bg: 'from-[#27272A] to-[#18181B]' },
+			{ label: 'Status Badge Token System', bg: 'from-[#ECFDF5] to-[#D1FAE5]' },
+		],
+	},
+	{
+		id: 'marketing-inventory-app',
+		title: 'Marketing Inventory App',
+		category: 'Web',
+		year: '2023',
+		role: 'UX/UI Designer',
+		tools: 'Figma, Data Visualization, Dashboard UI',
+		summary: 'An internal web dashboard centralizing print collateral, swag requests, vendor approvals, and regional stock alerts.',
+		objective: 'Give regional marketers a single source of truth for print stock and 2-click reorder approvals.',
+		challenge: 'Regional marketing managers had no single source of truth for collateral quantities, causing over-ordering and inconsistent brand assets.',
+		solution: 'Designed a calm, low-clutter SaaS workspace with scannable inventory tables, low-stock threshold alerts, and a 2-click reorder modal.',
+		outcome: 'Reduced duplicate print orders and cut internal asset request turnaround time from days to hours.',
+		learnings: 'Proactive stock thresholds prevent emergency rush-print surcharges far better than post-hoc reports.',
+		artwork: () => (
+			<div className="w-full h-full bg-gradient-to-br from-[#F5F5F4] to-[#E7E5E4] flex items-center justify-center p-4 sm:p-6 lg:p-8">
+				<div className="w-full max-w-[245px] sm:max-w-[275px] bg-white rounded-xl border border-[#E5E7EB] shadow-[0_20px_40px_-14px_rgba(0,0,0,0.12)] p-3.5 sm:p-4 space-y-3 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+					<div className="flex items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2"><div className="h-2 w-20 bg-[#111827] rounded" /><div className="h-4 w-14 rounded-full bg-[#FEF3C7] border border-amber-200/80" /></div>
+					<div className="grid grid-cols-3 gap-2"><div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div className="text-[8px] text-[#52525B]">SKUs</div><div className="text-xs font-semibold text-[#111827]">148</div></div><div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div className="text-[8px] text-[#52525B]">Low</div><div className="text-xs font-semibold text-[#B45309]">09</div></div><div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div className="text-[8px] text-[#52525B]">Queue</div><div className="text-xs font-semibold text-[#111827]">12</div></div></div>
+					<div className="space-y-1.5"><div className="h-2.5 w-full bg-[#F4F4F5] rounded overflow-hidden"><div className="h-full w-3/4 bg-[#111827]" /></div><div className="h-2.5 w-full bg-[#F4F4F5] rounded overflow-hidden"><div className="h-full w-2/5 bg-[#B45309]" /></div></div>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'Table Density & Filter Patterns', bg: 'from-[#FAFAFA] to-[#E7E5E4]' },
+			{ label: 'Low-Stock Reorder Workflow', bg: 'from-[#FEF3C7] to-[#FFEDD5]' },
+		],
+	},
+] satisfies Project[];
+
+export const CATEGORIES = ['All', 'UI/UX', 'Branding', 'Web'] as const;
+export const CONTACT_EMAIL = 'khushbu.patel95@outlook.com';
+export const HERO_INTRODUCTION =
+	'I’m Khushbu Patel, a multidisciplinary UX/UI and graphics designer translating complex workflows into clear digital experiences, brand identities, and high-converting web platforms.';
+
+export const CAPABILITIES = [
+	{
+		icon: Layers,
+		title: 'Product & UX Architecture',
+		description: 'Translating ambiguous workflows, kiosk touchpoints, and internal tools into intuitive user flows and validated prototypes.',
+	},
+	{
+		icon: Sparkles,
+		title: 'Design Systems & Visual Craft',
+		description: 'Building accessible component libraries, editorial typography, and cohesive brand identities that scale cleanly across platforms.',
+	},
+	{
+		icon: Gauge,
+		title: 'Outcome-Driven Execution',
+		description: 'Partnering closely with engineering and stakeholders to ship measurable improvements in speed, clarity, and conversion.',
+	},
+];

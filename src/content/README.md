@@ -1,6 +1,6 @@
 # Case-study content
 
-Case-study text, photos, videos, and captions should be edited in `src/pages/PortfolioPage.tsx` or moved into a dedicated project data file.
+Case-study text and gallery definitions are maintained in `src/data/projects.tsx`. The project list is checked against the shared `Project` and `CaseStudyContent` TypeScript types.
 
 ## Supported gallery media
 
@@ -33,6 +33,4 @@ For a video:
 
 Place media under `public/case-studies/<project-id>/`.
 
-## Styling text
-
-Use short content fields for the existing layout. For custom headings or paragraphs, use `CaseStudyContentBlock` and map its `emphasis` value to your preferred text style.
+The case-study layout currently uses the objective, challenge, solution, outcome, and learnings fields. Gallery media can be supplied explicitly with the `media` object; otherwise the gallery tries the documented numbered filenames automatically.

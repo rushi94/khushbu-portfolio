@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import type { CaseStudyMedia as CaseStudyMediaContent } from '../content/case-study-schema';
 
 interface CaseStudyMediaProps {
   projectId: string;
   slot: number;
   label: string;
   bg: string;
+  media?: CaseStudyMediaContent;
 }
 
-export default function CaseStudyMedia({ projectId, slot, label, bg }: CaseStudyMediaProps) {
+export default function CaseStudyMedia({ projectId, slot, label, bg, media }: CaseStudyMediaProps) {
   const base = `/case-studies/${projectId}`;
   const imageExtensions = ['jpg', 'jpeg', 'png', 'webp'];
   const videoExtensions = ['mp4', 'webm'];
@@ -46,7 +48,32 @@ export default function CaseStudyMedia({ projectId, slot, label, bg }: CaseStudy
   return (
     <figure className="rounded-xl overflow-hidden border border-[#E5E7EB] bg-white">
       <div className={`aspect-[16/10] bg-gradient-to-br ${bg} flex items-center justify-center overflow-hidden`}>
-        {!hasFallback && mediaType !== 'video' && (
+        {!hasFallback && media && media.type === 'image' && (
+          <img
+            src={media.src}
+            alt={media.alt}
+            loading="lazy"
+            className="w-full h-full object-cover"
+            onError={() => setHasFallback(true)}
+          />
+        )}
+
+        {!hasFallback && media && media.type === 'video' && (
+          <video
+            controls
+            preload="metadata"
+            poster={media.poster}
+            autoPlay={media.autoplay}
+            muted={media.autoplay}
+            aria-label={media.alt}
+            className="w-full h-full object-contain bg-[#111827]"
+            onError={() => setHasFallback(true)}
+          >
+            <source src={media.src} />
+          </video>
+        )}
+
+        {!media && !hasFallback && mediaType !== 'video' && (
           <img
             src={imageSrc}
             alt={`${label} — ${projectId.replaceAll('-', ' ')}`}
@@ -56,7 +83,7 @@ export default function CaseStudyMedia({ projectId, slot, label, bg }: CaseStudy
           />
         )}
 
-        {!hasFallback && mediaType === 'video' && (
+        {!media && !hasFallback && mediaType === 'video' && (
           <video
             controls
             preload="metadata"
@@ -79,7 +106,7 @@ export default function CaseStudyMedia({ projectId, slot, label, bg }: CaseStudy
         )}
       </div>
       <figcaption className="px-4 py-3 text-xs text-[#52525B]">
-        {label}
+        {media?.caption ?? label}
       </figcaption>
     </figure>
   );
