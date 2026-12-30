@@ -107,7 +107,7 @@ export default function PortfolioHeader({
                   : 'text-[#52525B] font-medium'
               }`}
             >
-              {label.toLowerCase()}
+              {label}
             </a>
           ))}
         </nav>
