@@ -86,31 +86,54 @@ export const PROJECTS = [
 	},
 	{
 		id: 'interlink-physiotherapy',
-		title: 'Interlink Physiotherapy Branding',
+		title: 'Interlink Physiotherapy',
 		category: 'Branding',
-		year: '2024',
-		role: 'Brand Identity Designer',
-		tools: 'Illustrator, Figma, InDesign',
-		summary: 'Calm, clinical-yet-human visual identity for a multidisciplinary physiotherapy clinic focused on mobility and recovery.',
-		objective: 'Replace a clinical, fragmented look with a reassuring identity system and clearer intake collateral.',
-		challenge: 'Healthcare clinics often feel sterile or intimidating; Interlink wanted to communicate expertise while feeling welcoming and reassuring.',
-		solution: 'Developed a balanced geometric mark symbolizing connected movement, paired with calm slate-indigo tones, clean sans-serif type, and patient guides.',
-		outcome: 'Delivered a full brand guideline book, clinic signage, business stationery, and modular social graphics used across all patient touchpoints.',
-		learnings: 'Pairing clinical clarity with warm accent tokens reduces intake anxiety for first-time patients.',
+		year: '2025',
+		role: 'Brand Designer',
+		tools: 'Illustrator, Photoshop',
+		summary: 'A cohesive, patient-centered healthcare brand identity designed from scratch to build trust and scale across digital and print applications.',
+		objective: 'Design a cohesive brand identity from scratch that builds trust, supports patient engagement, and scales across digital and print applications.',
+		challenge: 'As a new brand, Interlink had no visual system. The identity needed to balance clinical professionalism with a warm, human-friendly tone, scale with the business, and remain consistent across marketing, digital, and clinic materials.',
+		solution: 'Established a clear brand direction using calm, cool colours to communicate trust and care, clean typography and spacing for clarity and structure, and minimal forms with balanced layouts to feel approachable. Applied the visual system across marketing and clinic touchpoints.',
+		outcome: 'Successfully launched a cohesive healthcare brand, established recognition from day one, contributed to a 20% increase in customer awareness, and delivered a scalable system to support future expansion.',
+		learnings: 'Working with Interlink Physiotherapy to build a cohesive brand identity showed how a thoughtful visual system can communicate care, energy, and expertise while capturing the essence of a patient-centered approach to physiotherapy.',
+		detailSections: [
+			{
+				title: 'Brand Direction & Identity Highlights',
+				points: [
+					'Used calm, cool colours to communicate trust and care.',
+					'Applied clean typography and considered spacing to create clarity and structure.',
+					'Used minimal forms and balanced layouts to keep the identity approachable.',
+					'Created a credible, welcoming visual identity that is easy to recognize.',
+				],
+			},
+			{
+				title: 'Brand Applications',
+				points: [
+					'Marketing collateral and promotional materials.',
+					'Social media graphics and templates.',
+					'Clinic signage and printed materials.',
+				],
+			},
+		],
 		artwork: () => (
-			<div className="w-full h-full bg-gradient-to-br from-[#EEF2FF] to-[#E0E7FF] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-				<div className="w-full max-w-[230px] sm:max-w-[255px] bg-white rounded-xl border border-indigo-100 shadow-[0_20px_40px_-14px_rgba(30,27,75,0.16)] p-4 sm:p-5 space-y-3.5 transition-transform duration-500 ease-out group-hover:-translate-y-1">
-					<div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-						<svg className="w-9 h-9 text-indigo-950 shrink-0" viewBox="0 0 40 40" fill="none"><circle cx="15" cy="20" r="10" stroke="currentColor" strokeWidth="2.5" /><circle cx="25" cy="20" r="10" stroke="#B45309" strokeWidth="2.5" /></svg>
-						<div className="min-w-0"><div className="text-xs sm:text-sm font-semibold tracking-tight text-[#111827] truncate">INTERLINK</div><div className="text-[9px] uppercase tracking-[0.18em] text-[#52525B] truncate">Physiotherapy</div></div>
-					</div>
-					<div className="grid grid-cols-4 gap-1.5 pt-1"><span className="h-5 rounded bg-indigo-950" /><span className="h-5 rounded bg-indigo-200" /><span className="h-5 rounded bg-[#B45309]" /><span className="h-5 rounded bg-[#F4F4F5] border border-[#E5E7EB]" /></div>
-				</div>
-			</div>
+			<img
+				src="/case-studies/interlink-physiotherapy/images/interlink-storefront.png"
+				alt="Interlink Physiotherapy storefront branding mockup"
+				className="w-full h-full object-cover object-center"
+			/>
 		),
 		gallery: [
-			{ label: 'Logo Construction & Clear Space', bg: 'from-[#E0E7FF] to-[#C7D2FE]' },
-			{ label: 'Stationery & Patient Welcome Kit', bg: 'from-[#FAFAFA] to-[#E5E7EB]' },
+			{ label: 'Interlink Clinic Storefront', bg: 'from-[#E0E7FF] to-[#C7D2FE]' },
+			{
+				label: 'Brand Identity & Visual System',
+				bg: 'from-[#FAFAFA] to-[#E5E7EB]',
+				media: {
+					type: 'image',
+					src: '/case-studies/interlink-physiotherapy/images/interlink-branding.png',
+					alt: 'Interlink Physiotherapy brand identity and visual system',
+				},
+			},
 		],
 	},
 	{
