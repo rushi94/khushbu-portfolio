@@ -7,13 +7,18 @@ import type { Project } from '../types/project';
 import { CapabilitiesSection, WorkSection, AboutSection, ContactFooter } from '../components/PortfolioSections';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
 
+const HERO_HEADLINE_PREFIX = 'Designing calm, intuitive interfaces for ';
+const HERO_HEADLINE_EMPHASIS = 'real-world';
+const HERO_HEADLINE_SUFFIX = ' products.';
+const HERO_HEADLINE = `${HERO_HEADLINE_PREFIX}${HERO_HEADLINE_EMPHASIS}${HERO_HEADLINE_SUFFIX}`;
+
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalClosing, setIsModalClosing] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [typedIntroduction, setTypedIntroduction] = useState('');
+  const [typedHeadline, setTypedHeadline] = useState('');
   const [introProgress, setIntroProgress] = useState(0);
   const introProgressRef = useRef(0);
   const projectOpenerRef = useRef<HTMLElement | null>(null);
@@ -255,7 +260,7 @@ export default function PortfolioPage() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      setTypedIntroduction(HERO_INTRODUCTION);
+      setTypedHeadline(HERO_HEADLINE);
       return;
     }
 
@@ -263,10 +268,10 @@ export default function PortfolioPage() {
     let typingTimeout: number | undefined;
     const typeNextCharacter = () => {
       characterIndex += 1;
-      const character = HERO_INTRODUCTION[characterIndex - 1];
-      setTypedIntroduction(HERO_INTRODUCTION.slice(0, characterIndex));
+      const character = HERO_HEADLINE[characterIndex - 1];
+      setTypedHeadline(HERO_HEADLINE.slice(0, characterIndex));
 
-      if (characterIndex >= HERO_INTRODUCTION.length) return;
+      if (characterIndex >= HERO_HEADLINE.length) return;
 
       const naturalVariation = 24 + Math.random() * 18;
       const wordPause = character === ' ' ? 12 : 0;
@@ -347,23 +352,34 @@ export default function PortfolioPage() {
         {/* =================================================================== */}
         <section className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24 border-b border-[#E5E7EB]">
           <div className="max-w-3xl xl:max-w-4xl hero-animate">
-            <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#B45309] mb-4 sm:mb-5">
+            <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#B45309] mb-4 sm:mb-5 inline-flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#93315E]" aria-hidden="true" />
               UX/UI &amp; Graphics Designer — Toronto
             </p>
-            <h1 className="font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6">
-              Designing calm, intuitive interfaces for{' '}
-              <em className="italic font-normal text-[#B45309]">real-world</em> products.
-            </h1>
-            <p
-              className="text-sm sm:text-base lg:text-lg text-[#52525B] leading-relaxed max-w-2xl mb-8 sm:mb-10"
-              aria-label={HERO_INTRODUCTION}
+            <h1
+              className="font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
+              aria-label={HERO_HEADLINE}
             >
               <span aria-hidden="true">
-                {typedIntroduction}
-                {typedIntroduction !== HERO_INTRODUCTION && (
+                {typedHeadline.slice(0, HERO_HEADLINE_PREFIX.length)}
+                {typedHeadline.length > HERO_HEADLINE_PREFIX.length && (
+                  <em className="italic font-normal text-[#B45309]">
+                    {typedHeadline.slice(
+                      HERO_HEADLINE_PREFIX.length,
+                      HERO_HEADLINE_PREFIX.length + HERO_HEADLINE_EMPHASIS.length,
+                    )}
+                  </em>
+                )}
+                {typedHeadline.slice(HERO_HEADLINE_PREFIX.length + HERO_HEADLINE_EMPHASIS.length)}
+                {typedHeadline !== HERO_HEADLINE && (
                   <span className="typewriter-caret" aria-hidden="true" />
                 )}
               </span>
+            </h1>
+            <p
+              className="text-sm sm:text-base lg:text-lg text-[#52525B] leading-relaxed max-w-2xl mb-8 sm:mb-10"
+            >
+              {HERO_INTRODUCTION}
             </p>
             <div className="flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
