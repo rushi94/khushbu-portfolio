@@ -62,7 +62,7 @@ export default function CaseStudyModal({
           </h2>
           <p
             id="modal-summary"
-            className="text-sm sm:text-base lg:text-lg text-[#52525B] leading-relaxed max-w-2xl mb-8 sm:mb-10"
+            className="w-full text-sm sm:text-base lg:text-lg text-[#52525B] leading-relaxed mb-8 sm:mb-10"
           >
             {project.summary}
           </p>
@@ -107,6 +107,26 @@ export default function CaseStudyModal({
               <p className="text-sm text-[#52525B] leading-relaxed">{project.outcome}</p>
             </article>
           </div>
+
+          {project.detailSections && (
+            <div className="space-y-8 mb-10 sm:mb-14">
+              {project.detailSections.map((section) => (
+                <section key={section.title} className="space-y-3">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
+                    {section.title}
+                  </h3>
+                  <ul className="space-y-2 text-sm text-[#52525B] leading-relaxed">
+                    {section.points.map((point) => (
+                      <li key={point} className="flex gap-3">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
 
           <div className="rounded-xl bg-white border border-[#E5E7EB] p-5 sm:p-6 mb-10 sm:mb-14 space-y-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">Key Learnings</h3>

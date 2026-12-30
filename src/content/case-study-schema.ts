@@ -15,6 +15,11 @@ export interface CaseStudyGalleryItem {
   media?: CaseStudyMedia;
 }
 
+export interface CaseStudyDetailSection {
+  title: string;
+  points: string[];
+}
+
 export interface CaseStudyContent {
   objective: string;
   challenge: string;
@@ -22,4 +27,5 @@ export interface CaseStudyContent {
   outcome: string;
   learnings: string;
   gallery: CaseStudyGalleryItem[];
+  detailSections?: CaseStudyDetailSection[];
 }

@@ -4,32 +4,51 @@ import { Gauge, Layers, Sparkles } from 'lucide-react';
 export const PROJECTS = [
 	{
 		id: 'digital-kiosk',
-		title: 'Digital Smart Kiosk',
+		title: 'Digital Kiosk',
 		category: 'UI/UX',
-		year: '2025',
-		role: 'Sr. Lead UX/UI Designer',
-		tools: 'Figma, Prototyping, Usability Testing',
-		summary: 'A touch-first self-service ordering and wayfinding kiosk designed to reduce queue times and eliminate checkout friction.',
-		objective: 'Cut average self-serve ordering time and eliminate queue bottlenecks during lunch and dinner rushes.',
-		challenge: 'First-time visitors struggled with dense multi-level menus and small touch targets, causing frequent walk-aways during peak hours.',
-		solution: 'Redesigned the flow around large visual cards, progressive customization steps, clear price anchors, and an accessible bottom-reach action bar.',
-		outcome: 'Cut average ordering time by 38% in usability sessions and achieved a 96% first-attempt task completion rate across all age groups.',
-		learnings: 'Bottom-anchored primary CTAs and upfront modifier counts dramatically lower hesitation for first-time kiosk users.',
+		year: '2024',
+		role: 'Product Designer',
+		tools: 'Figma, Photoshop, Illustrator',
+		summary: 'A high-fidelity touchscreen experience that presents product information, strengthens brand identity, and supports engaging trade show and sales presentations.',
+		objective: 'Design a visually engaging, intuitive, and scalable touchscreen interface that communicates product information, reinforces brand identity, and enhances customer engagement during trade shows and sales presentations.',
+		challenge: 'The interface needed to make product information easy to explore, remain visually consistent with the brand, and support fast-paced sales conversations while staying adaptable for future updates.',
+		solution: 'Created high-fidelity layouts with clear visual hierarchy, consistent brand colours, typography and iconography, and reusable UI components. Balanced marketing storytelling with intuitive touchscreen interactions, refining concepts with marketing and sales stakeholders.',
+		outcome: 'Delivered a polished, brand-consistent digital kiosk interface that supports product engagement at trade shows and demos, strengthens sales conversations through clear visual storytelling, and provides a scalable foundation for future updates.',
+		learnings: 'Reusable components maintained consistency across kiosk screens and reduced future design effort. The final design balanced accessibility, clarity, and brand storytelling in a real-world marketing environment.',
+		detailSections: [
+			{
+				title: 'Visual UI Focus',
+				points: [
+					'Designed high-fidelity UI layouts optimized for large touchscreen displays.',
+					'Applied brand colour systems, typography, and iconography to ensure visual consistency.',
+					'Established a clear visual hierarchy to guide users through product information.',
+					'Created reusable UI components aligned with brand standards.',
+					'Balanced marketing storytelling with usability.',
+				],
+			},
+			{
+				title: 'Accessibility & Design Considerations',
+				points: [
+					'Optimized colour contrast and typography for readability and alignment with WCAG principles.',
+					'Designed large touch targets for ease of interaction across diverse users.',
+					'Maintained consistent spacing and layout structure to reduce cognitive load.',
+				],
+			},
+			{
+				title: 'Collaboration & Process',
+				points: [
+					'Partnered with marketing and sales teams to align design with campaign messaging and product priorities.',
+					'Presented concepts to internal stakeholders and incorporated feedback through iterative design reviews.',
+					'Worked within an agile workflow, refining UI layouts as requirements and timelines evolved.',
+				],
+			},
+		],
 		artwork: () => (
-			<div className="w-full h-full bg-gradient-to-br from-[#F3F0EA] to-[#E6DFD3] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-				<div className="w-36 sm:w-44 lg:w-48 max-w-full bg-[#111827] rounded-[1.5rem] p-2 sm:p-2.5 shadow-[0_24px_50px_-14px_rgba(17,24,39,0.28)] border border-black/10 transition-transform duration-500 ease-out group-hover:-translate-y-1">
-					<div className="bg-[#FAFAFA] rounded-[1.1rem] p-2.5 sm:p-3 space-y-2">
-						<div className="flex items-center justify-between"><span className="h-2 w-11 rounded-full bg-[#B45309]" /><span className="h-2 w-5 rounded-full bg-[#E5E7EB]" /></div>
-						<div className="grid grid-cols-2 gap-2">
-							<div className="aspect-square rounded-lg bg-[#FEF3C7] border border-[#F59E0B]/25 flex flex-col justify-end p-2"><span className="h-1.5 w-8 bg-[#B45309]/70 rounded" /></div>
-							<div className="aspect-square rounded-lg bg-[#E5E7EB] flex flex-col justify-end p-2"><span className="h-1.5 w-8 bg-[#111827]/35 rounded" /></div>
-							<div className="aspect-square rounded-lg bg-[#F4F4F5] flex flex-col justify-end p-2"><span className="h-1.5 w-10 bg-[#111827]/25 rounded" /></div>
-							<div className="aspect-square rounded-lg bg-[#111827] flex flex-col justify-end p-2"><span className="h-1.5 w-8 bg-white/80 rounded" /></div>
-						</div>
-						<div className="h-7 w-full rounded-lg bg-[#111827] flex items-center justify-center"><span className="h-1.5 w-14 rounded-full bg-white/90" /></div>
-					</div>
-				</div>
-			</div>
+			<img
+				src="/case-studies/digital-kiosk/images/digital-kiosk-primary.png"
+				alt="Digital kiosk product and packaging presentation"
+				className="w-full h-full object-cover object-center"
+			/>
 		),
 		gallery: [
 			{ label: 'Touch-Target Wireframe System', bg: 'from-[#F4F4F5] to-[#E4E4E7]' },
