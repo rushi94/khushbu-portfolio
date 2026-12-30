@@ -56,35 +56,6 @@ export const PROJECTS = [
 		],
 	},
 	{
-		id: 'grill-house',
-		title: 'Grill House',
-		category: 'Branding',
-		year: '2025',
-		role: 'Brand & Visual Designer',
-		tools: 'Illustrator, InDesign, Photoshop',
-		summary: 'Warm, contemporary restaurant identity spanning logo mark, print menus, packaging systems, and digital social templates.',
-		objective: 'Elevate brand perception and direct-order conversion across physical packaging and digital menus.',
-		challenge: 'The restaurant needed to evolve from a generic takeout spot into a memorable neighborhood dining destination.',
-		solution: 'Created an editorial wordmark paired with terracotta accents, textured kraft packaging graphics, and scannable typographic menu hierarchies.',
-		outcome: 'Launched a cohesive brand across signage, menus, and delivery packaging, helping lift direct online orders and brand recall.',
-		learnings: 'Consistent typography between print menus and mobile order cards builds immediate trust at checkout.',
-		artwork: () => (
-			<div className="w-full h-full bg-gradient-to-br from-[#2C1A12] via-[#3F2317] to-[#1F120C] flex items-center justify-center p-4 sm:p-6 lg:p-8 text-[#FAFAFA]">
-				<div className="w-full max-w-[210px] sm:max-w-[235px] border border-[#D97706]/40 bg-black/20 rounded-sm px-4 py-5 sm:px-6 sm:py-6 text-center shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
-					<div className="text-[8px] sm:text-[9px] tracking-[0.28em] sm:tracking-[0.32em] uppercase text-[#F59E0B] mb-2">Est. 2025</div>
-					<div className="text-3xl sm:text-4xl leading-none tracking-tight" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
-						Grill<br /><span className="italic text-[#FBBF24]">House</span>
-					</div>
-					<div className="mt-3 pt-2.5 border-t border-white/15 text-[8px] sm:text-[9px] tracking-[0.2em] uppercase text-white/65">Wood-Fired Kitchen</div>
-				</div>
-			</div>
-		),
-		gallery: [
-			{ label: 'Menu Typography & Grid', bg: 'from-[#3F2317] to-[#2C1A12]' },
-			{ label: 'Takeout Packaging Suite', bg: 'from-[#E7E5E4] to-[#D6D3D1]' },
-		],
-	},
-	{
 		id: 'interlink-physiotherapy',
 		title: 'Interlink Physiotherapy',
 		category: 'Branding',
@@ -251,6 +222,61 @@ export const PROJECTS = [
 		gallery: [
 			{ label: 'Table Density & Filter Patterns', bg: 'from-[#FAFAFA] to-[#E7E5E4]' },
 			{ label: 'Low-Stock Reorder Workflow', bg: 'from-[#FEF3C7] to-[#FFEDD5]' },
+		],
+	},
+	{
+		id: 'map-infographic',
+		title: 'Map Infographic',
+		category: 'Branding',
+		year: '2026',
+		role: 'Product Designer',
+		tools: 'Adobe Illustrator',
+		summary: 'A clear, color-coded map infographic showing Van der Graaf client presence across the Food Processing, Mining, and Packaging industries.',
+		objective: 'Clearly show where Van der Graaf (VDG) clients are located across Food Processing, Mining, and Packaging so prospective customers and partners can quickly understand VDG’s reach in each sector.',
+		challenge: 'VDG serves clients across geographically dispersed regions and three distinct industries. Showing all locations on one map without visual clutter, overlapping pins, or confusing labels—while keeping the artwork clean and scalable for print and web—was the core design challenge.',
+		solution: 'Created a clean, color-coded map infographic in Adobe Illustrator using organized vector layers and distinct markers for Food Processing, Mining, and Packaging. Balanced spacing, legends, and typographic hierarchy to keep dense regions readable across formats.',
+		outcome: 'Delivered an easy-to-scan map infographic that communicates VDG client locations across all three industries. The scalable vector asset gives sales and marketing teams a practical visual that builds credibility by showing real-world client presence in each sector.',
+		learnings: 'Keeping the focus on client locations made the data faster to scan. High-contrast sector colors paired with a simple legend separated industries clearly, while organizing regions, markers, and labels into Illustrator layers kept edits and exports efficient.',
+		detailSections: [
+			{
+				title: 'Map Design Principles',
+				points: [
+					'Keep the focus narrow: removing unnecessary decorative details helped visitors scan client locations faster.',
+					'Design for color clarity first: distinct, high-contrast colors and a simple legend separate Food Processing, Mining, and Packaging clients.',
+					'Structure vector layers early: organizing regions, markers, and labels in Illustrator keeps edits and exports fast and accurate.',
+				],
+			},
+		],
+		artwork: () => (
+			<div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#F4F7F5] p-5 text-[#173B35] sm:p-8">
+				<div className="absolute inset-0 opacity-35" aria-hidden="true" style={{ backgroundImage: 'linear-gradient(rgba(23,59,53,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(23,59,53,0.08) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
+				<div className="relative z-10 flex items-start justify-between gap-4">
+					<div>
+						<p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#55776D] sm:text-[10px]">Van der Graaf · Client footprint</p>
+						<h3 className="mt-2 font-editorial text-2xl leading-none tracking-tight sm:text-4xl">Where industry<br />meets place.</h3>
+					</div>
+					<span className="rounded-full border border-[#C8D6CF] bg-white/75 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.16em] text-[#55776D] sm:text-[9px]">Map infographic</span>
+				</div>
+				<div className="relative z-10 mx-auto flex w-full max-w-lg items-center justify-center py-2 sm:py-3" aria-hidden="true">
+					<svg viewBox="0 0 520 210" className="w-full drop-shadow-sm" fill="none">
+						<path d="M35 69l24-20 39-7 21 12 28-3 17 18 28 3 18 15-14 18-25 2-11 17-24 8-7 21-17 4-10-16-22-3-10-18-20-7-10-21-18-5-5-18 18-10z" fill="#DCE8E2" stroke="#AFC5BA" strokeWidth="2" />
+						<path d="M216 58l18-13 27 5 12 13 24 4 12 20-10 15-20 4-8 17-19-2-11-16-17-5-11-18 3-24z" fill="#DCE8E2" stroke="#AFC5BA" strokeWidth="2" />
+						<path d="M329 65l25-12 31 4 20-9 38 10 19 17 28 4 13 17-17 12-24-4-13 14-20-3-14 19-18-6-13-18-22-4-7-15-23-2-10-14-18-1-12-9z" fill="#DCE8E2" stroke="#AFC5BA" strokeWidth="2" />
+						<path d="M274 128l17-7 19 9 9 19-11 25-17 12-13-13-12-28 8-17z" fill="#DCE8E2" stroke="#AFC5BA" strokeWidth="2" />
+						<path d="M130 160l21-8 24 5 14 13-13 10-25-2-21-8v-10z" fill="#DCE8E2" stroke="#AFC5BA" strokeWidth="2" />
+					</svg>
+				</div>
+				<p className="relative z-10 -mt-3 mb-3 text-center text-[8px] text-[#55776D] sm:text-[9px]">Illustrative visual-system preview · not source location data</p>
+				<div className="relative z-10 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#C8D6CF] pt-3 text-[8px] font-medium text-[#46665B] sm:gap-x-6 sm:pt-4 sm:text-[10px]">
+					<span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#93315E]" />Food Processing</span>
+					<span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#147D73]" />Mining</span>
+					<span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#D18435]" />Packaging</span>
+				</div>
+			</div>
+		),
+		gallery: [
+			{ label: 'Industry Color & Legend System', bg: 'from-[#F4F7F5] to-[#DCE8E2]' },
+			{ label: 'Scalable Illustrator Vector Artwork', bg: 'from-[#EFF3F1] to-[#D6E2DC]' },
 		],
 	},
 ] satisfies Project[];
