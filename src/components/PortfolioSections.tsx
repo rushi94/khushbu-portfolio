@@ -159,7 +159,7 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
         </div>
         <div ref={aboutContentRef} className={`scroll-reveal md:col-span-8 space-y-6 text-[#52525B] leading-relaxed ${aboutContentVisible ? 'is-visible' : ''}`}>
           <p className="text-base sm:text-lg text-[#111827]/90">
-            My work bridges human-centered product thinking with sharp graphic craft—whether designing a touch-first kiosk flow, untangling an internal inventory tool, or refreshing a brand&apos;s digital presence.
+            I bring product design and graphic design together. I&apos;ve worked on touch-screen kiosks, internal inventory tools, and brand refreshes, always looking for ways to make things easier to understand and use.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#E5E7EB]">
             <div><h3 className="text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">UX / UI</h3><p className="text-sm">User flows, wireframing, interactive prototypes, design systems, usability testing.</p></div>

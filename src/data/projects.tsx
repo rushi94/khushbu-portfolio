@@ -284,7 +284,7 @@ export const PROJECTS = [
 export const CATEGORIES = ['All', 'UI/UX', 'Branding', 'Web'] as const;
 export const CONTACT_EMAIL = 'khushbu.patel95@outlook.com';
 export const HERO_INTRODUCTION =
-	'I’m Khushbu Patel, a multidisciplinary UX/UI and graphics designer translating complex workflows into clear digital experiences, brand identities, and high-converting web platforms.';
+	'Hello! I’m Khushbu Patel, a multidisciplinary UX/UI and graphics designer creating brand-aligned digital experiences through visual storytelling. Experience across marketing, in-house, and digital teams, with a background in psychology and media studies.';
 
 export const CAPABILITIES = [
 	{
