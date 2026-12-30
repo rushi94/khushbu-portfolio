@@ -220,11 +220,31 @@ export const PROJECTS = [
 		outcome: 'Reduced duplicate print orders and cut internal asset request turnaround time from days to hours.',
 		learnings: 'Proactive stock thresholds prevent emergency rush-print surcharges far better than post-hoc reports.',
 		artwork: () => (
-			<div className="w-full h-full bg-gradient-to-br from-[#F5F5F4] to-[#E7E5E4] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-				<div className="w-full max-w-[245px] sm:max-w-[275px] bg-white rounded-xl border border-[#E5E7EB] shadow-[0_20px_40px_-14px_rgba(0,0,0,0.12)] p-3.5 sm:p-4 space-y-3 transition-transform duration-500 ease-out group-hover:-translate-y-1">
-					<div className="flex items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2"><div className="h-2 w-20 bg-[#111827] rounded" /><div className="h-4 w-14 rounded-full bg-[#FEF3C7] border border-amber-200/80" /></div>
-					<div className="grid grid-cols-3 gap-2"><div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div className="text-[8px] text-[#52525B]">SKUs</div><div className="text-xs font-semibold text-[#111827]">148</div></div><div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div className="text-[8px] text-[#52525B]">Low</div><div className="text-xs font-semibold text-[#B45309]">09</div></div><div className="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div className="text-[8px] text-[#52525B]">Queue</div><div className="text-xs font-semibold text-[#111827]">12</div></div></div>
-					<div className="space-y-1.5"><div className="h-2.5 w-full bg-[#F4F4F5] rounded overflow-hidden"><div className="h-full w-3/4 bg-[#111827]" /></div><div className="h-2.5 w-full bg-[#F4F4F5] rounded overflow-hidden"><div className="h-full w-2/5 bg-[#B45309]" /></div></div>
+			<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F4F1EA] via-[#ECEBE4] to-[#DCE5DD] p-3 sm:p-5 lg:p-7">
+				<img
+					src="/case-studies/marketing-inventory-app/images/marketing-inventory-items.png"
+					alt="Marketing inventory items and branded promotional products"
+					className="h-full w-full rounded-xl object-contain drop-shadow-[0_18px_22px_rgba(31,41,55,0.18)]"
+				/>
+			</div>
+		),
+		thumbnailArtwork: () => (
+			<div className="relative flex h-full w-full items-center overflow-hidden bg-gradient-to-br from-[#DCEAF5] via-[#F8FBFE] to-[#C8DFF0] px-4 py-3 sm:px-6 sm:py-4">
+				<div className="absolute -left-12 -top-16 h-44 w-44 rounded-full bg-[#005296]/15 blur-3xl" />
+				<div className="relative z-10 flex w-[56%] flex-col justify-center pr-2 text-[#111827]">
+					<h4 className="font-editorial text-xl leading-[0.95] tracking-tight sm:text-3xl">
+						Good things,<br />
+						<span className="italic text-[#93315E]">in good</span><br />
+						order.
+					</h4>
+				</div>
+				<div className="relative ml-auto h-[94%] w-[36%] -rotate-2 rounded-xl border border-white bg-white p-1.5 shadow-[0_18px_36px_-20px_rgba(17,24,39,0.32)] transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-[1.03] sm:p-2">
+					<img
+						src="/case-studies/marketing-inventory-app/images/marketing-inventory-items.png"
+						alt=""
+						aria-hidden="true"
+						className="h-full w-full rounded-lg bg-[#FAFAFA] object-contain object-center"
+					/>
 				</div>
 			</div>
 		),
