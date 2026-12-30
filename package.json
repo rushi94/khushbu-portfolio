@@ -3,15 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
-    "prestart": "rm -rf node_modules/.vite/lock",
-    "start": "$HOME/.local/node/bin/node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173",
-    "predev": "rm -rf node_modules/.vite/lock",
-    "dev": "$HOME/.local/node/bin/node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173",
-    "stop": "pids=$(lsof -ti tcp:5173); [ -z \"$pids\" ] || kill $pids",
-    "restart": "npm run stop && npm start",
-    "build": "$HOME/.local/node/bin/node ./node_modules/typescript/bin/tsc -b && $HOME/.local/node/bin/node ./node_modules/vite/bin/vite.js build",
-    "preview": "$HOME/.local/node/bin/node ./node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173 --strictPort",
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
     "generate:case-previews": "node scripts/generate-case-study-previews.mjs"
   },
   "dependencies": {
