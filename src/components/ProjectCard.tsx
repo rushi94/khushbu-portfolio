@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { Project } from '../types/project';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
+import { AppLink } from '../routing/AppRouter';
 
 interface ProjectCardProps {
   project: Project;
@@ -47,14 +48,14 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
       </div>
 
       <div className="flex justify-end mt-4 pt-3.5 border-t border-[#E5E7EB]/80">
-        <a
-          href={`/case-studies/${project.id}/`}
+        <AppLink
+          to={`/case-studies/${project.id}/`}
           aria-label={`Read full case study: ${project.title}`}
           className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-[#111827] hover:text-[#93315E] focus-visible:ring-2 focus-visible:ring-[#93315E] focus-visible:ring-offset-2 rounded-md transition-colors"
         >
           Read case study
           <ArrowRight className="w-3.5 h-3.5" />
-        </a>
+        </AppLink>
       </div>
     </article>
   );

@@ -19,7 +19,7 @@ export default function PortfolioPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [typedHeadline, setTypedHeadline] = useState('');
-  const [introProgress, setIntroProgress] = useState(0);
+  const [introProgress, setIntroProgress] = useState(() => window.location.hash === '#work' ? 1 : 0);
   const introHasCompleted = introProgress >= 1;
   const introProgressRef = useRef(0);
   const projectOpenerRef = useRef<HTMLElement | null>(null);
@@ -180,6 +180,12 @@ export default function PortfolioPage() {
   };
 
   useEffect(() => {
+    if (window.location.hash === '#work') {
+      introProgressRef.current = 1;
+      window.requestAnimationFrame(() => document.getElementById('work')?.scrollIntoView({ behavior: 'instant' }));
+      return;
+    }
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {

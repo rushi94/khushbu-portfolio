@@ -1,11 +1,18 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import PortfolioContainer from './containers/PortfolioContainer';
 import './styles/global.css';
 import './styles/portfolio.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')!;
+const application = (
   <React.StrictMode>
     <PortfolioContainer />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+if (rootElement.dataset.prerendered === 'case-study') {
+  hydrateRoot(rootElement, application);
+} else {
+  createRoot(rootElement).render(application);
+}
