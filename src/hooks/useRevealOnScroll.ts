@@ -25,7 +25,7 @@ export default function useRevealOnScroll<T extends HTMLElement = HTMLElement>()
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0 },
     );
 
     observer.observe(element);

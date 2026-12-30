@@ -10,7 +10,6 @@ import useRevealOnScroll from '../hooks/useRevealOnScroll';
 const HERO_HEADLINE_PREFIX = 'Designing calm, intuitive interfaces for ';
 const HERO_HEADLINE_EMPHASIS = 'real-world';
 const HERO_HEADLINE_SUFFIX = ' products.';
-const HERO_HEADLINE = `${HERO_HEADLINE_PREFIX}${HERO_HEADLINE_EMPHASIS}${HERO_HEADLINE_SUFFIX}`;
 
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -18,7 +17,6 @@ export default function PortfolioPage() {
   const [isModalClosing, setIsModalClosing] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [typedHeadline, setTypedHeadline] = useState('');
   const [introProgress, setIntroProgress] = useState(() => window.location.hash === '#work' ? 1 : 0);
   const introHasCompleted = introProgress >= 1;
   const introProgressRef = useRef(0);
@@ -29,6 +27,8 @@ export default function PortfolioPage() {
   const modalClosingRef = useRef(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
+  const modalTitleRef = useRef<HTMLHeadingElement>(null);
+  const modalProjectIdRef = useRef<string | null>(null);
 
   const [capRef, capVisible] = useRevealOnScroll();
   const [workRef, workVisible] = useRevealOnScroll();
@@ -38,6 +38,7 @@ export default function PortfolioPage() {
     if (activeFilter === 'All') return PROJECTS;
     return PROJECTS.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   const openProject = useCallback((project: Project, artworkElement: HTMLElement) => {
     projectOpenerRef.current = document.activeElement as HTMLElement;
@@ -84,6 +85,7 @@ export default function PortfolioPage() {
     projectArtworkRectRef.current = null;
     shouldAnimateFromArtworkRef.current = false;
     modalAnimationRef.current = null;
+    modalProjectIdRef.current = null;
     projectOpenerRef.current?.focus();
   }, []);
 
@@ -101,7 +103,11 @@ export default function PortfolioPage() {
     const artworkRect = projectArtworkRectRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.requestAnimationFrame(() => modalCloseRef.current?.focus());
+    const focusProjectTitle = modalProjectIdRef.current !== null && modalProjectIdRef.current !== selectedProject.id;
+    modalProjectIdRef.current = selectedProject.id;
+    window.requestAnimationFrame(() => {
+      (focusProjectTitle ? modalTitleRef.current : modalCloseRef.current)?.focus();
+    });
 
     if (modal && artworkRect && shouldAnimateFromArtworkRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       modalAnimationRef.current?.cancel();
@@ -155,29 +161,44 @@ export default function PortfolioPage() {
     };
   }, [selectedProject, closeProject]);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const handleMenuEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileMenuOpen(false);
-    };
-    window.addEventListener('keydown', handleMenuEscape);
-    return () => window.removeEventListener('keydown', handleMenuEscape);
-  }, [mobileMenuOpen]);
-
   const handleCopyEmail = async () => {
+    let copiedSuccessfully = false;
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
+      copiedSuccessfully = true;
     } catch {
+      const previouslyFocusedElement = document.activeElement as HTMLElement | null;
       const input = document.createElement('input');
       input.value = CONTACT_EMAIL;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
       document.body.appendChild(input);
       input.select();
-      document.execCommand('copy');
+      try {
+        copiedSuccessfully = document.execCommand('copy');
+      } catch {
+        copiedSuccessfully = false;
+      }
       document.body.removeChild(input);
+      previouslyFocusedElement?.focus();
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+    setCopied(copiedSuccessfully);
+    if (copiedSuccessfully) window.setTimeout(() => setCopied(false), 2200);
   };
+
+  const dismissIntro = useCallback((focusMain = false) => {
+    introProgressRef.current = 1;
+    setIntroProgress(1);
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    window.scrollTo(0, 0);
+    if (focusMain) {
+      window.requestAnimationFrame(() => {
+        document.getElementById('main-content')?.focus();
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (window.location.hash === '#work') {
@@ -215,6 +236,7 @@ export default function PortfolioPage() {
         document.body.style.overflow = previousBodyOverflow;
         document.documentElement.style.overflow = previousHtmlOverflow;
         window.scrollTo(0, 0);
+        window.requestAnimationFrame(() => document.getElementById('main-content')?.focus());
       }
     };
 
@@ -238,6 +260,15 @@ export default function PortfolioPage() {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (introProgressRef.current >= 1) return;
+      if (event.key === 'Escape') {
+        dismissIntro(true);
+        return;
+      }
+      const target = event.target;
+      const isSpaceTargetInteractive = target instanceof Element && Boolean(target.closest(
+        'button, a[href], input, select, textarea, [role="button"], [contenteditable="true"]',
+      ));
+      if (event.key === ' ' && isSpaceTargetInteractive) return;
       if (['ArrowDown', 'PageDown', ' ', 'End'].includes(event.key)) {
         event.preventDefault();
         updateIntroProgress(window.innerHeight * 0.1);
@@ -261,49 +292,15 @@ export default function PortfolioPage() {
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
-
-  useEffect(() => {
-    if (!introHasCompleted) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      setTypedHeadline(HERO_HEADLINE);
-      return;
-    }
-
-    let characterIndex = 0;
-    let typingTimeout: number | undefined;
-    const typeNextCharacter = () => {
-      characterIndex += 1;
-      const character = HERO_HEADLINE[characterIndex - 1];
-      setTypedHeadline(HERO_HEADLINE.slice(0, characterIndex));
-
-      if (characterIndex >= HERO_HEADLINE.length) return;
-
-      const naturalVariation = 24 + Math.random() * 18;
-      const wordPause = character === ' ' ? 12 : 0;
-      const punctuationPause = character === ',' ? 120 : character === '.' ? 300 : 0;
-      typingTimeout = window.setTimeout(
-        typeNextCharacter,
-        naturalVariation + wordPause + punctuationPause,
-      );
-    };
-    const startDelay = window.setTimeout(typeNextCharacter, 400);
-
-    return () => {
-      window.clearTimeout(startDelay);
-      if (typingTimeout !== undefined) window.clearTimeout(typingTimeout);
-    };
-  }, [introHasCompleted]);
+  }, [dismissIntro]);
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#111827] antialiased selection:bg-[#B45309]/15 selection:text-[#111827] overflow-x-clip">
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" className="skip-link" onClick={(event) => { event.preventDefault(); dismissIntro(true); }}>
         Skip to main content
       </a>
 
+      <div inert={!introHasCompleted}>
       {/* Fonts & Tactile Motion Keyframes */}
       {/* Portfolio presentation styles are loaded from src/styles/portfolio.css. */}
 
@@ -313,7 +310,7 @@ export default function PortfolioPage() {
       <PortfolioHeader
         mobileMenuOpen={mobileMenuOpen}
         onToggleMenu={() => setMobileMenuOpen((previous) => !previous)}
-        onCloseMenu={() => setMobileMenuOpen(false)}
+        onCloseMenu={closeMobileMenu}
       />
 
       <div
@@ -342,13 +339,7 @@ export default function PortfolioPage() {
         <button
           type="button"
           className="logo-intro-scroll"
-          onClick={() => {
-            introProgressRef.current = 1;
-            setIntroProgress(1);
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
-            window.scrollTo(0, 0);
-          }}
+          onClick={() => dismissIntro(true)}
         >
           <span>Scroll to explore</span>
           <ArrowDownRight className="w-4 h-4" />
@@ -365,25 +356,8 @@ export default function PortfolioPage() {
               <span className="h-2 w-2 rounded-full bg-[#93315E]" aria-hidden="true" />
               UX/UI &amp; Graphics Designer — Toronto
             </p>
-            <h1
-              className="max-w-3xl font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
-              aria-label={HERO_HEADLINE}
-            >
-              <span aria-hidden="true">
-                {typedHeadline.slice(0, HERO_HEADLINE_PREFIX.length)}
-                {typedHeadline.length > HERO_HEADLINE_PREFIX.length && (
-                  <em className="italic font-normal text-[#B45309]">
-                    {typedHeadline.slice(
-                      HERO_HEADLINE_PREFIX.length,
-                      HERO_HEADLINE_PREFIX.length + HERO_HEADLINE_EMPHASIS.length,
-                    )}
-                  </em>
-                )}
-                {typedHeadline.slice(HERO_HEADLINE_PREFIX.length + HERO_HEADLINE_EMPHASIS.length)}
-                {typedHeadline !== HERO_HEADLINE && (
-                  <span className="typewriter-caret" aria-hidden="true" />
-                )}
-              </span>
+            <h1 className="max-w-3xl font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6">
+              {HERO_HEADLINE_PREFIX}<em className="italic font-normal text-[#B45309]">{HERO_HEADLINE_EMPHASIS}</em>{HERO_HEADLINE_SUFFIX}
             </h1>
             <p
               className="w-full text-sm sm:text-base lg:text-lg text-[#52525B] leading-relaxed mb-8 sm:mb-10"
@@ -439,10 +413,12 @@ export default function PortfolioPage() {
           isClosing={isModalClosing}
           modalRef={modalRef}
           closeButtonRef={modalCloseRef}
+          titleRef={modalTitleRef}
           onClose={closeProject}
           onNextProject={goToNextProject}
         />
       )}
+      </div>
     </div>
   );
 }

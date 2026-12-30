@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface PortfolioHeaderProps {
@@ -13,6 +13,7 @@ export default function PortfolioHeader({
   onCloseMenu,
 }: PortfolioHeaderProps) {
   const [activeSection, setActiveSection] = useState<string>('');
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleScroll = () => {
     const sections = ['work', 'capabilities', 'about', 'contact'];
@@ -37,6 +38,17 @@ export default function PortfolioHeader({
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleMenuEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      onCloseMenu();
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', handleMenuEscape);
+    return () => window.removeEventListener('keydown', handleMenuEscape);
+  }, [mobileMenuOpen, onCloseMenu]);
+
   const navigationItems = [
     { label: 'Capabilities', hash: '#capabilities' },
     { label: 'Projects', hash: '#work' },
@@ -47,7 +59,7 @@ export default function PortfolioHeader({
   return (
     <header className="sticky top-0 z-40 w-full bg-[#FAFAFA]/90 backdrop-blur-md border-b border-[#E5E7EB]/80">
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#top" className="text-sm sm:text-base font-medium tracking-tight text-[#111827] flex items-center gap-2 shrink-0">
+        <a href="/" aria-label="Khushbu Patel home" className="text-sm sm:text-base font-medium tracking-tight text-[#111827] flex items-center gap-2 shrink-0">
           <img
             src="/assets/khushbu-badhiwala-logo.png"
             alt="Khushbu Patel logo"
@@ -76,6 +88,7 @@ export default function PortfolioHeader({
         </nav>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={onToggleMenu}
           className="md:hidden min-h-11 min-w-11 p-2.5 -mr-2 text-[#111827] hover:text-[#B45309] transition-colors rounded-lg"

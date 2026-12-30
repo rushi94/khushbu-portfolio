@@ -34,11 +34,6 @@
   to { opacity: 0; }
 }
 
-@keyframes caretBlink {
-  0%, 45% { opacity: 1; }
-  46%, 100% { opacity: 0; }
-}
-
 .hero-animate {
   animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -72,16 +67,6 @@
 
 .project-card:hover .card-zoom {
   transform: scale(1.04);
-}
-
-.typewriter-caret {
-  display: inline-block;
-  width: 1.5px;
-  height: 1em;
-  margin-left: 3px;
-  vertical-align: -0.12em;
-  background: #93315e;
-  animation: caretBlink 0.75s steps(1, end) infinite;
 }
 
 .modal-scroll::-webkit-scrollbar {
@@ -175,10 +160,6 @@
   .backdrop-in,
   .backdrop-out {
     animation: none !important;
-  }
-
-  .typewriter-caret {
-    display: none;
   }
 
   .scroll-reveal,

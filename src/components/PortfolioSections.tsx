@@ -22,7 +22,7 @@ export function CapabilitiesSection({ sectionRef, isVisible }: RevealSectionProp
     <section
       id="capabilities"
       ref={sectionRef}
-      className={`max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[#E5E7EB] transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+      className={`scroll-mt-20 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-b border-[#E5E7EB] transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
@@ -77,7 +77,7 @@ export function WorkSection({
     <section
       id="work"
       ref={sectionRef}
-      className={`max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+      className={`scroll-mt-20 max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
@@ -89,7 +89,7 @@ export function WorkSection({
         <div
           ref={filtersRef}
           className={`scroll-reveal flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar ${filtersVisible ? 'is-visible' : ''}`}
-          role="tablist"
+          role="group"
           aria-label="Filter projects by category"
         >
           {CATEGORIES.map((category) => {
@@ -98,21 +98,7 @@ export function WorkSection({
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
-                tabIndex={isActive ? 0 : -1}
-                onKeyDown={(event) => {
-                  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-                  event.preventDefault();
-                  const tabs = Array.from(
-                    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="tab"]') ?? [],
-                  );
-                  const currentIndex = tabs.indexOf(event.currentTarget);
-                  const direction = event.key === 'ArrowRight' ? 1 : -1;
-                  const nextIndex = (currentIndex + direction + tabs.length) % tabs.length;
-                  tabs[nextIndex]?.click();
-                  tabs[nextIndex]?.focus();
-                }}
+                aria-pressed={isActive}
                 onClick={() => onFilterChange(category)}
                 className={`relative shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 border ${
                   isActive
@@ -136,6 +122,9 @@ export function WorkSection({
           />
         ))}
       </div>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        Showing {projects.length} {projects.length === 1 ? 'project' : 'projects'}{activeFilter === 'All' ? '' : ` in ${activeFilter}`}.
+      </p>
     </section>
   );
 }
@@ -148,7 +137,7 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
     <section
       id="about"
       ref={sectionRef}
-      className={`border-t border-[#E5E7EB] bg-white transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+      className={`scroll-mt-20 border-t border-[#E5E7EB] bg-white transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
@@ -171,10 +160,10 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#93315E] hover:underline underline-offset-4"
-            aria-label="Visit Khushbu Patel's LinkedIn profile (opens in a new tab)"
+            aria-label="Let’s connect on LinkedIn (opens in a new tab)"
           >
             Let’s connect on LinkedIn
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight aria-hidden="true" className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
       </div>
@@ -192,7 +181,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
   const [footerMetaRef, footerMetaVisible] = useRevealOnScroll<HTMLDivElement>();
 
   return (
-    <footer id="contact" className="border-t border-[#E5E7EB] bg-[#FAFAFA]">
+    <footer id="contact" className="scroll-mt-20 border-t border-[#E5E7EB] bg-[#FAFAFA]">
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div ref={contactContentRef} className={`scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 pb-12 sm:pb-14 border-b border-[#E5E7EB] ${contactContentVisible ? 'is-visible' : ''}`}>
           <div className="max-w-xl">
@@ -206,18 +195,15 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
             <button
               type="button"
               onClick={onCopyEmail}
+              aria-label={`Copy email: ${CONTACT_EMAIL}`}
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-6 py-3.5 rounded-full bg-[#111827] text-[#FAFAFA] text-xs sm:text-sm font-medium hover:bg-[#374151] transition-colors duration-200 break-all sm:break-normal"
             >
               <Mail className="w-4 h-4 shrink-0" />
               <span>{CONTACT_EMAIL}</span>
               {copied ? <Check className="w-3.5 h-3.5 shrink-0 text-emerald-300" /> : <Copy className="w-3.5 h-3.5 shrink-0 opacity-75 group-hover:opacity-100" />}
             </button>
-            <span
-              className={`text-xs text-[#B45309] font-medium transition-opacity duration-200 ${copied ? 'opacity-100' : 'opacity-0'}`}
-              role="status"
-              aria-live="polite"
-            >
-              Copied to clipboard
+            <span className="text-xs text-[#B45309] font-medium" role="status" aria-live="polite" aria-atomic="true">
+              {copied ? 'Copied to clipboard' : ''}
             </span>
           </div>
         </div>
@@ -230,6 +216,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
             className="hover:text-[#111827] transition-colors inline-flex items-center gap-1.5"
           >
             LinkedIn
+            <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

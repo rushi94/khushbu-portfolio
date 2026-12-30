@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import { useEffect, type RefObject } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
 import type { Project } from '../types/project';
@@ -8,6 +8,7 @@ interface CaseStudyModalProps {
   isClosing: boolean;
   modalRef: RefObject<HTMLDivElement | null>;
   closeButtonRef: RefObject<HTMLButtonElement | null>;
+  titleRef: RefObject<HTMLHeadingElement | null>;
   onClose: () => void;
   onNextProject: () => void;
 }
@@ -17,9 +18,14 @@ export default function CaseStudyModal({
   isClosing,
   modalRef,
   closeButtonRef,
+  titleRef,
   onClose,
   onNextProject,
 }: CaseStudyModalProps) {
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, [project.id, titleRef]);
+
   return (
     <div
       onClick={onClose}
@@ -56,6 +62,8 @@ export default function CaseStudyModal({
         <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-14">
           <h2
             id="modal-title"
+            ref={titleRef}
+            tabIndex={-1}
             className="font-editorial fluid-section-title tracking-tight text-[#111827] mb-3 sm:mb-4"
           >
             {project.title}
