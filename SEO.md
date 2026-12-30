@@ -17,7 +17,7 @@ Set `VITE_SITE_URL` to the canonical public origin, including a trailing slash, 
 ## Content strategy
 
 - Keep the portfolio publicly accessible, fast, mobile-friendly, and crawlable. Avoid accidentally password-protecting it or blocking it in hosting settings.
-- Describe the real location and collaboration area in visible page copy. The portfolio identifies Toronto as the base and naturally names nearby GTA communities; don't publish near-identical city landing pages, which can look like doorway pages and provide little value.
+- Keep location signals concise and accurate in relevant page metadata. The portfolio identifies Toronto and the GTA; avoid long city-name lists, hidden keyword blocks, and near-identical city landing pages, which can look like doorway pages and provide little value.
 - Add real project images with descriptive alt text and keep case-study descriptions specific about the problem, design decisions, tools, and outcomes.
 - Keep case-study content substantive and accurate. Each project now has a stable, shareable URL with its own title, description, canonical URL, and structured data, and project cards link directly to those pages. Check after deployment that the host serves nested `index.html` files at `/case-studies/<project-id>/` rather than rewriting all requests to the homepage.
 - Never add invented client locations, testimonials, metrics, credentials, or keyword-stuffed hidden text.

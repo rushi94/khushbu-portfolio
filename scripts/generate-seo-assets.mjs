@@ -132,10 +132,7 @@ try {
       </article>
       <a class="inline-flex rounded-full bg-[#93315E] px-5 py-3 text-sm font-medium text-white" href="/#work">Back to selected work</a>
     </main>
-    <footer class="border-t border-[#E5E7EB] px-4 py-8 text-center text-sm text-[#71717A]">
-      <p>Khushbu Patel · UX/UI and Graphic Designer · Toronto</p>
-      <p class="mx-auto mt-2 max-w-3xl text-xs leading-relaxed">Open to design opportunities across the Greater Toronto Area, including Brampton, Mississauga, Scarborough, Markham, Vaughan, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Whitby, and Oshawa, as well as nearby Southern Ontario communities such as Hamilton, Guelph, Kitchener-Waterloo, Barrie, and Peterborough within approximately 150 km. Remote and hybrid collaborations considered.</p>
-    </footer>
+    <footer class="border-t border-[#E5E7EB] px-4 py-8 text-center text-sm text-[#71717A]">Khushbu Patel · UX/UI and Graphic Designer · Toronto</footer>
   </body>
 </html>`;
 
