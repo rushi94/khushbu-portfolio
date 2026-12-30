@@ -469,6 +469,7 @@ export default function PortfolioPage() {
     if (!selectedProject) return;
     const currentIndex = PROJECTS.findIndex((p) => p.id === selectedProject.id);
     const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+    if (modalRef.current) modalRef.current.scrollTop = 0;
     setSelectedProject(nextProject);
   }, [selectedProject]);
 
@@ -1163,7 +1164,7 @@ export default function PortfolioPage() {
                 <button
                   type="button"
                   onClick={goToNextProject}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-[#111827] text-[#FAFAFA] text-sm font-medium hover:bg-[#374151] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-[#93315E] text-white text-sm font-medium hover:bg-[#93315E]/90 transition-colors"
                 >
                   Next Project
                   <ArrowRight className="w-4 h-4" />
