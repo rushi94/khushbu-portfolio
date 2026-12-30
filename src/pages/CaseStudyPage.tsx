@@ -30,7 +30,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
           <AppLink to="/#work" className="group inline-flex min-w-0 items-center gap-3" aria-label="Back to Khushbu Patel portfolio">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#93315E] font-editorial text-lg text-white">K</span>
-            <span className="truncate text-sm font-semibold tracking-tight">Khushbu Patel <span className="hidden font-normal text-[#71717A] sm:inline">/ Selected work</span></span>
+            <span className="truncate text-sm font-semibold tracking-tight">Khushbu Patel <span className="hidden font-normal text-[#71717A] sm:inline">/ {project.title}</span></span>
           </AppLink>
           <AppLink to="/#work" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-medium text-[#52525B] transition-colors hover:border-[#93315E] hover:text-[#93315E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93315E]">
             <ArrowLeft className="h-3.5 w-3.5" />
