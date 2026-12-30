@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
-export default function useRevealOnScroll(): [RefObject<HTMLElement | null>, boolean] {
-  const ref = useRef<HTMLElement>(null);
+export default function useRevealOnScroll<T extends HTMLElement = HTMLElement>(): [RefObject<T | null>, boolean] {
+  const ref = useRef<T | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {

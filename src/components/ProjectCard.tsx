@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import type { Project } from '../types/project';
+import useRevealOnScroll from '../hooks/useRevealOnScroll';
 
 interface ProjectCardProps {
   project: Project;
@@ -8,10 +9,13 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
+  const [cardRef, cardVisible] = useRevealOnScroll();
+
   return (
     <article
-      style={{ animationDelay: `${index * 60}ms` }}
-      className="project-card card-stagger group flex flex-col min-w-0 rounded-2xl"
+      ref={cardRef}
+      style={{ transitionDelay: cardVisible ? `${Math.min(index % 2, 1) * 90}ms` : '0ms' }}
+      className={`project-card scroll-reveal group flex flex-col min-w-0 rounded-2xl ${cardVisible ? 'is-visible' : ''}`}
     >
       <button
         type="button"

@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { CAPABILITIES, CATEGORIES, CONTACT_EMAIL } from '../data/projects';
 import type { Project } from '../types/project';
+import useRevealOnScroll from '../hooks/useRevealOnScroll';
 
 interface RevealSectionProps {
   sectionRef: RefObject<HTMLElement | null>;
@@ -30,23 +31,34 @@ export function CapabilitiesSection({ sectionRef, isVisible }: RevealSectionProp
         <h2 className="font-editorial fluid-section-title tracking-tight text-[#111827]">What I bring to product teams</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-        {CAPABILITIES.map(({ icon: Icon, title, description }, index) => (
-          <div
-            key={title}
-            style={{ transitionDelay: `${index * 90}ms` }}
-            className={`rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-7 space-y-4 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(17,24,39,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-            }`}
-          >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#93315E]/10 text-[#93315E] flex items-center justify-center shrink-0">
-              <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.8} aria-hidden="true" />
-            </div>
-            <h3 className="text-base font-semibold tracking-tight text-[#111827]">{title}</h3>
-            <p className="text-sm text-[#52525B] leading-relaxed">{description}</p>
-          </div>
+        {CAPABILITIES.map((capability, index) => (
+          <CapabilityTile key={capability.title} capability={capability} index={index} />
         ))}
       </div>
     </section>
+  );
+}
+
+type Capability = (typeof CAPABILITIES)[number];
+
+function CapabilityTile({ capability, index }: { capability: Capability; index: number }) {
+  const [tileRef, isVisible] = useRevealOnScroll<HTMLDivElement>();
+  const { icon: Icon, title, description } = capability;
+
+  return (
+    <div
+      ref={tileRef}
+      style={{ transitionDelay: isVisible ? `${index * 100}ms` : '0ms' }}
+      className={`rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-7 space-y-4 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(17,24,39,0.1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+      }`}
+    >
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#93315E]/10 text-[#93315E] flex items-center justify-center shrink-0">
+        <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.8} aria-hidden="true" />
+      </div>
+      <h3 className="text-base font-semibold tracking-tight text-[#111827]">{title}</h3>
+      <p className="text-sm text-[#52525B] leading-relaxed">{description}</p>
+    </div>
   );
 }
 
@@ -58,6 +70,9 @@ export function WorkSection({
   projects,
   onOpenProject,
 }: WorkSectionProps) {
+  const [headingRef, headingVisible] = useRevealOnScroll<HTMLDivElement>();
+  const [filtersRef, filtersVisible] = useRevealOnScroll<HTMLDivElement>();
+
   return (
     <section
       id="work"
@@ -67,12 +82,13 @@ export function WorkSection({
       }`}
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-        <div>
+        <div ref={headingRef} className={`scroll-reveal ${headingVisible ? 'is-visible' : ''}`}>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#52525B] mb-2">Selected Case Studies</p>
           <h2 className="font-editorial fluid-section-title tracking-tight text-[#111827]">Featured Projects</h2>
         </div>
         <div
-          className="flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar"
+          ref={filtersRef}
+          className={`scroll-reveal flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar ${filtersVisible ? 'is-visible' : ''}`}
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -125,6 +141,9 @@ export function WorkSection({
 }
 
 export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
+  const [aboutHeadingRef, aboutHeadingVisible] = useRevealOnScroll<HTMLDivElement>();
+  const [aboutContentRef, aboutContentVisible] = useRevealOnScroll<HTMLDivElement>();
+
   return (
     <section
       id="about"
@@ -134,11 +153,11 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
       }`}
     >
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
-        <div className="md:col-span-4">
+        <div ref={aboutHeadingRef} className={`scroll-reveal md:col-span-4 ${aboutHeadingVisible ? 'is-visible' : ''}`}>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#B45309] mb-3">About</p>
           <h2 className="font-editorial text-3xl sm:text-4xl tracking-tight text-[#111827]">Clarity over clutter.</h2>
         </div>
-        <div className="md:col-span-8 space-y-6 text-[#52525B] leading-relaxed">
+        <div ref={aboutContentRef} className={`scroll-reveal md:col-span-8 space-y-6 text-[#52525B] leading-relaxed ${aboutContentVisible ? 'is-visible' : ''}`}>
           <p className="text-base sm:text-lg text-[#111827]/90">
             My work bridges human-centered product thinking with sharp graphic craft—whether designing a touch-first kiosk flow, untangling an internal inventory tool, or refreshing a brand&apos;s digital presence.
           </p>
@@ -169,10 +188,13 @@ interface ContactFooterProps {
 }
 
 export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
+  const [contactContentRef, contactContentVisible] = useRevealOnScroll<HTMLDivElement>();
+  const [footerMetaRef, footerMetaVisible] = useRevealOnScroll<HTMLDivElement>();
+
   return (
     <footer id="contact" className="border-t border-[#E5E7EB] bg-[#FAFAFA]">
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 pb-12 sm:pb-14 border-b border-[#E5E7EB]">
+        <div ref={contactContentRef} className={`scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 pb-12 sm:pb-14 border-b border-[#E5E7EB] ${contactContentVisible ? 'is-visible' : ''}`}>
           <div className="max-w-xl">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#B45309] mb-4">Get in touch</p>
             <h2 className="font-editorial fluid-section-title tracking-tight text-[#111827] mb-4 sm:mb-5">Let’s work together.</h2>
@@ -199,7 +221,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
             </span>
           </div>
         </div>
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#52525B]">
+        <div ref={footerMetaRef} className={`scroll-reveal pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#52525B] ${footerMetaVisible ? 'is-visible' : ''}`}>
           <p>&copy; 2027 Khushbu Patel. All rights reserved.</p>
           <a
             href="https://www.linkedin.com/in/khushbupatel95"
