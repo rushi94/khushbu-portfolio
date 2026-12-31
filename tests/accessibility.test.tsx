@@ -6,16 +6,15 @@ import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import useRevealOnScroll from '../src/hooks/useRevealOnScroll';
 import PortfolioHeader from '../src/components/PortfolioHeader';
-import { ContactFooter, WorkSection } from '../src/components/PortfolioSections';
+import ContactFooter from '../src/components/ContactFooter';
 import CaseStudyMedia from '../src/components/CaseStudyMedia';
-import { resetIntroSeen } from '../src/hooks/introSeen';
 import PortfolioPage from '../src/pages/PortfolioPage';
 import CaseStudyPage from '../src/pages/CaseStudyPage';
 import { AppLink, AppRouter, useAppRouter } from '../src/routing/AppRouter';
-import { PROJECTS, CATEGORIES, CONTACT_EMAIL } from '../src/data/projects';
+import { TAGLINES } from '../src/data/taglines';
+import { PROJECTS, CONTACT_EMAIL } from '../src/data/projects';
 
 beforeEach(() => {
-  resetIntroSeen();
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     value: vi.fn().mockImplementation((query: string) => ({
@@ -96,34 +95,13 @@ describe('accessibility behavior', () => {
     await waitFor(() => expect(document.querySelector('[data-visible]')?.getAttribute('data-visible')).toBe('true'));
   });
 
-  it('uses ordinary pressed buttons for filters and announces the result count', async () => {
-    function FilterHarness() {
-      const [active, setActive] = useState<string>('All');
-      const projects = active === 'All' ? PROJECTS : PROJECTS.filter((project) => project.category === active);
-      return (
-        <AppRouter>
-          <WorkSection
-            sectionRef={{ current: null }}
-            isVisible
-            activeFilter={active}
-            onFilterChange={setActive}
-            projects={projects}
-            onOpenProject={() => undefined}
-          />
-        </AppRouter>
-      );
+  it('lists every project with a case-study link, a quick look and a tagline', () => {
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    for (const project of PROJECTS) {
+      expect(screen.getByRole('link', { name: `Read full case study: ${project.title}` }).getAttribute('href')).toBe(`/case-studies/${project.id}/`);
+      expect(screen.getByRole('button', { name: `Quick look: ${project.title}` })).toBeTruthy();
+      expect(TAGLINES[project.id]).toBeTruthy();
     }
-    const user = userEvent.setup();
-    render(<FilterHarness />);
-
-    const uiUxFilter = screen.getByRole('button', { name: 'UI/UX' });
-    expect(uiUxFilter.getAttribute('aria-pressed')).toBe('false');
-    expect(screen.queryByRole('tab')).toBeNull();
-    await user.click(uiUxFilter);
-    expect(uiUxFilter.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('status').textContent).toContain('projects in UI/UX');
-    expect(screen.getByText('2024').className).not.toContain('/80');
-    expect(screen.getByRole('link', { name: 'Read full case study: Digital Kiosk' }).className).toContain('min-h-11');
   });
 
   it('shows a live copy confirmation and names the email action', async () => {
@@ -146,7 +124,7 @@ describe('accessibility behavior', () => {
       return <PortfolioHeader mobileMenuOpen={open} onToggleMenu={() => setOpen((value) => !value)} onCloseMenu={() => setOpen(false)} />;
     }
     const user = userEvent.setup();
-    render(<HeaderHarness />);
+    render(<AppRouter><HeaderHarness /></AppRouter>);
     expect(screen.getByRole('link', { name: 'Khushbu Patel home' }).getAttribute('href')).toBe('/');
     expect(screen.getByRole('banner').className).toContain('sticky top-0');
     const menuButton = screen.getByRole('button', { name: 'Open menu' });
@@ -158,64 +136,22 @@ describe('accessibility behavior', () => {
     expect(document.activeElement).toBe(menuButton);
   });
 
-  it('lets the skip link and Escape dismiss the logo intro without trapping focus', async () => {
-    const user = userEvent.setup();
+  it('offers a skip link and keeps sections clear of the sticky navigation', () => {
     render(<AppRouter><PortfolioPage /></AppRouter>);
-    const skipLink = screen.getByRole('link', { name: 'Skip to main content' });
-    expect(document.getElementById('capabilities')?.className).toContain('scroll-mt-20');
-    expect(document.getElementById('work')?.className).toContain('scroll-mt-20');
-    expect(document.getElementById('about')?.className).toContain('scroll-mt-20');
-    expect(document.getElementById('contact')?.className).toContain('scroll-mt-20');
-    expect(skipLink.parentElement?.hasAttribute('inert')).toBe(false);
-    const hiddenProjectAction = screen.getByRole('button', { name: 'Preview case study: Digital Kiosk' });
-    expect(hiddenProjectAction.closest('[inert]')?.hasAttribute('inert')).toBe(true);
-    await user.click(skipLink);
-    await waitFor(() => {
-      expect(screen.getByRole('main').hasAttribute('inert')).toBe(false);
-      expect(document.activeElement).toBe(screen.getByRole('main'));
-    });
-
-    // A fresh mount verifies the overlay's Escape dismissal independently.
-    cleanup();
-    render(<AppRouter><PortfolioPage /></AppRouter>);
-    fireEvent.keyDown(window, { key: 'Escape' });
-    await waitFor(() => expect(screen.getByRole('main').hasAttribute('inert')).toBe(false));
+    expect(screen.getByRole('link', { name: 'Skip to main content' }).getAttribute('href')).toBe('#main-content');
+    expect(screen.getByRole('main').id).toBe('main-content');
+    for (const id of ['work', 'capabilities', 'about']) {
+      expect(document.getElementById(id)?.className).toContain('scroll-mt-12');
+    }
+    expect(document.getElementById('contact')).not.toBeNull();
   });
 
-  it('keeps Space activation native for the intro button', async () => {
-    const user = userEvent.setup();
-    render(<AppRouter><PortfolioPage /></AppRouter>);
-    const introButton = screen.getByRole('button', { name: 'Scroll to explore' });
-    // jsdom does not enforce inert, so check for it explicitly.
-    expect(introButton.closest('[inert]')).toBeNull();
-    introButton.focus();
-    await user.keyboard(' ');
-    await waitFor(() => {
-      expect(screen.getByRole('main').hasAttribute('inert')).toBe(false);
-      expect(document.activeElement).toBe(screen.getByRole('main'));
-    });
-  });
-
-  it('plays the intro on each fresh visit, not on in-site returns or section links', () => {
-    render(<AppRouter><PortfolioPage /></AppRouter>);
-    expect(screen.getByRole('main').closest('[inert]')).not.toBeNull();
-    fireEvent.keyDown(window, { key: 'Escape' });
-    cleanup();
-    render(<AppRouter><PortfolioPage /></AppRouter>);
-    expect(screen.getByRole('main').closest('[inert]')).toBeNull();
-
-    // A reload forgets that the intro was seen.
-    cleanup();
-    resetIntroSeen();
-    render(<AppRouter><PortfolioPage /></AppRouter>);
-    expect(screen.getByRole('main').closest('[inert]')).not.toBeNull();
-
-    cleanup();
-    resetIntroSeen();
+  it('scrolls to a linked section when arriving from another page', () => {
     window.history.replaceState({}, '', '/#contact');
-    Element.prototype.scrollIntoView ??= () => undefined;
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
     render(<AppRouter><PortfolioPage /></AppRouter>);
-    expect(screen.getByRole('main').closest('[inert]')).toBeNull();
+    expect(scrollIntoView.mock.instances[0]).toBe(document.getElementById('contact'));
   });
 
   it('hides unfinished galleries and falls back when a video fails', () => {
@@ -229,33 +165,19 @@ describe('accessibility behavior', () => {
     expect(screen.queryByLabelText('Demo video')).toBeNull();
   });
 
-  it('moves focus into the page when keyboard scrolling completes the intro', async () => {
-    render(<AppRouter><PortfolioPage /></AppRouter>);
-    fireEvent.keyDown(window, { key: 'End' });
-    fireEvent.keyDown(window, { key: 'End' });
-    await waitFor(() => {
-      expect(screen.getByRole('main').hasAttribute('inert')).toBe(false);
-      expect(document.activeElement).toBe(screen.getByRole('main'));
-    });
-  });
-
   it('passes automated axe checks on the case-study overlay', async () => {
     const user = userEvent.setup();
     render(<AppRouter><PortfolioPage /></AppRouter>);
-    fireEvent.keyDown(window, { key: 'Escape' });
-    const preview = await screen.findByRole('button', { name: 'Preview case study: Digital Kiosk' });
+    const preview = await screen.findByRole('button', { name: 'Quick look: Digital Kiosk' });
     await user.click(preview);
     const modalResults = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false } } });
     expect(modalResults.violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
-    expect(screen.queryByRole('button', { name: 'Next Project' })).toBeNull();
-    expect(screen.queryByRole('button', { name: /Back to work/ })).toBeNull();
   });
 
   it('expands the overlay into the full case-study page', async () => {
     const user = userEvent.setup();
     render(<AppRouter><PortfolioPage /></AppRouter>);
-    fireEvent.keyDown(window, { key: 'Escape' });
-    await user.click(await screen.findByRole('button', { name: 'Preview case study: Digital Kiosk' }));
+    await user.click(await screen.findByRole('button', { name: 'Quick look: Digital Kiosk' }));
     const expand = screen.getByRole('link', { name: 'Expand to full case study: Digital Kiosk' });
     expect(expand.getAttribute('href')).toBe('/case-studies/digital-kiosk/');
     expect(screen.getByRole('button', { name: 'Close case study' })).toBeTruthy();
@@ -266,7 +188,6 @@ describe('accessibility behavior', () => {
   it('opens the pop-up from the Quick look button and returns focus to it', async () => {
     const user = userEvent.setup();
     render(<AppRouter><PortfolioPage /></AppRouter>);
-    fireEvent.keyDown(window, { key: 'Escape' });
     const quickLook = await screen.findByRole('button', { name: 'Quick look: Digital Kiosk' });
     await user.click(quickLook);
     expect(screen.getByRole('dialog')).toBeTruthy();
@@ -279,14 +200,12 @@ describe('accessibility behavior', () => {
     render(<AppRouter><PortfolioPage /></AppRouter>);
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading.getAttribute('aria-label')).toBeNull();
-    expect(heading.textContent).toContain('Designing calm, intuitive interfaces for real-world products.');
+    expect(heading.textContent).toContain('Complex work.');
   });
 
   it('passes automated axe checks on the interactive portfolio', async () => {
     document.documentElement.lang = 'en';
     render(<AppRouter><PortfolioPage /></AppRouter>);
-    fireEvent.keyDown(window, { key: 'Escape' });
-    await waitFor(() => expect(screen.getByRole('main').hasAttribute('inert')).toBe(false));
     const results = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false } } });
     expect(results.violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
   });

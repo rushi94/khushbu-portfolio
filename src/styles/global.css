@@ -2,7 +2,6 @@
 
 :root {
   --color-accent: #93315e;
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -20,7 +19,6 @@ body {
   min-height: 100vh;
   overflow-wrap: anywhere;
   overflow-x: clip;
-  font-family: var(--font-sans);
 }
 
 #root {
