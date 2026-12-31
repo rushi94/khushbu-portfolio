@@ -203,11 +203,11 @@ export const PROJECTS = [
 			<div className="relative flex h-full w-full items-center overflow-hidden bg-gradient-to-br from-[#DCEAF5] via-[#F8FBFE] to-[#C8DFF0] px-4 py-3 sm:px-6 sm:py-4">
 				<div className="absolute -left-12 -top-16 h-44 w-44 rounded-full bg-[#005296]/15 blur-3xl" />
 				<div className="relative z-10 flex w-[56%] flex-col justify-center pr-2 text-[#111827]">
-					<h4 className="font-editorial text-xl leading-[0.95] tracking-tight sm:text-3xl">
+					<p className="font-editorial text-xl leading-[0.95] tracking-tight sm:text-3xl">
 						Good things,<br />
 						<span className="italic text-[#93315E]">in good</span><br />
 						order.
-					</h4>
+					</p>
 				</div>
 				<div className="relative ml-auto h-[94%] w-[36%] -rotate-2 rounded-xl border border-white bg-white p-1.5 shadow-[0_18px_36px_-20px_rgba(17,24,39,0.32)] transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-[1.03] sm:p-2">
 					<img
@@ -253,7 +253,7 @@ export const PROJECTS = [
 				<div className="relative z-10 flex items-start justify-between gap-4">
 					<div>
 						<p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#55776D] sm:text-[10px]">Van der Graaf · Client footprint</p>
-						<h3 className="mt-2 font-editorial text-2xl leading-none tracking-tight sm:text-4xl">Where industry<br />meets place.</h3>
+						<p className="mt-2 font-editorial text-2xl leading-none tracking-tight sm:text-4xl">Where industry<br />meets place.</p>
 					</div>
 					<span className="rounded-full border border-[#C8D6CF] bg-white/75 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[0.16em] text-[#55776D] sm:text-[9px]">Map infographic</span>
 				</div>

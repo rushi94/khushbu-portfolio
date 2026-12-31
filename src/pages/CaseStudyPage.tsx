@@ -29,7 +29,13 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
       <header className="sticky top-0 z-30 border-b border-[#E5E7EB]/80 bg-[#FAFAFA]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
           <AppLink to="/#work" className="group inline-flex min-w-0 items-center gap-3" aria-label="Back to Khushbu Patel portfolio">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#93315E] font-editorial text-lg text-white">K</span>
+            <img
+              src="/assets/khushbu-badhiwala-logo.png"
+              alt="Khushbu Patel logo"
+              className="h-9 w-9 shrink-0 object-contain rounded-sm"
+              width="36"
+              height="36"
+            />
             <span className="truncate text-sm font-semibold tracking-tight">Khushbu Patel <span className="hidden font-normal text-[#71717A] sm:inline">/ {project.title}</span></span>
           </AppLink>
           <AppLink to="/#work" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-medium text-[#52525B] transition-colors hover:border-[#93315E] hover:text-[#93315E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93315E]">
@@ -53,11 +59,11 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
               <span className="h-1.5 w-1.5 rounded-full bg-[#B45309]" />
               {project.category} <span className="text-[#C4C4C8]">·</span> {project.year} <span className="text-[#C4C4C8]">·</span> Case study
             </p>
-            <h1 className="font-editorial text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.92] tracking-[-0.055em] text-[#111827]">{project.title}</h1>
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#52525B] sm:mt-7 sm:text-xl">{project.summary}</p>
+            <h1 className="heading-1 case-study-page-title fluid-section-title tracking-tight text-[#111827]">{project.title}</h1>
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-[#52525B] sm:mt-7 sm:text-base lg:text-lg">{project.summary}</p>
           </div>
           <div className="hidden border-l border-[#E5E7EB] pl-6 pb-1 lg:block">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93315E]">My contribution</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-[#52525B]">My contribution</p>
             <p className="mt-2 text-sm font-medium text-[#111827]">{project.role}</p>
             <p className="mt-1 text-xs leading-relaxed text-[#71717A]">Designed with {project.tools}</p>
           </div>
@@ -67,25 +73,26 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
 
         <section className="grid gap-8 border-b border-[#E5E7EB] py-8 sm:grid-cols-[minmax(0,1.4fr)_minmax(15rem,0.6fr)] sm:items-start sm:py-10">
           <div>
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93315E]">The brief</p>
-            <h2 className="max-w-3xl font-editorial text-2xl leading-tight tracking-tight sm:text-3xl">{project.objective}</h2>
+            <h2 className="heading-3 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">The brief</h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-[#111827]/90 sm:text-base">{project.objective}</p>
           </div>
           <dl className="grid grid-cols-2 gap-x-5 gap-y-5 sm:border-l sm:border-[#E5E7EB] sm:pl-7">
-            <div><dt className="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">Role</dt><dd className="mt-1.5 text-sm font-medium">{project.role}</dd></div>
-            <div><dt className="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">Year</dt><dd className="mt-1.5 text-sm font-medium">{project.year}</dd></div>
-            <div className="col-span-2"><dt className="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">Tools</dt><dd className="mt-1.5 text-sm font-medium">{project.tools}</dd></div>
+            <div><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Role</dt><dd className="mt-1.5 text-sm font-medium">{project.role}</dd></div>
+            <div><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Year</dt><dd className="mt-1.5 text-sm font-medium">{project.year}</dd></div>
+            <div className="col-span-2"><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Tools</dt><dd className="mt-1.5 text-sm font-medium">{project.tools}</dd></div>
           </dl>
         </section>
 
         <section className="grid gap-8 py-10 sm:grid-cols-3 sm:gap-10 sm:py-14">
           {[
-            { number: '01', title: 'The challenge', content: project.challenge },
-            { number: '02', title: 'The approach', content: project.solution },
-            { number: '03', title: 'The outcome', content: project.outcome },
+            { number: '01', title: 'Challenge', content: project.challenge },
+            { number: '02', title: 'Approach', content: project.solution },
+            { number: '03', title: 'Outcome', content: project.outcome },
           ].map((item) => (
             <article key={item.number} className="border-t border-[#D8D8DC] pt-4">
-              <p className="mb-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93315E]"><span>{item.number}</span><span className="h-px w-6 bg-[#D8D8DC]" /></p>
-              <h2 className="mb-3 font-editorial text-2xl tracking-tight">{item.title}</h2>
+              <h2 className="heading-3 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">
+                {item.number} <span aria-hidden="true">—</span> {item.title}
+              </h2>
               <p className="text-sm leading-relaxed text-[#52525B]">{item.content}</p>
             </article>
           ))}
@@ -94,13 +101,12 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
         {project.detailSections && (
           <section className="grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
             <div>
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93315E]">Design notes</p>
-              <h2 className="font-editorial text-3xl tracking-tight">Details that make it work.</h2>
+              <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Design notes</h2>
             </div>
             <div className="grid gap-8 md:grid-cols-2">
               {project.detailSections.map((section) => (
                 <article key={section.title}>
-                  <h3 className="mb-4 text-sm font-semibold">{section.title}</h3>
+                  <h3 className="heading-3 mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">{section.title}</h3>
                   <ul className="space-y-3">
                     {section.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-relaxed text-[#52525B]"><span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />{point}</li>)}
                   </ul>
@@ -112,8 +118,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
 
         <section className="grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
           <div>
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93315E]">Behind the screens</p>
-            <h2 className="font-editorial text-3xl tracking-tight">Process &amp; craft.</h2>
+            <h2 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {project.gallery.map((item, index) => (
@@ -124,20 +129,19 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
 
         <section className="grid gap-8 rounded-[1.5rem] border border-[#E5E7EB] bg-white p-6 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:p-9">
           <div>
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#93315E]">Reflection</p>
-            <h2 className="font-editorial text-3xl tracking-tight">What I learned.</h2>
+            <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Key Learnings</h2>
           </div>
-          <p className="max-w-3xl self-center text-sm leading-relaxed text-[#52525B] sm:text-base">{project.learnings}</p>
+          <p className="max-w-3xl self-center text-sm leading-relaxed text-[#52525B]">{project.learnings}</p>
         </section>
 
-        <nav aria-label="Other case studies" className="mt-10 grid overflow-hidden rounded-[1.5rem] border border-[#E5E7EB] bg-[#F4F1EA] sm:mt-14 sm:grid-cols-2">
-          <AppLink to={`/case-studies/${previousProject.id}/`} className="group border-b border-[#E5E7EB] p-5 transition-colors hover:bg-white sm:border-b-0 sm:border-r sm:p-7">
-            <span className="mb-6 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#71717A]"><ArrowLeft className="h-3.5 w-3.5" />Previous project</span>
-            <span className="block font-editorial text-2xl tracking-tight transition-colors group-hover:text-[#93315E]">{previousProject.title}</span>
+        <nav aria-label="Other case studies" className="mt-10 grid overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F4F1EA] sm:mt-14 sm:grid-cols-2">
+          <AppLink to={`/case-studies/${previousProject.id}/`} className="group flex min-h-[6.75rem] flex-col justify-between border-b border-[#E5E7EB] p-4 transition-colors hover:bg-white sm:min-h-[7.5rem] sm:border-b-0 sm:border-r sm:p-5">
+            <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#71717A]"><ArrowLeft className="h-3 w-3" />Previous project</span>
+            <span className="mt-3 block font-editorial text-lg leading-tight tracking-tight transition-colors group-hover:text-[#93315E] sm:text-xl">{previousProject.title}</span>
           </AppLink>
-          <AppLink to={`/case-studies/${nextProject.id}/`} className="group p-5 text-left transition-colors hover:bg-white sm:p-7 sm:text-right">
-            <span className="mb-6 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#71717A] sm:justify-end">Next project<ArrowRight className="h-3.5 w-3.5" /></span>
-            <span className="block font-editorial text-2xl tracking-tight transition-colors group-hover:text-[#93315E]">{nextProject.title}</span>
+          <AppLink to={`/case-studies/${nextProject.id}/`} className="group flex min-h-[6.75rem] flex-col justify-between p-4 text-left transition-colors hover:bg-white sm:min-h-[7.5rem] sm:p-5 sm:text-right">
+            <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#71717A] sm:justify-end">Next project<ArrowRight className="h-3 w-3" /></span>
+            <span className="mt-3 block font-editorial text-lg leading-tight tracking-tight transition-colors group-hover:text-[#93315E] sm:text-xl">{nextProject.title}</span>
           </AppLink>
         </nav>
 

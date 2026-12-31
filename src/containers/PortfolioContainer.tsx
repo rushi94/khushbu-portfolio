@@ -78,7 +78,7 @@ function RoutedPortfolio() {
   if (pathname !== '/') {
     return (
       <main className="grid min-h-screen place-items-center bg-[#FAFAFA] px-6 text-center text-[#111827]">
-        <div><p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#93315E]">Page not found</p><h1 className="font-editorial text-4xl">This project has moved.</h1><AppLink to="/" className="mt-6 inline-flex rounded-full bg-[#93315E] px-5 py-3 text-sm font-medium text-white">Return to portfolio</AppLink></div>
+        <div><p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#93315E]">Page not found</p><h1 className="heading-1 font-editorial text-4xl">This project has moved.</h1><AppLink to="/" className="mt-6 inline-flex rounded-full bg-[#93315E] px-5 py-3 text-sm font-medium text-white">Return to portfolio</AppLink></div>
       </main>
     );
   }

@@ -392,7 +392,7 @@ export default function PortfolioPage() {
               UX/UI &amp; Graphics Designer — Toronto
             </p>
             <h1
-              className="max-w-3xl font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
+              className="heading-1 max-w-3xl font-display fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
             >
               <span className="sr-only">{HERO_HEADLINE}</span>
               <span aria-hidden="true">

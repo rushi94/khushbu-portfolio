@@ -32,7 +32,7 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
 
       <div className="flex items-start justify-between gap-3 sm:gap-4">
         <div className="min-w-0">
-          <h3 className="text-base sm:text-xl font-medium tracking-tight text-[#111827] group-hover:text-[#B45309] transition-colors">
+          <h3 className="heading-3 text-base sm:text-xl font-medium tracking-tight text-[#111827] group-hover:text-[#B45309] transition-colors">
             {project.title}
           </h3>
           <p className="text-xs sm:text-sm text-[#52525B] mt-1 line-clamp-2">

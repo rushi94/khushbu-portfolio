@@ -64,7 +64,7 @@ export default function CaseStudyModal({
             id="modal-title"
             ref={titleRef}
             tabIndex={-1}
-            className="font-editorial fluid-section-title tracking-tight text-[#111827] mb-3 sm:mb-4"
+            className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827] mb-3 sm:mb-4"
           >
             {project.title}
           </h2>
@@ -95,7 +95,7 @@ export default function CaseStudyModal({
           </div>
 
           <div className="mb-8 sm:mb-10 space-y-2.5">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">Objective</h3>
+            <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">Objective</h3>
             <p className="text-sm sm:text-base text-[#111827]/90 leading-relaxed max-w-3xl">
               {project.objective}
             </p>
@@ -103,15 +103,15 @@ export default function CaseStudyModal({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-14">
             <article className="space-y-2.5">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">01 — Challenge</h3>
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">01 — Challenge</h3>
               <p className="text-sm text-[#52525B] leading-relaxed">{project.challenge}</p>
             </article>
             <article className="space-y-2.5">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">02 — Solution</h3>
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">02 — Solution</h3>
               <p className="text-sm text-[#52525B] leading-relaxed">{project.solution}</p>
             </article>
             <article className="space-y-2.5">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">03 — Outcome</h3>
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">03 — Outcome</h3>
               <p className="text-sm text-[#52525B] leading-relaxed">{project.outcome}</p>
             </article>
           </div>
@@ -120,7 +120,7 @@ export default function CaseStudyModal({
             <div className="space-y-8 mb-10 sm:mb-14">
               {project.detailSections.map((section) => (
                 <section key={section.title} className="space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
+                  <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">
                     {section.title}
                   </h3>
                   <ul className="space-y-2 text-sm text-[#52525B] leading-relaxed">
@@ -137,12 +137,12 @@ export default function CaseStudyModal({
           )}
 
           <div className="rounded-xl bg-white border border-[#E5E7EB] p-5 sm:p-6 mb-10 sm:mb-14 space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">Key Learnings</h3>
+            <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#B45309]">Key Learnings</h3>
             <p className="text-sm text-[#52525B] leading-relaxed">{project.learnings}</p>
           </div>
 
           <div className="space-y-5 sm:space-y-6 mb-10 sm:mb-14">
-            <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h3>
+            <h3 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {project.gallery.map((item, index) => (
                 <CaseStudyMedia

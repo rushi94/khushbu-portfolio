@@ -28,7 +28,7 @@ export function CapabilitiesSection({ sectionRef, isVisible }: RevealSectionProp
     >
       <div className="mb-10 sm:mb-12">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#52525B] mb-2">Capabilities</p>
-        <h2 className="font-editorial fluid-section-title tracking-tight text-[#111827]">What I bring to product teams</h2>
+        <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827]">What I bring to product teams</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
         {CAPABILITIES.map((capability, index) => (
@@ -56,7 +56,7 @@ function CapabilityTile({ capability, index }: { capability: Capability; index: 
       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#93315E]/10 text-[#93315E] flex items-center justify-center shrink-0">
         <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.8} aria-hidden="true" />
       </div>
-      <h3 className="text-base font-semibold tracking-tight text-[#111827]">{title}</h3>
+      <h3 className="heading-3 text-base font-semibold tracking-tight text-[#111827]">{title}</h3>
       <p className="text-sm text-[#52525B] leading-relaxed">{description}</p>
     </div>
   );
@@ -84,11 +84,11 @@ export function WorkSection({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
         <div ref={headingRef} className={`scroll-reveal ${headingVisible ? 'is-visible' : ''}`}>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#52525B] mb-2">Selected Case Studies</p>
-          <h2 className="font-editorial fluid-section-title tracking-tight text-[#111827]">Featured Projects</h2>
+          <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827]">Featured Projects</h2>
         </div>
         <div
           ref={filtersRef}
-          className={`scroll-reveal flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar ${filtersVisible ? 'is-visible' : ''}`}
+          className={`scroll-reveal flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 no-scrollbar ${filtersVisible ? 'is-visible' : ''}`}
           role="group"
           aria-label="Filter projects by category"
         >
@@ -144,16 +144,16 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
         <div ref={aboutHeadingRef} className={`scroll-reveal md:col-span-4 ${aboutHeadingVisible ? 'is-visible' : ''}`}>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#B45309] mb-3">About</p>
-          <h2 className="font-editorial text-3xl sm:text-4xl tracking-tight text-[#111827]">Clarity over clutter.</h2>
+          <h2 className="heading-2 font-editorial text-3xl sm:text-4xl tracking-tight text-[#111827]">Clarity over clutter.</h2>
         </div>
         <div ref={aboutContentRef} className={`scroll-reveal md:col-span-8 space-y-6 text-[#52525B] leading-relaxed ${aboutContentVisible ? 'is-visible' : ''}`}>
           <p className="text-base sm:text-lg text-[#111827]/90">
             I bring product design and graphic design together. I&apos;ve worked on touch-screen kiosks, internal inventory tools, and brand refreshes, always looking for ways to make things easier to understand and use.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#E5E7EB]">
-            <div><h3 className="text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">UX / UI</h3><p className="text-sm">User flows, wireframing, interactive prototypes, design systems, usability testing.</p></div>
-            <div><h3 className="text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">Visual &amp; Brand</h3><p className="text-sm">Identity systems, typography, print &amp; packaging collateral, digital campaign assets.</p></div>
-            <div><h3 className="text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">Toolkit</h3><p className="text-sm">Figma, Adobe Creative Suite, Webflow, WordPress, HTML/CSS foundations.</p></div>
+            <div><h3 className="heading-3 text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">UX / UI</h3><p className="text-sm">User flows, wireframing, interactive prototypes, design systems, usability testing.</p></div>
+            <div><h3 className="heading-3 text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">Visual &amp; Brand</h3><p className="text-sm">Identity systems, typography, print &amp; packaging collateral, digital campaign assets.</p></div>
+            <div><h3 className="heading-3 text-xs font-semibold uppercase tracking-wider text-[#111827] mb-2">Toolkit</h3><p className="text-sm">Figma, Adobe Creative Suite, Webflow, WordPress, HTML/CSS foundations.</p></div>
           </div>
           <a
             href="https://www.linkedin.com/in/khushbupatel95"
@@ -186,7 +186,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
         <div ref={contactContentRef} className={`scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 pb-12 sm:pb-14 border-b border-[#E5E7EB] ${contactContentVisible ? 'is-visible' : ''}`}>
           <div className="max-w-xl">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#B45309] mb-4">Get in touch</p>
-            <h2 className="font-editorial fluid-section-title tracking-tight text-[#111827] mb-4 sm:mb-5">Let’s work together.</h2>
+            <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827] mb-4 sm:mb-5">Let’s work together.</h2>
             <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
               Available for full-time UX/UI roles, brand refreshes, and selective freelance collaborations.
             </p>
