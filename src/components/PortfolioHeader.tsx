@@ -51,8 +51,8 @@ export default function PortfolioHeader({
   }, [mobileMenuOpen, onCloseMenu]);
 
   const navigationItems = [
-    { label: 'Capabilities', hash: '#capabilities' },
     { label: 'Projects', hash: '#work' },
+    { label: 'Capabilities', hash: '#capabilities' },
     { label: 'About', hash: '#about' },
     { label: 'Contact', hash: '#contact' },
   ];

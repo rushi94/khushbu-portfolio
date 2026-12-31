@@ -14,7 +14,7 @@ function RoutedPortfolio() {
     const currentProject = project;
     const title = currentProject
       ? `${currentProject.title} | UX/UI & Graphic Design Case Study | Khushbu Patel`
-      : 'Khushbu Patel | UX/UI & Graphic Designer in Toronto';
+      : 'Khushbu Patel | Graphic, Visual & UX/UI Designer';
     const description = currentProject
       ? `${currentProject.title}: ${currentProject.summary} Case study by Toronto-based UX/UI and graphic designer Khushbu Patel.`
       : 'Khushbu Patel is a Toronto-based UX/UI and graphic designer creating brand-aligned digital experiences for teams across the Greater Toronto Area. Explore her portfolio.';

@@ -231,18 +231,18 @@ export const PROJECTS = [
 		year: '2026',
 		role: 'Product Designer',
 		tools: 'Adobe Illustrator',
-		summary: 'A clear, color-coded map infographic showing Van der Graaf client presence across the Food Processing, Mining, and Packaging industries.',
+		summary: 'A clear, colour-coded map infographic showing Van der Graaf client presence across the Food Processing, Mining, and Packaging industries.',
 		objective: 'Clearly show where Van der Graaf (VDG) clients are located across Food Processing, Mining, and Packaging so prospective customers and partners can quickly understand VDG’s reach in each sector.',
 		challenge: 'VDG serves clients across geographically dispersed regions and three distinct industries. Showing all locations on one map without visual clutter, overlapping pins, or confusing labels—while keeping the artwork clean and scalable for print and web—was the core design challenge.',
-		solution: 'Created a clean, color-coded map infographic in Adobe Illustrator using organized vector layers and distinct markers for Food Processing, Mining, and Packaging. Balanced spacing, legends, and typographic hierarchy to keep dense regions readable across formats.',
+		solution: 'Created a clean, colour-coded map infographic in Adobe Illustrator using organized vector layers and distinct markers for Food Processing, Mining, and Packaging. Balanced spacing, legends, and typographic hierarchy to keep dense regions readable across formats.',
 		outcome: 'Delivered an easy-to-scan map infographic that communicates VDG client locations across all three industries. The scalable vector asset gives sales and marketing teams a practical visual that builds credibility by showing real-world client presence in each sector.',
-		learnings: 'Keeping the focus on client locations made the data faster to scan. High-contrast sector colors paired with a simple legend separated industries clearly, while organizing regions, markers, and labels into Illustrator layers kept edits and exports efficient.',
+		learnings: 'Keeping the focus on client locations made the data faster to scan. High-contrast sector colours paired with a simple legend separated industries clearly, while organizing regions, markers, and labels into Illustrator layers kept edits and exports efficient.',
 		detailSections: [
 			{
 				title: 'Map Design Principles',
 				points: [
 					'Keep the focus narrow: removing unnecessary decorative details helped visitors scan client locations faster.',
-					'Design for color clarity first: distinct, high-contrast colors and a simple legend separate Food Processing, Mining, and Packaging clients.',
+					'Design for colour clarity first: distinct, high-contrast colours and a simple legend separate Food Processing, Mining, and Packaging clients.',
 					'Structure vector layers early: organizing regions, markers, and labels in Illustrator keeps edits and exports fast and accurate.',
 				],
 			},
@@ -275,7 +275,7 @@ export const PROJECTS = [
 			</div>
 		),
 		gallery: [
-			{ label: 'Industry Color & Legend System', bg: 'from-[#F4F7F5] to-[#DCE8E2]' },
+			{ label: 'Industry Colour & Legend System', bg: 'from-[#F4F7F5] to-[#DCE8E2]' },
 			{ label: 'Scalable Illustrator Vector Artwork', bg: 'from-[#EFF3F1] to-[#D6E2DC]' },
 		],
 	},
@@ -284,7 +284,7 @@ export const PROJECTS = [
 export const CATEGORIES = ['All', 'UI/UX', 'Branding', 'Web'] as const;
 export const CONTACT_EMAIL = 'khushbu.patel95@outlook.com';
 export const HERO_INTRODUCTION =
-	'Hello! I’m Khushbu Patel, a multidisciplinary UX/UI and graphics designer creating brand-aligned digital experiences through visual storytelling. Experience across marketing, in-house, and digital teams, with a background in psychology and media studies.';
+	'Hello! I’m Khushbu Patel, a multidisciplinary UX/UI and graphic designer creating brand-aligned digital experiences through visual storytelling. Experience across marketing, in-house, and digital teams, with a background in psychology and media studies.';
 
 export const CAPABILITIES = [
 	{

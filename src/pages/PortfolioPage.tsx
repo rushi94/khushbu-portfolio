@@ -221,7 +221,7 @@ export default function PortfolioPage() {
     window.scrollTo(0, 0);
     if (focusMain) {
       window.requestAnimationFrame(() => {
-        document.getElementById('main-content')?.focus();
+        document.getElementById('main-content')?.focus({ preventScroll: true });
       });
     }
   }, []);
@@ -265,7 +265,7 @@ export default function PortfolioPage() {
         document.body.style.overflow = previousBodyOverflow;
         document.documentElement.style.overflow = previousHtmlOverflow;
         window.scrollTo(0, 0);
-        window.requestAnimationFrame(() => document.getElementById('main-content')?.focus());
+        window.requestAnimationFrame(() => document.getElementById('main-content')?.focus({ preventScroll: true }));
       }
     };
 
@@ -384,7 +384,7 @@ export default function PortfolioPage() {
           <div className="max-w-6xl hero-animate">
             <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#93315E] mb-4 sm:mb-5 inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#93315E]" aria-hidden="true" />
-              UX/UI &amp; Graphics Designer — Toronto
+              UX/UI &amp; Graphic Designer — Toronto
             </p>
             <h1
               className="heading-1 max-w-5xl text-balance font-display fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
@@ -426,11 +426,6 @@ export default function PortfolioPage() {
         </section>
 
         {/* =================================================================== */}
-        {/* 3. "WHAT I BRING TO PRODUCT TEAMS" (3-Pillar Section)               */}
-        {/* =================================================================== */}
-        <CapabilitiesSection sectionRef={capRef} isVisible={capVisible} />
-
-        {/* =================================================================== */}
         {/* 4. 2-COLUMN FILTERABLE WORK GRID WITH IMPACT METRICS                */}
         {/* =================================================================== */}
         <WorkSection
@@ -441,6 +436,8 @@ export default function PortfolioPage() {
           projects={filteredProjects}
           onOpenProject={openProject}
         />
+
+        <CapabilitiesSection sectionRef={capRef} isVisible={capVisible} />
 
         {/* =================================================================== */}
         {/* 5. ABOUT STRIP                                                      */}

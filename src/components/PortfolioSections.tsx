@@ -28,7 +28,7 @@ export function CapabilitiesSection({ sectionRef, isVisible }: RevealSectionProp
     >
       <div className="mb-10 sm:mb-12">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#52525B] mb-2">Capabilities</p>
-        <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827]">What I bring to product teams</h2>
+        <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827]">What I bring to design teams</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
         {CAPABILITIES.map((capability, index) => (
@@ -188,7 +188,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#93315E] mb-4">Get in touch</p>
             <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827] mb-4 sm:mb-5">Let’s work together.</h2>
             <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
-              Available for full-time UX/UI roles, brand refreshes, and selective freelance collaborations.
+              Open to senior visual design and product design roles, brand refreshes, and selective freelance work.
             </p>
           </div>
           <div className="flex flex-col items-start lg:items-end gap-3">
