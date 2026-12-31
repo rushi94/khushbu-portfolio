@@ -301,21 +301,39 @@ h5.heading-5 {
   }
 }
 
-a:hover .wordmark,
-a:focus-visible .wordmark {
+/* Selected by keyboard focus, by the timed play on small screens, or by hover. Hover is limited
+   to real pointers so that a tap cannot leave it stuck on. */
+a:focus-visible .wordmark,
+.wordmark.is-selected {
   letter-spacing: 0.24em;
 }
 
-a:hover .wordmark-frame,
-a:focus-visible .wordmark-frame {
+a:focus-visible .wordmark-frame,
+.is-selected .wordmark-frame {
   opacity: 1;
   scale: 1;
 }
 
-a:hover .wordmark-tag,
-a:focus-visible .wordmark-tag {
+a:focus-visible .wordmark-tag,
+.is-selected .wordmark-tag {
   opacity: 1;
   translate: 0 0;
+}
+
+@media (hover: hover) {
+  a:hover .wordmark {
+    letter-spacing: 0.24em;
+  }
+
+  a:hover .wordmark-frame {
+    opacity: 1;
+    scale: 1;
+  }
+
+  a:hover .wordmark-tag {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 /* A design-canvas grid behind About, strongest around the photo and fading out. */

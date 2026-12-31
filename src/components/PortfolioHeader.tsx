@@ -6,12 +6,14 @@ interface PortfolioHeaderProps {
   mobileMenuOpen: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
+  ready?: boolean;
 }
 
 export default function PortfolioHeader({
   mobileMenuOpen,
   onToggleMenu,
   onCloseMenu,
+  ready,
 }: PortfolioHeaderProps) {
   const [activeSection, setActiveSection] = useState<string>('');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -68,7 +70,7 @@ export default function PortfolioHeader({
             width="40"
             height="40"
           />
-          <Wordmark />
+          <Wordmark ready={ready} />
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-[#52525B]" aria-label="Primary navigation">

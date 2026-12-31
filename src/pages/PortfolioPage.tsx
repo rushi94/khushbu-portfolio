@@ -250,6 +250,8 @@ export default function PortfolioPage() {
     document.documentElement.style.overflow = 'hidden';
 
     let touchStartY = 0;
+    // Set by the swipe that opens the intro, so the rest of it does not scroll past the hero.
+    let holdSwipe = false;
 
     const updateIntroProgress = (amount: number) => {
       const revealDistance = window.innerHeight * 0.15;
@@ -277,10 +279,15 @@ export default function PortfolioPage() {
 
     const handleTouchStart = (event: TouchEvent) => {
       touchStartY = event.touches[0]?.clientY ?? 0;
+      holdSwipe = false;
     };
 
     const handleTouchMove = (event: TouchEvent) => {
-      if (introProgressRef.current >= 1) return;
+      if (introProgressRef.current >= 1) {
+        if (holdSwipe) event.preventDefault();
+        return;
+      }
+      holdSwipe = true;
       event.preventDefault();
       const touchY = event.touches[0]?.clientY ?? touchStartY;
       updateIntroProgress(touchStartY - touchY);
@@ -371,6 +378,7 @@ export default function PortfolioPage() {
       {/* 1. STICKY MINIMAL TOP NAV                                             */}
       {/* ===================================================================== */}
       <PortfolioHeader
+        ready={introHasCompleted}
         mobileMenuOpen={mobileMenuOpen}
         onToggleMenu={() => setMobileMenuOpen((previous) => !previous)}
         onCloseMenu={closeMobileMenu}
@@ -413,7 +421,7 @@ export default function PortfolioPage() {
             >
               {HERO_INTRODUCTION}
             </p>
-            <div className="flex flex-col min-[480px]:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="flex flex-col lg:flex-row items-stretch sm:items-start lg:items-center gap-8 lg:gap-12">
               <a
                 href="#work"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-[#93315E] text-white text-sm font-medium hover:bg-[#93315E]/90 hover:font-semibold transition-all duration-200"
@@ -421,6 +429,19 @@ export default function PortfolioPage() {
                 View Selected Work
                 <ArrowDownRight className="w-4 h-4" />
               </a>
+              {/* Experience shares the button's row, so it reads as part of the introduction. */}
+              <dl className="flex flex-col sm:flex-row gap-4 sm:gap-8 lg:gap-10">
+                {[
+                  { figure: '6+', label: 'Years of experience' },
+                  { figure: '20+', label: 'Graphic, interface and website projects' },
+                  { figure: 'B2B', label: 'Industries, from design to delivery' },
+                ].map(({ figure, label }) => (
+                  <div key={figure} className="flex flex-row-reverse items-center justify-end gap-3">
+                    <dt className="text-sm sm:text-[13px] leading-snug text-[#52525B] sm:max-w-36">{label}</dt>
+                    <dd className="w-16 shrink-0 sm:w-auto font-display italic text-4xl lg:text-[2.75rem] leading-none text-[#93315E]">{figure}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
