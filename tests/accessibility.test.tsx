@@ -232,7 +232,7 @@ describe('accessibility behavior', () => {
     });
   });
 
-  it('moves focus to the new modal title after advancing to the next project', async () => {
+  it('passes automated axe checks on the case-study overlay', async () => {
     const user = userEvent.setup();
     render(<AppRouter><PortfolioPage /></AppRouter>);
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -240,10 +240,20 @@ describe('accessibility behavior', () => {
     await user.click(preview);
     const modalResults = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false } } });
     expect(modalResults.violations.map(({ id, help }) => `${id}: ${help}`)).toEqual([]);
-    await user.click(screen.getByRole('button', { name: 'Next Project' }));
+    expect(screen.queryByRole('button', { name: 'Next Project' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Back to work/ })).toBeNull();
+  });
 
-    const nextTitle = await screen.findByRole('heading', { name: 'Interlink Physiotherapy', level: 2 });
-    await waitFor(() => expect(document.activeElement).toBe(nextTitle));
+  it('expands the overlay into the full case-study page', async () => {
+    const user = userEvent.setup();
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await user.click(await screen.findByRole('button', { name: 'Preview case study: Digital Kiosk' }));
+    const expand = screen.getByRole('link', { name: 'Expand to full case study: Digital Kiosk' });
+    expect(expand.getAttribute('href')).toBe('/case-studies/digital-kiosk/');
+    expect(screen.getByRole('button', { name: 'Close case study' })).toBeTruthy();
+    await user.click(expand);
+    await waitFor(() => expect(window.location.pathname).toBe('/case-studies/digital-kiosk/'));
   });
 
   it('does not expose an invalid aria-label on the hero heading', () => {

@@ -53,8 +53,6 @@ export default function PortfolioPage() {
   const modalClosingRef = useRef(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
-  const modalTitleRef = useRef<HTMLHeadingElement>(null);
-  const modalProjectIdRef = useRef<string | null>(null);
 
   const [capRef, capVisible] = useRevealOnScroll();
   const [workRef, workVisible] = useRevealOnScroll();
@@ -142,17 +140,8 @@ export default function PortfolioPage() {
     projectArtworkRectRef.current = null;
     shouldAnimateFromArtworkRef.current = false;
     modalAnimationRef.current = null;
-    modalProjectIdRef.current = null;
     projectOpenerRef.current?.focus();
   }, []);
-
-  const goToNextProject = useCallback(() => {
-    if (!selectedProject) return;
-    const currentIndex = PROJECTS.findIndex((p) => p.id === selectedProject.id);
-    const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
-    if (modalRef.current) modalRef.current.scrollTop = 0;
-    setSelectedProject(nextProject);
-  }, [selectedProject]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -160,10 +149,8 @@ export default function PortfolioPage() {
     const artworkRect = projectArtworkRectRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const focusProjectTitle = modalProjectIdRef.current !== null && modalProjectIdRef.current !== selectedProject.id;
-    modalProjectIdRef.current = selectedProject.id;
     window.requestAnimationFrame(() => {
-      (focusProjectTitle ? modalTitleRef.current : modalCloseRef.current)?.focus();
+      modalCloseRef.current?.focus();
     });
 
     if (modal && artworkRect && shouldAnimateFromArtworkRef.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -493,9 +480,7 @@ export default function PortfolioPage() {
           isClosing={isModalClosing}
           modalRef={modalRef}
           closeButtonRef={modalCloseRef}
-          titleRef={modalTitleRef}
           onClose={closeProject}
-          onNextProject={goToNextProject}
         />
       )}
       </div>

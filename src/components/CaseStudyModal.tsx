@@ -1,6 +1,7 @@
-import { useEffect, type RefObject } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { useRef, type MouseEvent, type RefObject } from 'react';
+import { X } from 'lucide-react';
 import CaseStudyMedia from './CaseStudyMedia';
+import { AppLink, useAppRouter } from '../routing/AppRouter';
 import { getFinishedGallery } from '../content/case-study-schema';
 import type { Project } from '../types/project';
 
@@ -9,9 +10,19 @@ interface CaseStudyModalProps {
   isClosing: boolean;
   modalRef: RefObject<HTMLDivElement | null>;
   closeButtonRef: RefObject<HTMLButtonElement | null>;
-  titleRef: RefObject<HTMLHeadingElement | null>;
   onClose: () => void;
-  onNextProject: () => void;
+}
+
+/** Two corner arrows that pull apart on hover, hinting at the overlay growing. */
+function ExpandIcon() {
+  const arrowClass = 'transition-transform duration-300 ease-out motion-reduce:transform-none';
+
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 overflow-visible" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9.5 2H14v4.5M14 2 9 7" className={`${arrowClass} group-hover:translate-x-0.5 group-hover:-translate-y-0.5`} />
+      <path d="M6.5 14H2V9.5M2 14l5-5" className={`${arrowClass} group-hover:-translate-x-0.5 group-hover:translate-y-0.5`} />
+    </svg>
+  );
 }
 
 export default function CaseStudyModal({
@@ -19,15 +30,39 @@ export default function CaseStudyModal({
   isClosing,
   modalRef,
   closeButtonRef,
-  titleRef,
   onClose,
-  onNextProject,
 }: CaseStudyModalProps) {
   const finishedGallery = getFinishedGallery(project.gallery);
+  const { navigate } = useAppRouter();
+  const isExpandingRef = useRef(false);
+  const casePath = `/case-studies/${project.id}/`;
 
-  useEffect(() => {
-    titleRef.current?.focus();
-  }, [project.id, titleRef]);
+  const handleExpand = async (event: MouseEvent<HTMLAnchorElement>) => {
+    // Leave new-tab and new-window clicks to the browser.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (isExpandingRef.current || isClosing) return;
+    isExpandingRef.current = true;
+
+    const modal = modalRef.current;
+    if (modal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const { top, right, bottom, left } = window.getComputedStyle(modal);
+      try {
+        await modal.animate(
+          [
+            { top, right, bottom, left },
+            { top: '0px', right: '0px', bottom: '0px', left: '0px', borderRadius: '0px' },
+          ],
+          { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+        ).finished;
+      } catch {
+        // A cancelled animation should not block navigation.
+      }
+      // The overlay was closed while it was expanding.
+      if (!modalRef.current) return;
+    }
+    navigate(casePath);
+  };
 
   return (
     <div
@@ -50,23 +85,32 @@ export default function CaseStudyModal({
           <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#93315E] truncate">
             {project.category} — {project.year}
           </span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="shrink-0 min-h-11 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#E5E7EB] bg-white text-xs font-medium text-[#111827] hover:border-[#111827] transition-colors"
-            aria-label="Close case study"
-            ref={closeButtonRef}
-          >
-            <span>Close</span>
-            <X className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <AppLink
+              to={casePath}
+              onClick={handleExpand}
+              aria-label={`Expand to full case study: ${project.title}`}
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#93315E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#7A274D]"
+            >
+              <span>Expand</span>
+              <ExpandIcon />
+            </AppLink>
+            <button
+              type="button"
+              onClick={onClose}
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#111827] transition-colors hover:border-[#111827]"
+              aria-label="Close case study"
+              ref={closeButtonRef}
+            >
+              <span>Close</span>
+              <X className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-90 motion-reduce:transform-none" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-14">
+        <div className="max-w-4xl mx-auto [&>*:last-child]:mb-0 px-4 sm:px-8 lg:px-10 py-8 sm:py-12 lg:py-14">
           <h2
             id="modal-title"
-            ref={titleRef}
-            tabIndex={-1}
             className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827] mb-3 sm:mb-4"
           >
             {project.title}
@@ -160,23 +204,6 @@ export default function CaseStudyModal({
           </div>
           )}
 
-          <div className="pt-6 sm:pt-8 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="text-sm font-medium text-[#52525B] hover:text-[#111827] transition-colors text-left sm:text-center py-2"
-            >
-              ← Back to work
-            </button>
-            <button
-              type="button"
-              onClick={onNextProject}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-[#93315E] text-white text-sm font-medium hover:bg-[#93315E]/90 transition-colors"
-            >
-              Next Project
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       </div>
     </div>
