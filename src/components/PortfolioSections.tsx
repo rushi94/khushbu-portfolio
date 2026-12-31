@@ -72,6 +72,8 @@ export function WorkSection({
 }: WorkSectionProps) {
   const [headingRef, headingVisible] = useRevealOnScroll<HTMLDivElement>();
   const [filtersRef, filtersVisible] = useRevealOnScroll<HTMLDivElement>();
+  const featured = projects.filter((project) => project.featured);
+  const tiles = projects.filter((project) => !project.featured);
 
   return (
     <section
@@ -112,15 +114,23 @@ export function WorkSection({
           })}
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-10 sm:gap-y-12">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={`${activeFilter}-${project.id}`}
-            project={project}
-            index={index}
-            onOpen={onOpenProject}
-          />
+      <div className="space-y-14 sm:space-y-20">
+        {featured.map((project) => (
+          <ProjectCard key={`${activeFilter}-${project.id}`} project={project} layout="featured" onOpen={onOpenProject} />
         ))}
+        {tiles.length > 0 && (
+          <div className={`grid grid-cols-1 gap-x-6 gap-y-10 sm:gap-y-12 ${tiles.length > 1 ? 'md:grid-cols-2' : ''} ${tiles.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+            {tiles.map((project, index) => (
+              <ProjectCard
+                key={`${activeFilter}-${project.id}`}
+                project={project}
+                index={index}
+                layout={tiles.length === 1 ? 'wide' : 'tile'}
+                onOpen={onOpenProject}
+              />
+            ))}
+          </div>
+        )}
       </div>
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         Showing {projects.length} {projects.length === 1 ? 'project' : 'projects'}{activeFilter === 'All' ? '' : ` in ${activeFilter}`}.

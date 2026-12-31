@@ -3,112 +3,8 @@ import { Gauge, Layers, Sparkles } from 'lucide-react';
 
 export const PROJECTS = [
 	{
-		id: 'digital-kiosk',
-		title: 'Digital Kiosk',
-		category: 'UI/UX',
-		year: '2024',
-		role: 'Product Designer',
-		tools: 'Figma, Photoshop, Illustrator',
-		summary: 'A high-fidelity touchscreen experience that presents product information, strengthens brand identity, and supports engaging trade show and sales presentations.',
-		objective: 'Design a visually engaging, intuitive, and scalable touchscreen interface that communicates product information, reinforces brand identity, and enhances customer engagement during trade shows and sales presentations.',
-		challenge: 'The interface needed to make product information easy to explore, remain visually consistent with the brand, and support fast-paced sales conversations while staying adaptable for future updates.',
-		solution: 'Created high-fidelity layouts with clear visual hierarchy, consistent brand colours, typography and iconography, and reusable UI components. Balanced marketing storytelling with intuitive touchscreen interactions, refining concepts with marketing and sales stakeholders.',
-		outcome: 'Delivered a polished, brand-consistent digital kiosk interface that supports product engagement at trade shows and demos, strengthens sales conversations through clear visual storytelling, and provides a scalable foundation for future updates.',
-		learnings: 'Reusable components maintained consistency across kiosk screens and reduced future design effort. The final design balanced accessibility, clarity, and brand storytelling in a real-world marketing environment.',
-		detailSections: [
-			{
-				title: 'Visual UI Focus',
-				points: [
-					'Designed high-fidelity UI layouts optimized for large touchscreen displays.',
-					'Applied brand colour systems, typography, and iconography to ensure visual consistency.',
-					'Established a clear visual hierarchy to guide users through product information.',
-					'Created reusable UI components aligned with brand standards.',
-					'Balanced marketing storytelling with usability.',
-				],
-			},
-			{
-				title: 'Accessibility & Design Considerations',
-				points: [
-					'Optimized colour contrast and typography for readability and alignment with WCAG principles.',
-					'Designed large touch targets for ease of interaction across diverse users.',
-					'Maintained consistent spacing and layout structure to reduce cognitive load.',
-				],
-			},
-			{
-				title: 'Collaboration & Process',
-				points: [
-					'Partnered with marketing and sales teams to align design with campaign messaging and product priorities.',
-					'Presented concepts to internal stakeholders and incorporated feedback through iterative design reviews.',
-					'Worked within an agile workflow, refining UI layouts as requirements and timelines evolved.',
-				],
-			},
-		],
-		artwork: () => (
-			<img
-				src="/case-studies/digital-kiosk/images/digital-kiosk-primary.webp"
-				alt="Digital kiosk product and packaging presentation"
-				className="w-full h-full object-cover object-center"
-			/>
-		),
-		gallery: [
-			{ label: 'Touch-Target Wireframe System', bg: 'from-[#F4F4F5] to-[#E4E4E7]' },
-			{ label: 'High-Contrast Accessibility States', bg: 'from-[#FEF3C7] to-[#FDE68A]' },
-		],
-	},
-	{
-		id: 'interlink-physiotherapy',
-		title: 'Interlink Physiotherapy',
-		category: 'Branding',
-		year: '2025',
-		role: 'Brand Designer',
-		tools: 'Illustrator, Photoshop',
-		summary: 'A cohesive, patient-centered healthcare brand identity designed from scratch to build trust and scale across digital and print applications.',
-		objective: 'Design a cohesive brand identity from scratch that builds trust, supports patient engagement, and scales across digital and print applications.',
-		challenge: 'As a new brand, Interlink had no visual system. The identity needed to balance clinical professionalism with a warm, human-friendly tone, scale with the business, and remain consistent across marketing, digital, and clinic materials.',
-		solution: 'Established a clear brand direction using calm, cool colours to communicate trust and care, clean typography and spacing for clarity and structure, and minimal forms with balanced layouts to feel approachable. Applied the visual system across marketing and clinic touchpoints.',
-		outcome: 'Successfully launched a cohesive healthcare brand, established recognition from day one, contributed to a 20% increase in customer awareness, and delivered a scalable system to support future expansion.',
-		learnings: 'Working with Interlink Physiotherapy to build a cohesive brand identity showed how a thoughtful visual system can communicate care, energy, and expertise while capturing the essence of a patient-centered approach to physiotherapy.',
-		detailSections: [
-			{
-				title: 'Brand Direction & Identity Highlights',
-				points: [
-					'Used calm, cool colours to communicate trust and care.',
-					'Applied clean typography and considered spacing to create clarity and structure.',
-					'Used minimal forms and balanced layouts to keep the identity approachable.',
-					'Created a credible, welcoming visual identity that is easy to recognize.',
-				],
-			},
-			{
-				title: 'Brand Applications',
-				points: [
-					'Marketing collateral and promotional materials.',
-					'Social media graphics and templates.',
-					'Clinic signage and printed materials.',
-				],
-			},
-		],
-		artwork: () => (
-			<img
-				src="/case-studies/interlink-physiotherapy/images/interlink-storefront.webp"
-				alt="Interlink Physiotherapy storefront branding mockup"
-				className="w-full h-full object-cover object-center"
-			/>
-		),
-		gallery: [
-			{ label: 'Interlink Clinic Storefront', bg: 'from-[#E0E7FF] to-[#C7D2FE]' },
-			{
-				label: 'Brand Identity & Visual System',
-				bg: 'from-[#FAFAFA] to-[#E5E7EB]',
-				media: {
-					type: 'image',
-					src: '/case-studies/interlink-physiotherapy/images/interlink-branding.webp',
-					alt: 'Interlink Physiotherapy brand identity and visual system',
-				},
-			},
-		],
-	},
-	{
 		id: 'website-migration-redesign',
+		featured: true,
 		title: 'Accessible Web Platform Migration',
 		category: 'Web',
 		year: '2026',
@@ -211,6 +107,112 @@ export const PROJECTS = [
 		],
 	},
 	{
+		id: 'digital-kiosk',
+		featured: true,
+		title: 'Digital Kiosk',
+		category: 'UI/UX',
+		year: '2024',
+		role: 'Product Designer',
+		tools: 'Figma, Photoshop, Illustrator',
+		summary: 'A high-fidelity touchscreen experience that presents product information, strengthens brand identity, and supports engaging trade show and sales presentations.',
+		objective: 'Design a visually engaging, intuitive, and scalable touchscreen interface that communicates product information, reinforces brand identity, and enhances customer engagement during trade shows and sales presentations.',
+		challenge: 'The interface needed to make product information easy to explore, remain visually consistent with the brand, and support fast-paced sales conversations while staying adaptable for future updates.',
+		solution: 'Created high-fidelity layouts with clear visual hierarchy, consistent brand colours, typography and iconography, and reusable UI components. Balanced marketing storytelling with intuitive touchscreen interactions, refining concepts with marketing and sales stakeholders.',
+		outcome: 'Delivered a polished, brand-consistent digital kiosk interface that supports product engagement at trade shows and demos, strengthens sales conversations through clear visual storytelling, and provides a scalable foundation for future updates.',
+		learnings: 'Reusable components maintained consistency across kiosk screens and reduced future design effort. The final design balanced accessibility, clarity, and brand storytelling in a real-world marketing environment.',
+		detailSections: [
+			{
+				title: 'Visual UI Focus',
+				points: [
+					'Designed high-fidelity UI layouts optimized for large touchscreen displays.',
+					'Applied brand colour systems, typography, and iconography to ensure visual consistency.',
+					'Established a clear visual hierarchy to guide users through product information.',
+					'Created reusable UI components aligned with brand standards.',
+					'Balanced marketing storytelling with usability.',
+				],
+			},
+			{
+				title: 'Accessibility & Design Considerations',
+				points: [
+					'Optimized colour contrast and typography for readability and alignment with WCAG principles.',
+					'Designed large touch targets for ease of interaction across diverse users.',
+					'Maintained consistent spacing and layout structure to reduce cognitive load.',
+				],
+			},
+			{
+				title: 'Collaboration & Process',
+				points: [
+					'Partnered with marketing and sales teams to align design with campaign messaging and product priorities.',
+					'Presented concepts to internal stakeholders and incorporated feedback through iterative design reviews.',
+					'Worked within an agile workflow, refining UI layouts as requirements and timelines evolved.',
+				],
+			},
+		],
+		artwork: () => (
+			<img
+				src="/case-studies/digital-kiosk/images/digital-kiosk-primary.webp"
+				alt="Digital kiosk product and packaging presentation"
+				className="w-full h-full bg-[#D7D7D7] object-contain object-center"
+			/>
+		),
+		gallery: [
+			{ label: 'Touch-Target Wireframe System', bg: 'from-[#F4F4F5] to-[#E4E4E7]' },
+			{ label: 'High-Contrast Accessibility States', bg: 'from-[#FEF3C7] to-[#FDE68A]' },
+		],
+	},
+	{
+		id: 'interlink-physiotherapy',
+		title: 'Interlink Physiotherapy',
+		category: 'Branding',
+		year: '2025',
+		role: 'Brand Designer',
+		tools: 'Illustrator, Photoshop',
+		summary: 'A cohesive, patient-centered healthcare brand identity designed from scratch to build trust and scale across digital and print applications.',
+		objective: 'Design a cohesive brand identity from scratch that builds trust, supports patient engagement, and scales across digital and print applications.',
+		challenge: 'As a new brand, Interlink had no visual system. The identity needed to balance clinical professionalism with a warm, human-friendly tone, scale with the business, and remain consistent across marketing, digital, and clinic materials.',
+		solution: 'Established a clear brand direction using calm, cool colours to communicate trust and care, clean typography and spacing for clarity and structure, and minimal forms with balanced layouts to feel approachable. Applied the visual system across marketing and clinic touchpoints.',
+		outcome: 'Successfully launched a cohesive healthcare brand, established recognition from day one, contributed to a 20% increase in customer awareness, and delivered a scalable system to support future expansion.',
+		learnings: 'Working with Interlink Physiotherapy to build a cohesive brand identity showed how a thoughtful visual system can communicate care, energy, and expertise while capturing the essence of a patient-centered approach to physiotherapy.',
+		detailSections: [
+			{
+				title: 'Brand Direction & Identity Highlights',
+				points: [
+					'Used calm, cool colours to communicate trust and care.',
+					'Applied clean typography and considered spacing to create clarity and structure.',
+					'Used minimal forms and balanced layouts to keep the identity approachable.',
+					'Created a credible, welcoming visual identity that is easy to recognize.',
+				],
+			},
+			{
+				title: 'Brand Applications',
+				points: [
+					'Marketing collateral and promotional materials.',
+					'Social media graphics and templates.',
+					'Clinic signage and printed materials.',
+				],
+			},
+		],
+		artwork: () => (
+			<img
+				src="/case-studies/interlink-physiotherapy/images/interlink-storefront.webp"
+				alt="Interlink Physiotherapy storefront branding mockup"
+				className="w-full h-full object-cover object-center"
+			/>
+		),
+		gallery: [
+			{ label: 'Interlink Clinic Storefront', bg: 'from-[#E0E7FF] to-[#C7D2FE]' },
+			{
+				label: 'Brand Identity & Visual System',
+				bg: 'from-[#FAFAFA] to-[#E5E7EB]',
+				media: {
+					type: 'image',
+					src: '/case-studies/interlink-physiotherapy/images/interlink-branding.webp',
+					alt: 'Interlink Physiotherapy brand identity and visual system',
+				},
+			},
+		],
+	},
+	{
 		id: 'trade-show-inventory-app',
 		title: 'Trade Show Inventory App',
 		category: 'UI/UX',
@@ -303,6 +305,7 @@ export const PROJECTS = [
 	},
 	{
 		id: 'map-infographic',
+		hiddenOnHome: true,
 		title: 'Map Infographic',
 		category: 'Branding',
 		year: '2026',
@@ -357,6 +360,8 @@ export const PROJECTS = [
 		],
 	},
 ] satisfies Project[];
+
+export const HOME_PROJECTS: Project[] = (PROJECTS as Project[]).filter((project) => !project.hiddenOnHome);
 
 export const CATEGORIES = ['All', 'UI/UX', 'Branding', 'Web'] as const;
 export const CONTACT_EMAIL = 'khushbu.patel95@outlook.com';

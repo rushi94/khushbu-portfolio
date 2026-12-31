@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { ArrowDownRight } from 'lucide-react';
 import PortfolioHeader from '../components/PortfolioHeader';
 import CaseStudyModal from '../components/CaseStudyModal';
-import { PROJECTS, CONTACT_EMAIL, HERO_INTRODUCTION } from '../data/projects';
+import { HOME_PROJECTS, CONTACT_EMAIL, HERO_INTRODUCTION } from '../data/projects';
 import type { Project } from '../types/project';
 import { CapabilitiesSection, WorkSection, AboutSection, ContactFooter } from '../components/PortfolioSections';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
@@ -42,8 +42,8 @@ export default function PortfolioPage() {
   const [aboutRef, aboutOpen] = useRevealOnScroll();
 
   const filteredProjects = useMemo(() => {
-    if (activeFilter === 'All') return PROJECTS;
-    return PROJECTS.filter((project) => project.category === activeFilter);
+    if (activeFilter === 'All') return HOME_PROJECTS;
+    return HOME_PROJECTS.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
@@ -450,7 +450,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* =================================================================== */}
-        {/* 4. 2-COLUMN FILTERABLE WORK GRID WITH IMPACT METRICS                */}
+        {/* 4. FILTERABLE WORK: FULL-WIDTH FEATURES, THEN TILES                 */}
         {/* =================================================================== */}
         <WorkSection
           sectionRef={workRef}

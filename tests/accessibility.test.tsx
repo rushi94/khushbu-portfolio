@@ -282,7 +282,8 @@ describe('accessibility behavior', () => {
   });
 
   it('hides unfinished galleries and falls back when a video fails', () => {
-    const { container, unmount } = render(<AppRouter><CaseStudyPage project={PROJECTS[0]} /></AppRouter>);
+    const kiosk = PROJECTS.find((project) => project.id === 'digital-kiosk')!;
+    const { container, unmount } = render(<AppRouter><CaseStudyPage project={kiosk} /></AppRouter>);
     expect(container.querySelector('figure')).toBeNull();
     expect(screen.queryByText('Process & Screens')).toBeNull();
     unmount();
@@ -358,6 +359,18 @@ describe('accessibility behavior', () => {
     await user.click(screen.getByRole('button', { name: 'Close case study' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(document.activeElement).toBe(quickLook);
+  });
+
+  it('leads the landing page with the two main case studies and leaves out the map', () => {
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    const titles = [...document.querySelectorAll('#work h3')].map((heading) => heading.textContent);
+    expect(titles).toEqual([
+      'Accessible Web Platform Migration',
+      'Digital Kiosk',
+      'Interlink Physiotherapy',
+      'Trade Show Inventory App',
+      'Marketing Inventory App',
+    ]);
   });
 
   it('does not expose an invalid aria-label on the hero heading', () => {
