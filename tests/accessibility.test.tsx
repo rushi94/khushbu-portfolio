@@ -264,7 +264,7 @@ describe('accessibility behavior', () => {
     render(<AppRouter><CaseStudyPage project={migration} /></AppRouter>);
     const nav = document.querySelector<HTMLElement>('nav[aria-label="Case study sections"]')!;
     const links = [...nav.querySelectorAll('a')];
-    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Brief', 'Story', 'Screens', 'Notes', 'Learnings']);
+    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Brief', 'Story', 'Screens', 'Decisions', 'Learnings']);
     for (const link of links) expect(document.querySelector(link.getAttribute('href')!)).not.toBeNull();
     // It is there from the top of the page.
     expect(nav.hasAttribute('inert')).toBe(false);
@@ -273,7 +273,7 @@ describe('accessibility behavior', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(sections);
 
     vi.spyOn(window, 'scrollY', 'get').mockReturnValue(900);
-    for (const id of ['overview', 'brief', 'story', 'screens', 'notes', 'learnings']) {
+    for (const id of ['overview', 'brief', 'story', 'screens', 'decisions', 'learnings']) {
       const top = ['overview', 'brief', 'story'].includes(id) ? 0 : 5000;
       vi.spyOn(document.getElementById(id)!, 'getBoundingClientRect').mockReturnValue({ top } as DOMRect);
     }
@@ -333,6 +333,28 @@ describe('accessibility behavior', () => {
     const quickLook = await screen.findByRole('button', { name: 'Quick look: Digital Kiosk' });
     await user.click(quickLook);
     expect(screen.getByRole('dialog')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Close case study' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(document.activeElement).toBe(quickLook);
+  });
+
+  it('keeps focus on the opener when the pop-up closes before its opening frame runs', async () => {
+    const user = userEvent.setup();
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    const quickLook = await screen.findByRole('button', { name: 'Quick look: Digital Kiosk' });
+
+    // Hold every frame back until focus returns to the opener.
+    const frames = new Map<number, FrameRequestCallback>();
+    let nextFrame = 1;
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      frames.set(nextFrame, callback);
+      return nextFrame++;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => { frames.delete(id); });
+
+    await user.click(quickLook);
+    quickLook.addEventListener('focus', () => frames.forEach((callback) => callback(0)), { once: true });
     await user.click(screen.getByRole('button', { name: 'Close case study' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(document.activeElement).toBe(quickLook);

@@ -131,27 +131,22 @@ export const PROJECTS = [
 				text: 'Consistent UI built from reusable Elementor cards and grids, WCAG 2.0 color contrast and readable type, and a custom coded Literature table with search plus Language, Type, and Industry filters.',
 			},
 		},
-		detailLabel: 'Migration notes',
-		detailDotColor: 'rose',
-		detailSections: [
+		decisionGroups: [
 			{
 				title: 'Scope, Seamless UI & WCAG 2.0',
-				points: [
-					'Prioritized four templates for launch: Homepage (banner and grid), Careers, Literature, and Trade Show Detail. Lower traffic pages moved over as is after a content cleanup so we could get off Kentico sooner.',
-					'Built WCAG 2.0 Level AA checks into every template and verified them with contrast checker tools and full keyboard walkthroughs covering focus states, skip to content navigation, and A- / 100% / A+ text scaling.',
-					'Tuned responsive logo scaling and header spacing for both desktop and mobile viewports so the brand mark stayed crisp, legible, and balanced alongside multilingual navigation and accessibility controls.',
-					'Used the same spacing, cards, and button styles across every redesigned page so switching between products, Literature downloads, Trade Shows, and Careers feels unified.',
-					'Reviewed layouts and language flows with sales, engineers, and clients across global regions so English, French, and Spanish copy and filtering worked smoothly without breaking the grid.',
+				decisions: [
+					{ title: 'Four templates first', text: 'Launched with Homepage (banner and grid), Careers, Literature, and Trade Show Detail. Lower-traffic pages moved as is after a content cleanup, so we left Kentico sooner.' },
+					{ title: 'WCAG 2.0 AA in every template', text: 'Verified with contrast checkers and full keyboard walkthroughs covering focus states, skip to content, and A- / 100% / A+ text scaling.' },
+					{ title: 'One consistent interface', text: 'Shared spacing, cards, and buttons unify products, Literature, Trade Shows, and Careers.' },
+					{ title: 'Reviewed across regions', text: 'Sales, engineers, and clients reviewed layouts and language flows, so English, French, and Spanish copy and filtering work without breaking the grid.' },
 				],
 			},
 			{
 				title: 'System, Trade Offs & Collaboration',
-				points: [
-					'Built reusable page templates in Elementor on WordPress so non technical marketing and HR staff can update banners, jobs, and trade show details (dates, venues, booth numbers) without breaking layout spacing or accessibility.',
-					'Replaced a static Literature page that had no filters or language options with a custom HTML, CSS, and JavaScript table inside WordPress, letting visitors search and filter brochures, catalogs, white papers, and manuals by Language, Type, and Industry.',
-					"Designed around Elementor's native widgets and grid structure rather than custom coded legacy layouts to keep ongoing maintenance low and editing fast.",
-					'Removed outdated content during the move instead of copying old clutter into the new site.',
-					'Worked with internal stakeholders and IT to keep Trade Show Detail pages aligned with booth materials like the Digital Kiosk.',
+				decisions: [
+					{ title: 'Custom where it counts', text: 'A coded HTML, CSS, and JavaScript table replaced the static Literature page, adding search and filters by Language, Type, and Industry.' },
+					{ title: 'Native everywhere else', text: 'Elementor widgets and grids, not custom coded layouts, keep maintenance low and editing fast.' },
+					{ title: 'Self-serve publishing', text: 'Reusable templates let marketing and HR update banners, jobs, and trade show details without breaking layout or accessibility.' },
 				],
 			},
 		],

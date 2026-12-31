@@ -33,6 +33,7 @@ export default function PortfolioPage() {
   const shouldAnimateFromArtworkRef = useRef(false);
   const modalAnimationRef = useRef<Animation | null>(null);
   const modalClosingRef = useRef(false);
+  const modalFocusFrameRef = useRef(0);
   const modalRef = useRef<HTMLDivElement>(null);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
 
@@ -89,6 +90,8 @@ export default function PortfolioPage() {
   const closeProject = useCallback(async () => {
     if (modalClosingRef.current) return;
     modalClosingRef.current = true;
+    // A late opening frame must not take focus back from the opener.
+    window.cancelAnimationFrame(modalFocusFrameRef.current);
     setIsModalClosing(true);
     const modal = modalRef.current;
     const artwork = projectArtworkRectRef.current;
@@ -131,7 +134,7 @@ export default function PortfolioPage() {
     const artworkRect = projectArtworkRectRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    window.requestAnimationFrame(() => {
+    modalFocusFrameRef.current = window.requestAnimationFrame(() => {
       modalCloseRef.current?.focus();
     });
 

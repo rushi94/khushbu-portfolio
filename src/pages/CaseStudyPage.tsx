@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import BeforeAfterNotes from '../components/BeforeAfterNotes';
 import CaseStudyMedia from '../components/CaseStudyMedia';
 import CaseStudyNav, { type CaseStudyNavItem } from '../components/CaseStudyNav';
+import KeyDecisions from '../components/KeyDecisions';
 import ProjectPager from '../components/ProjectPager';
 import { PROJECTS } from '../data/projects';
 import { getFinishedGallery } from '../content/case-study-schema';
@@ -38,6 +39,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
     { id: 'brief', label: 'Brief' },
     { id: 'story', label: 'Story' },
     ...(finishedGallery.length > 0 ? [{ id: 'screens', label: 'Screens' }] : []),
+    ...(project.decisionGroups ? [{ id: 'decisions', label: 'Decisions' }] : []),
     ...(project.detailSections ? [{ id: 'notes', label: 'Notes' }] : []),
     { id: 'learnings', label: 'Learnings' },
   ];
@@ -119,17 +121,24 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
         </section>
         )}
 
+        {project.decisionGroups && (
+          <section id="decisions" className="scroll-mt-20 border-t border-[#E5E7EB] py-10 sm:py-14">
+            <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E] mb-6 sm:mb-8">Key decisions</h2>
+            <KeyDecisions groups={project.decisionGroups} headingLevel={3} />
+          </section>
+        )}
+
         {project.detailSections && (
           <section id="notes" className="scroll-mt-20 grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
             <div>
-              <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">{project.detailLabel ?? 'Design notes'}</h2>
+              <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Design notes</h2>
             </div>
             <div className="grid gap-8 md:grid-cols-2">
               {project.detailSections.map((section) => (
                 <article key={section.title}>
                   <h3 className="heading-3 mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">{section.title}</h3>
                   <ul className="space-y-3">
-                    {section.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-relaxed text-[#52525B]"><span className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${project.detailDotColor === 'rose' ? 'bg-[#93315E]' : 'bg-[#B45309]'}`} aria-hidden="true" />{point}</li>)}
+                    {section.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-relaxed text-[#52525B]"><span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />{point}</li>)}
                   </ul>
                 </article>
               ))}

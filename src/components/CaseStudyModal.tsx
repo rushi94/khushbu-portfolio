@@ -1,6 +1,7 @@
 import { useRef, type MouseEvent, type RefObject } from 'react';
 import { X } from 'lucide-react';
 import BeforeAfterNotes from './BeforeAfterNotes';
+import KeyDecisions from './KeyDecisions';
 import CaseStudyMedia from './CaseStudyMedia';
 import { AppLink, useAppRouter } from '../routing/AppRouter';
 import { getFinishedGallery } from '../content/case-study-schema';
@@ -188,6 +189,13 @@ export default function CaseStudyModal({
           </div>
           )}
 
+          {project.decisionGroups && (
+            <div className="mb-10 space-y-5 sm:mb-14">
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Key decisions</h3>
+              <KeyDecisions groups={project.decisionGroups} headingLevel={4} />
+            </div>
+          )}
+
           {project.detailSections && (
             <div className="space-y-8 mb-10 sm:mb-14">
               {project.detailSections.map((section) => (
@@ -198,7 +206,7 @@ export default function CaseStudyModal({
                   <ul className="space-y-2 text-sm text-[#52525B] leading-relaxed">
                     {section.points.map((point) => (
                       <li key={point} className="flex gap-3">
-                        <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${project.detailDotColor === 'rose' ? 'bg-[#93315E]' : 'bg-[#B45309]'}`} aria-hidden="true" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />
                         <span>{point}</span>
                       </li>
                     ))}

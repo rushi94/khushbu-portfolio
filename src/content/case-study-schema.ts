@@ -22,6 +22,11 @@ export interface CaseStudyDetailSection {
   points: string[];
 }
 
+export interface CaseStudyDecisionGroup {
+  title: string;
+  decisions: { title: string; text: string }[];
+}
+
 export interface CaseStudyComparison {
   before: { label: string; text: string };
   after: { label: string; text: string };
@@ -35,9 +40,8 @@ export interface CaseStudyContent {
   learnings: string;
   gallery: CaseStudyGalleryItem[];
   detailSections?: CaseStudyDetailSection[];
-  /** Heading beside the detail sections. Defaults to "Design notes". */
-  detailLabel?: string;
-  detailDotColor?: 'amber' | 'rose';
+  /** Short key decisions in two groups. Use these instead of detailSections, not with them. */
+  decisionGroups?: CaseStudyDecisionGroup[];
   scope?: string;
   /** Replaces "Designed with <tools>" under "My contribution". */
   contributionNote?: string;
