@@ -4,7 +4,7 @@ Technical SEO is in place, but rankings depend on the deployed site, useful port
 
 ## Configure at deployment
 
-Set `VITE_SITE_URL` to the canonical public origin, including a trailing slash, for production builds. Use the actual HTTPS domain configured for the portfolio. The build generates a static HTML page for every project under `dist/case-studies/`, then writes canonical links and absolute social preview URLs to those pages, plus `dist/sitemap.xml` and the sitemap line in `dist/robots.txt`. Without this setting, static case-study pages are still generated, but the sitemap and absolute canonical URLs are omitted. Do not use a test or example domain in production.
+Set `VITE_SITE_URL` to the canonical public origin, including a trailing slash, for production builds. Use the actual HTTPS domain configured for the portfolio. The build writes the homepage content into `dist/index.html` so crawlers and AI tools can read it without running JavaScript. It also generates a static HTML page for every project under `dist/case-studies/`, then writes canonical links and absolute social preview URLs to those pages, plus `dist/sitemap.xml` and the sitemap line in `dist/robots.txt`. Without this setting, static case-study pages are still generated, but the sitemap and absolute canonical URLs are omitted. Do not use a test or example domain in production.
 
 ## Submit and monitor
 

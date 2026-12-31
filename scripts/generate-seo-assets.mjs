@@ -51,6 +51,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 try {
   const { PROJECTS } = await vite.ssrLoadModule('/src/data/projects.tsx');
   const { default: CaseStudyPage } = await vite.ssrLoadModule('/src/pages/CaseStudyPage.tsx');
+  const { default: PortfolioPage } = await vite.ssrLoadModule('/src/pages/PortfolioPage.tsx');
   const { StaticAppRouter } = await vite.ssrLoadModule('/src/routing/AppRouter.tsx');
   const assetFiles = await readdir(resolve(outputDirectory, 'assets'));
   const cssFiles = assetFiles.filter((file) => file.endsWith('.css'));
@@ -58,6 +59,22 @@ try {
   if (!appScript) throw new Error('Could not find the built React entry script for case-study pages.');
   const cssLinks = cssFiles.map((file) => `<link rel="stylesheet" href="/assets/${htmlEscape(file)}" />`).join('\n    ');
   const projectUrls = [];
+
+  // Put the homepage content in the HTML for crawlers and AI tools that do not run JavaScript.
+  // The host also serves this file for unknown URLs, so main.tsx replaces the markup instead of hydrating it.
+  const homeContent = renderToString(createElement(
+    StaticAppRouter,
+    { initialLocation: '/' },
+    createElement(PortfolioPage),
+  )).replace('<div inert="">', '<div>');
+  const emptyRoot = '<div id="root"></div>';
+  if (!html.includes(emptyRoot)) throw new Error('Could not find the empty root element in the built homepage.');
+  // Without JavaScript the logo intro would never open, the headline would never type and scrolled sections would stay transparent.
+  const noScriptStyles = '<noscript><style>.logo-intro{display:none}.scroll-reveal{opacity:1;transform:none}h1 .invisible{visibility:visible}</style></noscript>';
+  html = html
+    .replace('</head>', () => `  ${noScriptStyles}\n  </head>`)
+    .replace(emptyRoot, () => `<div id="root" data-prerendered="home">${homeContent}</div>`);
+  await writeFile(htmlPath, html);
 
   for (const project of PROJECTS) {
     const relativePageUrl = `/case-studies/${project.id}/`;
