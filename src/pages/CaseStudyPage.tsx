@@ -5,7 +5,7 @@ import CaseStudyMedia from '../components/CaseStudyMedia';
 import CaseStudyNav, { type CaseStudyNavItem } from '../components/CaseStudyNav';
 import KeyDecisions from '../components/KeyDecisions';
 import ProjectPager from '../components/ProjectPager';
-import { PROJECTS } from '../data/projects';
+import { HOME_PROJECTS } from '../data/projects';
 import { getFinishedGallery } from '../content/case-study-schema';
 import type { Project } from '../types/project';
 import PortfolioHeader from '../components/PortfolioHeader';
@@ -30,9 +30,11 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
   const finishedGallery = getFinishedGallery(project.gallery);
-  const projectIndex = PROJECTS.findIndex((item) => item.id === project.id);
-  const previousProject = PROJECTS[(projectIndex - 1 + PROJECTS.length) % PROJECTS.length];
-  const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
+  // Projects hidden on the landing page are skipped. On a hidden project's own page the index is -1,
+  // so its links go to the last and first visible projects.
+  const projectIndex = HOME_PROJECTS.findIndex((item) => item.id === project.id);
+  const previousProject = HOME_PROJECTS.at(projectIndex > 0 ? projectIndex - 1 : -1)!;
+  const nextProject = HOME_PROJECTS[(projectIndex + 1) % HOME_PROJECTS.length];
 
   const navItems: CaseStudyNavItem[] = [
     { id: 'overview', label: 'Overview' },

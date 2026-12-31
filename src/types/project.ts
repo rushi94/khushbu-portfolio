@@ -15,6 +15,6 @@ export interface Project extends CaseStudyContent {
   thumbnailArtwork?: () => ReactNode;
   /** Gets a full-width row on the landing page. */
   featured?: boolean;
-  /** Leaves the project off the landing page. Its case study page still works. */
+  /** Leaves the project off the landing page and out of the previous/next links. Its case study page still works. */
   hiddenOnHome?: boolean;
 }

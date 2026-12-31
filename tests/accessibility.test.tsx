@@ -373,6 +373,17 @@ describe('accessibility behavior', () => {
     ]);
   });
 
+  it('never links to the hidden map from the previous and next links', () => {
+    for (const project of PROJECTS) {
+      const { unmount } = render(<AppRouter><CaseStudyPage project={project} /></AppRouter>);
+      const links = [...screen.getByRole('navigation', { name: 'Other case studies' }).querySelectorAll('a')].map((link) => link.getAttribute('href'));
+      expect(links).toHaveLength(2);
+      expect(links).not.toContain('/case-studies/map-infographic/');
+      expect(links).not.toContain(`/case-studies/${project.id}/`);
+      unmount();
+    }
+  });
+
   it('does not expose an invalid aria-label on the hero heading', () => {
     render(<AppRouter><PortfolioPage /></AppRouter>);
     const heading = screen.getByRole('heading', { level: 1 });
