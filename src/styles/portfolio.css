@@ -317,3 +317,23 @@ a:focus-visible .wordmark-tag {
   opacity: 1;
   translate: 0 0;
 }
+
+/* A design-canvas grid behind About, strongest around the photo and fading out. */
+.about-canvas {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(147 49 94 / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(147 49 94 / 0.11) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 18% 55%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 85% at 18% 55%, #000 20%, transparent 75%);
+}

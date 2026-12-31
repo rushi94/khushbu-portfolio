@@ -137,14 +137,37 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
     <section
       id="about"
       ref={sectionRef}
-      className={`scroll-mt-20 border-t border-[#E5E7EB] bg-white transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+      className={`about-canvas scroll-mt-20 border-t border-[#E5E7EB] bg-white transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
-      <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
+      <div className="relative max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
         <div ref={aboutHeadingRef} className={`scroll-reveal md:col-span-4 ${aboutHeadingVisible ? 'is-visible' : ''}`}>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#93315E] mb-3">About</p>
           <h2 className="heading-2 font-editorial text-3xl sm:text-4xl tracking-tight text-[#111827]">Clarity over clutter.</h2>
+          <figure className="mt-8 w-full max-w-[240px] sm:max-w-[280px] -rotate-2 border border-[#E5E7EB] bg-white p-3 shadow-xl transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none">
+            <img
+              src="/assets/khushbu-patel.webp"
+              alt="Khushbu Patel"
+              width={408}
+              height={510}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto"
+            />
+            <figcaption aria-hidden="true" className="pt-5 pb-4 text-center">
+              <span className="relative inline-block border-[1.5px] border-[#93315E] px-3 py-1 font-editorial italic text-lg text-[#111827]">
+                the human layer
+                <span className="absolute -top-1 -left-1 h-[7px] w-[7px] border-[1.5px] border-[#93315E] bg-white" />
+                <span className="absolute -top-1 -right-1 h-[7px] w-[7px] border-[1.5px] border-[#93315E] bg-white" />
+                <span className="absolute -bottom-1 -left-1 h-[7px] w-[7px] border-[1.5px] border-[#93315E] bg-white" />
+                <span className="absolute -bottom-1 -right-1 h-[7px] w-[7px] border-[1.5px] border-[#93315E] bg-white" />
+                <span className="absolute left-[calc(100%-6px)] top-[calc(100%-4px)] whitespace-nowrap rounded-[2px_10px_10px_10px] bg-[#93315E] px-2 py-1 font-sans text-[11px] not-italic leading-none text-white">
+                  Khushbu
+                </span>
+              </span>
+            </figcaption>
+          </figure>
         </div>
         <div ref={aboutContentRef} className={`scroll-reveal md:col-span-8 space-y-6 text-[#52525B] leading-relaxed ${aboutContentVisible ? 'is-visible' : ''}`}>
           <p className="text-base sm:text-lg text-[#111827]/90">
