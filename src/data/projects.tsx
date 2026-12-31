@@ -114,9 +114,9 @@ export const PROJECTS = [
 		year: '2026',
 		role: 'Product Designer',
 		tools: 'Figma, WordPress (Elementor), HTML, CSS, JavaScript',
-		contributionNote: 'Figma, WordPress Elementor, HTML/CSS/JS, WCAG 2.0 Audit',
+		contributionNote: 'Figma, WordPress Elementor, HTML/CSS/JS, WCAG 2.0 Checks',
 		scope: 'Kentico to WordPress Migration, WCAG 2.0, Core Page Redesign',
-		summary: 'Migrating Van der Graaf from Kentico to WordPress while designing new, WCAG 2.0 compliant templates for core pages.',
+		summary: 'Migrating Van der Graaf from Kentico to WordPress while designing new, accessible templates for core pages, guided by WCAG 2.0. The site scored 95% in a third-party accessibility audit.',
 		objective: 'Move Van der Graaf off an outdated, inflexible Kentico site and onto WordPress. Along with the migration, redesign four key templates (Homepage banner and grid, Careers, Literature, and Trade Show Detail) with built in WCAG 2.0 accessibility across English, French, and Spanish.',
 		challenge: 'Kentico had become a bottleneck: rigid, carrying security risks, and dependent on IT for even small updates. Customers, engineers, and applicants met disconnected layouts and inconsistent accessibility, while the Literature page offered no search, filters, or language options.',
 		solution: 'I focused the redesign on four high-traffic templates and moved lower-traffic pages over largely as they were, so we could leave Kentico sooner. Reusable Elementor templates carried WCAG 2.0 checks from the start. For Literature, I designed and coded a searchable table with filters for language, type, and industry.',
@@ -128,7 +128,7 @@ export const PROJECTS = [
 			},
 			after: {
 				label: 'WordPress Block System',
-				text: 'Consistent UI built from reusable Elementor cards and grids, WCAG 2.0 color contrast and readable type, and a custom coded Literature table with search plus Language, Type, and Industry filters.',
+				text: 'Consistent UI built from reusable Elementor cards and grids, stronger color contrast and readable type, and a custom coded Literature table with search plus Language, Type, and Industry filters.',
 			},
 		},
 		decisionGroups: [
@@ -136,7 +136,7 @@ export const PROJECTS = [
 				title: 'Scope, Seamless UI & WCAG 2.0',
 				decisions: [
 					{ title: 'Four templates first', text: 'Launched with Homepage (banner and grid), Careers, Literature, and Trade Show Detail. Lower-traffic pages moved as is after a content cleanup, so we left Kentico sooner.' },
-					{ title: 'WCAG 2.0 AA in every template', text: 'Verified with contrast checkers and full keyboard walkthroughs covering focus states, skip to content, and A- / 100% / A+ text scaling.' },
+					{ title: 'WCAG 2.0 AA as the target', text: 'Every template was checked with contrast checkers and full keyboard walkthroughs covering focus states, skip to content, and A- / 100% / A+ text scaling. The site scored 95% in a third-party accessibility audit; the remaining 5% came from a brand color used across the entire website.' },
 					{ title: 'One consistent interface', text: 'Shared spacing, cards, and buttons unify products, Literature, Trade Shows, and Careers.' },
 					{ title: 'Reviewed across regions', text: 'Sales, engineers, and clients reviewed layouts and language flows, so English, French, and Spanish copy and filtering work without breaking the grid.' },
 				],
