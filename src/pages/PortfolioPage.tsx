@@ -10,6 +10,9 @@ import useRevealOnScroll from '../hooks/useRevealOnScroll';
 const HERO_HEADLINE_PREFIX = 'Designing calm, intuitive interfaces for ';
 const HERO_HEADLINE_EMPHASIS = 'real-world';
 const HERO_HEADLINE_SUFFIX = ' products.';
+const HERO_HEADLINE = `${HERO_HEADLINE_PREFIX}${HERO_HEADLINE_EMPHASIS}${HERO_HEADLINE_SUFFIX}`;
+const EMPHASIS_START = HERO_HEADLINE_PREFIX.length;
+const EMPHASIS_END = EMPHASIS_START + HERO_HEADLINE_EMPHASIS.length;
 
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -18,6 +21,7 @@ export default function PortfolioPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [introProgress, setIntroProgress] = useState(() => window.location.hash === '#work' ? 1 : 0);
+  const [typedCharacters, setTypedCharacters] = useState(0);
   const introHasCompleted = introProgress >= 1;
   const introProgressRef = useRef(0);
   const projectOpenerRef = useRef<HTMLElement | null>(null);
@@ -39,6 +43,37 @@ export default function PortfolioPage() {
     return PROJECTS.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+
+  useEffect(() => {
+    if (!introHasCompleted) {
+      setTypedCharacters(0);
+      return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTypedCharacters(HERO_HEADLINE.length);
+      return;
+    }
+
+    setTypedCharacters(0);
+    const interval = window.setInterval(() => {
+      setTypedCharacters((current) => {
+        if (current >= HERO_HEADLINE.length) {
+          window.clearInterval(interval);
+          return current;
+        }
+        return current + 1;
+      });
+    }, 42);
+
+    return () => window.clearInterval(interval);
+  }, [introHasCompleted]);
+
+  const visibleHeadline = HERO_HEADLINE.slice(0, typedCharacters);
+  const visiblePrefix = visibleHeadline.slice(0, EMPHASIS_START);
+  const visibleEmphasis = visibleHeadline.slice(EMPHASIS_START, EMPHASIS_END);
+  const visibleSuffix = visibleHeadline.slice(EMPHASIS_END);
+  const isTypingHeadline = typedCharacters < HERO_HEADLINE.length;
 
   const openProject = useCallback((project: Project, artworkElement: HTMLElement) => {
     projectOpenerRef.current = document.activeElement as HTMLElement;
@@ -356,8 +391,14 @@ export default function PortfolioPage() {
               <span className="h-2 w-2 rounded-full bg-[#93315E]" aria-hidden="true" />
               UX/UI &amp; Graphics Designer — Toronto
             </p>
-            <h1 className="max-w-3xl font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6">
-              {HERO_HEADLINE_PREFIX}<em className="italic font-normal text-[#B45309]">{HERO_HEADLINE_EMPHASIS}</em>{HERO_HEADLINE_SUFFIX}
+            <h1
+              className="max-w-3xl font-editorial fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
+            >
+              <span className="sr-only">{HERO_HEADLINE}</span>
+              <span aria-hidden="true">
+                {visiblePrefix}<em className="italic font-normal text-[#B45309]">{visibleEmphasis}</em>{visibleSuffix}
+                {isTypingHeadline && <span className="typewriter-cursor" aria-hidden="true" />}
+              </span>
             </h1>
             <p
               className="w-full text-sm sm:text-base lg:text-lg text-[#52525B] leading-relaxed mb-8 sm:mb-10"
