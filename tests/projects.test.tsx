@@ -1,5 +1,8 @@
+import { existsSync } from 'node:fs';
 import { isValidElement } from 'react';
 import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { getFinishedGallery } from '../src/content/case-study-schema';
 import { PROJECTS } from '../src/data/projects';
 
 describe('portfolio projects', () => {
@@ -28,6 +31,15 @@ describe('portfolio projects', () => {
         expect(item.label.trim()).not.toBe('');
         expect(item.bg.trim()).not.toBe('');
       }
+    }
+  });
+
+  it('only references media files that exist', () => {
+    for (const project of PROJECTS) {
+      const artwork = [project.artwork(), 'thumbnailArtwork' in project ? project.thumbnailArtwork() : null];
+      const sources = artwork.flatMap((node) => [...renderToStaticMarkup(node).matchAll(/src="([^"]+)"/g)].map((match) => match[1]));
+      sources.push(...getFinishedGallery(project.gallery).map((item) => item.media.src));
+      for (const source of sources) expect(existsSync(`public${source}`), source).toBe(true);
     }
   });
 

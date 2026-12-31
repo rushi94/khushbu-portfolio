@@ -29,3 +29,10 @@ export interface CaseStudyContent {
   gallery: CaseStudyGalleryItem[];
   detailSections?: CaseStudyDetailSection[];
 }
+
+export type FinishedGalleryItem = CaseStudyGalleryItem & { media: CaseStudyMedia };
+
+/** Gallery items stay hidden until real media has been added to them. */
+export function getFinishedGallery(gallery: CaseStudyGalleryItem[]): FinishedGalleryItem[] {
+  return gallery.filter((item): item is FinishedGalleryItem => item.media !== undefined);
+}

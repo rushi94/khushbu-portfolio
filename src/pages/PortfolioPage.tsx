@@ -11,8 +11,30 @@ const HERO_HEADLINE_PREFIX = 'Designing calm, intuitive interfaces for ';
 const HERO_HEADLINE_EMPHASIS = 'real-world';
 const HERO_HEADLINE_SUFFIX = ' products.';
 const HERO_HEADLINE = `${HERO_HEADLINE_PREFIX}${HERO_HEADLINE_EMPHASIS}${HERO_HEADLINE_SUFFIX}`;
-const EMPHASIS_START = HERO_HEADLINE_PREFIX.length;
-const EMPHASIS_END = EMPHASIS_START + HERO_HEADLINE_EMPHASIS.length;
+const HEADLINE_PARTS = [
+  { text: HERO_HEADLINE_PREFIX, start: 0, emphasized: false },
+  { text: HERO_HEADLINE_EMPHASIS, start: HERO_HEADLINE_PREFIX.length, emphasized: true },
+  { text: HERO_HEADLINE_SUFFIX, start: HERO_HEADLINE_PREFIX.length + HERO_HEADLINE_EMPHASIS.length, emphasized: false },
+];
+
+const INTRO_SEEN_KEY = 'portfolio-intro-seen';
+
+function shouldSkipIntro() {
+  if (window.location.hash.length > 1) return true;
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function rememberIntroSeen() {
+  try {
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, 'true');
+  } catch {
+    // Storage can be unavailable; the intro will simply show again.
+  }
+}
 
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -20,7 +42,7 @@ export default function PortfolioPage() {
   const [isModalClosing, setIsModalClosing] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [introProgress, setIntroProgress] = useState(() => window.location.hash === '#work' ? 1 : 0);
+  const [introProgress, setIntroProgress] = useState(() => shouldSkipIntro() ? 1 : 0);
   const [typedCharacters, setTypedCharacters] = useState(0);
   const introHasCompleted = introProgress >= 1;
   const introProgressRef = useRef(0);
@@ -43,6 +65,10 @@ export default function PortfolioPage() {
     return PROJECTS.filter((project) => project.category === activeFilter);
   }, [activeFilter]);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+
+  useEffect(() => {
+    if (introHasCompleted) rememberIntroSeen();
+  }, [introHasCompleted]);
 
   useEffect(() => {
     if (!introHasCompleted) {
@@ -69,10 +95,6 @@ export default function PortfolioPage() {
     return () => window.clearInterval(interval);
   }, [introHasCompleted]);
 
-  const visibleHeadline = HERO_HEADLINE.slice(0, typedCharacters);
-  const visiblePrefix = visibleHeadline.slice(0, EMPHASIS_START);
-  const visibleEmphasis = visibleHeadline.slice(EMPHASIS_START, EMPHASIS_END);
-  const visibleSuffix = visibleHeadline.slice(EMPHASIS_END);
   const isTypingHeadline = typedCharacters < HERO_HEADLINE.length;
 
   const openProject = useCallback((project: Project, artworkElement: HTMLElement) => {
@@ -236,9 +258,12 @@ export default function PortfolioPage() {
   }, []);
 
   useEffect(() => {
-    if (window.location.hash === '#work') {
+    if (shouldSkipIntro()) {
       introProgressRef.current = 1;
-      window.requestAnimationFrame(() => document.getElementById('work')?.scrollIntoView({ behavior: 'instant' }));
+      const sectionId = window.location.hash.slice(1);
+      if (sectionId) {
+        window.requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' }));
+      }
       return;
     }
 
@@ -335,19 +360,7 @@ export default function PortfolioPage() {
         Skip to main content
       </a>
 
-      <div inert={!introHasCompleted}>
-      {/* Fonts & Tactile Motion Keyframes */}
-      {/* Portfolio presentation styles are loaded from src/styles/portfolio.css. */}
-
-      {/* ===================================================================== */}
-      {/* 1. STICKY MINIMAL TOP NAV                                             */}
-      {/* ===================================================================== */}
-      <PortfolioHeader
-        mobileMenuOpen={mobileMenuOpen}
-        onToggleMenu={() => setMobileMenuOpen((previous) => !previous)}
-        onCloseMenu={closeMobileMenu}
-      />
-
+      {/* Kept outside the inert wrapper so its button stays clickable. */}
       <div
         className="logo-intro"
         style={{
@@ -381,23 +394,49 @@ export default function PortfolioPage() {
         </button>
       </div>
 
+      <div inert={!introHasCompleted}>
+      {/* Fonts & Tactile Motion Keyframes */}
+      {/* Portfolio presentation styles are loaded from src/styles/portfolio.css. */}
+
+      {/* ===================================================================== */}
+      {/* 1. STICKY MINIMAL TOP NAV                                             */}
+      {/* ===================================================================== */}
+      <PortfolioHeader
+        mobileMenuOpen={mobileMenuOpen}
+        onToggleMenu={() => setMobileMenuOpen((previous) => !previous)}
+        onCloseMenu={closeMobileMenu}
+      />
+
       <main id="main-content" tabIndex={-1}>
         {/* =================================================================== */}
         {/* 2. REFINED EDITORIAL HERO                                           */}
         {/* =================================================================== */}
         <section className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-24 sm:pb-24 border-b border-[#E5E7EB]">
           <div className="max-w-6xl hero-animate">
-            <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#B45309] mb-4 sm:mb-5 inline-flex items-center gap-2">
+            <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#93315E] mb-4 sm:mb-5 inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#93315E]" aria-hidden="true" />
               UX/UI &amp; Graphics Designer — Toronto
             </p>
             <h1
-              className="heading-1 max-w-3xl font-display fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
+              className="heading-1 max-w-5xl text-balance font-display fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"
             >
               <span className="sr-only">{HERO_HEADLINE}</span>
               <span aria-hidden="true">
-                {visiblePrefix}<em className="italic font-normal text-[#B45309]">{visibleEmphasis}</em>{visibleSuffix}
-                {isTypingHeadline && <span className="typewriter-cursor" aria-hidden="true" />}
+                {/* Untyped text is rendered invisibly so the page does not shift while typing. */}
+                {HEADLINE_PARTS.map(({ text, start, emphasized }) => {
+                  const typedInPart = Math.min(Math.max(typedCharacters - start, 0), text.length);
+                  const hasCursor = isTypingHeadline && typedCharacters >= start && typedCharacters < start + text.length;
+                  const content = (
+                    <>
+                      {text.slice(0, typedInPart)}
+                      {hasCursor && <span className="typewriter-cursor" />}
+                      <span className="invisible">{text.slice(typedInPart)}</span>
+                    </>
+                  );
+                  return emphasized
+                    ? <em key={start} className="whitespace-nowrap italic font-normal text-[#93315E]">{content}</em>
+                    : <span key={start}>{content}</span>;
+                })}
               </span>
             </h1>
             <p

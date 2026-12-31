@@ -1,6 +1,8 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import CaseStudyMedia from '../components/CaseStudyMedia';
+import ProjectPager from '../components/ProjectPager';
 import { PROJECTS } from '../data/projects';
+import { getFinishedGallery } from '../content/case-study-schema';
 import type { Project } from '../types/project';
 import { AppLink } from '../routing/AppRouter';
 
@@ -20,6 +22,7 @@ function ProjectArtwork({ project }: { project: Project }) {
 }
 
 export default function CaseStudyPage({ project }: CaseStudyPageProps) {
+  const finishedGallery = getFinishedGallery(project.gallery);
   const projectIndex = PROJECTS.findIndex((item) => item.id === project.id);
   const previousProject = PROJECTS[(projectIndex - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
@@ -116,16 +119,18 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
           </section>
         )}
 
+        {finishedGallery.length > 0 && (
         <section className="grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
           <div>
             <h2 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {project.gallery.map((item, index) => (
-              <CaseStudyMedia key={`${project.id}-${item.label}`} projectId={project.id} slot={index + 1} label={item.label} bg={item.bg} media={item.media} />
+            {finishedGallery.map((item) => (
+              <CaseStudyMedia key={`${project.id}-${item.label}`} label={item.label} bg={item.bg} media={item.media} />
             ))}
           </div>
         </section>
+        )}
 
         <section className="grid gap-8 rounded-[1.5rem] border border-[#E5E7EB] bg-white p-6 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:p-9">
           <div>
@@ -134,16 +139,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
           <p className="max-w-3xl self-center text-sm leading-relaxed text-[#52525B]">{project.learnings}</p>
         </section>
 
-        <nav aria-label="Other case studies" className="mt-10 grid overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F4F1EA] sm:mt-14 sm:grid-cols-2">
-          <AppLink to={`/case-studies/${previousProject.id}/`} className="group flex min-h-[6.75rem] flex-col justify-between border-b border-[#E5E7EB] p-4 transition-colors hover:bg-white sm:min-h-[7.5rem] sm:border-b-0 sm:border-r sm:p-5">
-            <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#71717A]"><ArrowLeft className="h-3 w-3" />Previous project</span>
-            <span className="mt-3 block font-editorial text-lg leading-tight tracking-tight transition-colors group-hover:text-[#93315E] sm:text-xl">{previousProject.title}</span>
-          </AppLink>
-          <AppLink to={`/case-studies/${nextProject.id}/`} className="group flex min-h-[6.75rem] flex-col justify-between p-4 text-left transition-colors hover:bg-white sm:min-h-[7.5rem] sm:p-5 sm:text-right">
-            <span className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#71717A] sm:justify-end">Next project<ArrowRight className="h-3 w-3" /></span>
-            <span className="mt-3 block font-editorial text-lg leading-tight tracking-tight transition-colors group-hover:text-[#93315E] sm:text-xl">{nextProject.title}</span>
-          </AppLink>
-        </nav>
+        <ProjectPager previousProject={previousProject} nextProject={nextProject} />
 
         <footer className="mt-10 flex flex-col gap-5 border-t border-[#E5E7EB] pt-7 text-xs text-[#71717A] sm:mt-14 sm:flex-row sm:items-center sm:justify-between">
           <span>Khushbu Patel · UX/UI &amp; Graphic Designer · Toronto</span>

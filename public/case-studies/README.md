@@ -7,19 +7,12 @@ public/case-studies/<project-id>/images/
 public/case-studies/<project-id>/videos/
 ```
 
-## Simple upload names
+## Adding gallery media
 
-Add gallery images as:
+1. Put the image or video in the project's folder, using a descriptive file name.
+2. Add a `media` object pointing to it in `src/data/projects.tsx` (see `src/content/README.md` for examples).
 
-- `01.jpg`, `01.png`, `01.webp`, or `01.jpeg`
-- `02.jpg`, `02.png`, `02.webp`, or `02.jpeg`
-
-For video media:
-
-- `01.mp4` or `01.webm`
-- `02.mp4` or `02.webm`
-
-The gallery uses the slot number automatically. Replace a file using the same slot name to update it without changing component code.
+Gallery items without `media` are hidden. The existing `01.png` and `02.png` files are placeholders and are not shown on the site.
 
 ## Project IDs
 

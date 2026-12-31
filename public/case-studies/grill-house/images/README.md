@@ -1,3 +1,3 @@
 # Grill House Images
 
-Upload gallery images as `01.jpg`, `02.jpg`, or `01.png`, `02.png`. Replace by the same filename.
+Add media files here, then point to them from `src/data/projects.tsx`. See `src/content/README.md` for examples.

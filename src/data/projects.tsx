@@ -45,7 +45,7 @@ export const PROJECTS = [
 		],
 		artwork: () => (
 			<img
-				src="/case-studies/digital-kiosk/images/digital-kiosk-primary.png"
+				src="/case-studies/digital-kiosk/images/digital-kiosk-primary.webp"
 				alt="Digital kiosk product and packaging presentation"
 				className="w-full h-full object-cover object-center"
 			/>
@@ -89,7 +89,7 @@ export const PROJECTS = [
 		],
 		artwork: () => (
 			<img
-				src="/case-studies/interlink-physiotherapy/images/interlink-storefront.png"
+				src="/case-studies/interlink-physiotherapy/images/interlink-storefront.webp"
 				alt="Interlink Physiotherapy storefront branding mockup"
 				className="w-full h-full object-cover object-center"
 			/>
@@ -101,7 +101,7 @@ export const PROJECTS = [
 				bg: 'from-[#FAFAFA] to-[#E5E7EB]',
 				media: {
 					type: 'image',
-					src: '/case-studies/interlink-physiotherapy/images/interlink-branding.png',
+					src: '/case-studies/interlink-physiotherapy/images/interlink-branding.webp',
 					alt: 'Interlink Physiotherapy brand identity and visual system',
 				},
 			},
@@ -148,7 +148,7 @@ export const PROJECTS = [
 		learnings: 'High-contrast status chips and thumb-zone actions matter most when crews work in dim convention halls.',
 		artwork: () => (
 			<img
-				src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.png"
+				src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.webp"
 				alt="Trade show inventory app product interface"
 				className="w-full h-full object-cover object-center"
 			/>
@@ -156,7 +156,7 @@ export const PROJECTS = [
 		thumbnailArtwork: () => (
 			<div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#152333] via-[#24394A] to-[#111827] p-5 sm:p-7">
 				<img
-					src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.png"
+					src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.webp"
 					alt=""
 					aria-hidden="true"
 					className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl"
@@ -165,7 +165,7 @@ export const PROJECTS = [
 				<div className="absolute -bottom-14 -right-10 h-44 w-44 rounded-full bg-emerald-300/20 blur-3xl" />
 				<div className="relative h-full w-full -rotate-1 rounded-2xl border border-white/70 bg-white/95 p-2 shadow-[0_24px_55px_-22px_rgba(0,0,0,0.65)] transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-[1.02] sm:p-2.5">
 					<img
-						src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.png"
+						src="/case-studies/trade-show-inventory-app/images/trade-show-inventory-main.webp"
 						alt="Trade show inventory app interface shown in a floating preview"
 						className="h-full w-full rounded-xl object-contain"
 					/>
@@ -193,7 +193,7 @@ export const PROJECTS = [
 		artwork: () => (
 			<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F4F1EA] via-[#ECEBE4] to-[#DCE5DD] p-3 sm:p-5 lg:p-7">
 				<img
-					src="/case-studies/marketing-inventory-app/images/marketing-inventory-items.png"
+					src="/case-studies/marketing-inventory-app/images/marketing-inventory-items.webp"
 					alt="Marketing inventory items and branded promotional products"
 					className="h-full w-full rounded-xl object-contain drop-shadow-[0_18px_22px_rgba(31,41,55,0.18)]"
 				/>
@@ -211,7 +211,7 @@ export const PROJECTS = [
 				</div>
 				<div className="relative ml-auto h-[94%] w-[36%] -rotate-2 rounded-xl border border-white bg-white p-1.5 shadow-[0_18px_36px_-20px_rgba(17,24,39,0.32)] transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-[1.03] sm:p-2">
 					<img
-						src="/case-studies/marketing-inventory-app/images/marketing-inventory-items.png"
+						src="/case-studies/marketing-inventory-app/images/marketing-inventory-items.webp"
 						alt=""
 						aria-hidden="true"
 						className="h-full w-full rounded-lg bg-[#FAFAFA] object-contain object-center"

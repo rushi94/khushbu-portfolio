@@ -1,3 +1,3 @@
 # Digital Kiosk Videos
 
-Upload gallery videos as `01.mp4`, `02.mp4`, `01.webm`, or `02.webm`.
+Add media files here, then point to them from `src/data/projects.tsx`. See `src/content/README.md` for examples.

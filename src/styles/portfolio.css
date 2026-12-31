@@ -79,6 +79,7 @@ h5.heading-5 {
   width: 0.08em;
   height: 0.82em;
   margin-left: 0.08em;
+  margin-right: -0.16em;
   background: #93315e;
   vertical-align: 0.06em;
   animation: cursorBlink 0.8s step-end infinite;

@@ -91,7 +91,7 @@ export default function PortfolioHeader({
           ref={menuButtonRef}
           type="button"
           onClick={onToggleMenu}
-          className="md:hidden min-h-11 min-w-11 p-2.5 -mr-2 text-[#111827] hover:text-[#B45309] transition-colors rounded-lg"
+          className="md:hidden min-h-11 min-w-11 p-2.5 -mr-2 text-[#111827] hover:text-[#93315E] transition-colors rounded-lg"
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"

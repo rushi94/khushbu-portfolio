@@ -42,19 +42,6 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Use the accent selectively for text highlights and small emphasis. */
-[class*="text-[#B45309]"] {
-  color: var(--color-accent) !important;
-}
-
-[class*="hover:text-[#B45309"]:hover {
-  color: var(--color-accent) !important;
-}
-
-circle[stroke="#B45309"] {
-  stroke: var(--color-accent);
-}
-
 :where(a, button, [role="button"]):focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;

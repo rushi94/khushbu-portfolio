@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
 
 const rawSiteUrl = process.env.VITE_SITE_URL ?? process.env.SITE_URL;
@@ -29,8 +29,8 @@ const htmlPath = resolve(outputDirectory, 'index.html');
 let html = await readFile(htmlPath, 'utf8');
 
 const socialImageUrl = canonicalUrl
-  ? new URL('assets/portfolio-social-card.svg', canonicalUrl).href
-  : '/assets/portfolio-social-card.svg';
+  ? new URL('assets/portfolio-social-card.png', canonicalUrl).href
+  : '/assets/portfolio-social-card.png';
 if (canonicalUrl) {
   html = html
     .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?\s*>/gi, '')
@@ -62,7 +62,7 @@ try {
   for (const project of PROJECTS) {
     const relativePageUrl = `/case-studies/${project.id}/`;
     const pageUrl = canonicalUrl ? new URL(relativePageUrl.slice(1), canonicalUrl).href : relativePageUrl;
-    const pageContent = renderToStaticMarkup(createElement(
+    const pageContent = renderToString(createElement(
       StaticAppRouter,
       { initialLocation: relativePageUrl },
       createElement(CaseStudyPage, { project }),
@@ -102,7 +102,7 @@ try {
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     ${cssLinks}
     <title>${htmlEscape(title)}</title>
-    <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>
+    <script type="application/ld+json" data-route-structured-data="true">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>
   </head>
   <body>
     <div id="root" data-prerendered="case-study">${pageContent}</div>

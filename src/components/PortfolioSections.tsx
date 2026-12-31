@@ -82,13 +82,13 @@ export function WorkSection({
       }`}
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-        <div ref={headingRef} className={`scroll-reveal ${headingVisible ? 'is-visible' : ''}`}>
+        <div ref={headingRef} className={`scroll-reveal lg:shrink-0 ${headingVisible ? 'is-visible' : ''}`}>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#52525B] mb-2">Selected Case Studies</p>
           <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827]">Featured Projects</h2>
         </div>
         <div
           ref={filtersRef}
-          className={`scroll-reveal flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 no-scrollbar ${filtersVisible ? 'is-visible' : ''}`}
+          className={`scroll-reveal flex w-full lg:w-auto min-w-0 max-w-full items-center gap-2 overflow-x-auto sm:flex-wrap pb-2 sm:pb-0 no-scrollbar ${filtersVisible ? 'is-visible' : ''}`}
           role="group"
           aria-label="Filter projects by category"
         >
@@ -143,7 +143,7 @@ export function AboutSection({ sectionRef, isVisible }: RevealSectionProps) {
     >
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
         <div ref={aboutHeadingRef} className={`scroll-reveal md:col-span-4 ${aboutHeadingVisible ? 'is-visible' : ''}`}>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#B45309] mb-3">About</p>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#93315E] mb-3">About</p>
           <h2 className="heading-2 font-editorial text-3xl sm:text-4xl tracking-tight text-[#111827]">Clarity over clutter.</h2>
         </div>
         <div ref={aboutContentRef} className={`scroll-reveal md:col-span-8 space-y-6 text-[#52525B] leading-relaxed ${aboutContentVisible ? 'is-visible' : ''}`}>
@@ -185,7 +185,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div ref={contactContentRef} className={`scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 pb-12 sm:pb-14 border-b border-[#E5E7EB] ${contactContentVisible ? 'is-visible' : ''}`}>
           <div className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#B45309] mb-4">Get in touch</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#93315E] mb-4">Get in touch</p>
             <h2 className="heading-2 font-editorial fluid-section-title tracking-tight text-[#111827] mb-4 sm:mb-5">Let’s work together.</h2>
             <p className="text-sm sm:text-base text-[#52525B] leading-relaxed">
               Available for full-time UX/UI roles, brand refreshes, and selective freelance collaborations.
@@ -202,7 +202,10 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
               <span>{CONTACT_EMAIL}</span>
               {copied ? <Check className="w-3.5 h-3.5 shrink-0 text-emerald-300" /> : <Copy className="w-3.5 h-3.5 shrink-0 opacity-75 group-hover:opacity-100" />}
             </button>
-            <span className="text-xs text-[#B45309] font-medium" role="status" aria-live="polite" aria-atomic="true">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm font-medium text-[#93315E] hover:underline underline-offset-4">
+              Open in your email app
+            </a>
+            <span className="text-xs text-[#93315E] font-medium" role="status" aria-live="polite" aria-atomic="true">
               {copied ? 'Copied to clipboard' : ''}
             </span>
           </div>

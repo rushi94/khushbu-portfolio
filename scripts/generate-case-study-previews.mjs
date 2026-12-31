@@ -1,3 +1,4 @@
+import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const escapeXml = (value) =>
@@ -33,8 +34,16 @@ for (const [id, labels] of Object.entries(projects)) {
         <text x="600" y="390" text-anchor="middle" font-family="Arial" font-size="22" fill="#93315E">Replace with ${slot}.png or ${slot}.jpg</text>
       </svg>`;
 
-    await sharp(Buffer.from(svg))
-      .png()
-      .toFile(`public/case-studies/${id}/images/${slot}.png`);
+    const directory = `public/case-studies/${id}/images`;
+    const file = `${directory}/${slot}.png`;
+    const preview = await sharp(Buffer.from(svg)).png().toBuffer();
+    await mkdir(directory, { recursive: true });
+    try {
+      // "wx" refuses to replace an existing file, so real artwork is never overwritten.
+      await writeFile(file, preview, { flag: 'wx' });
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      console.log(`Skipped ${file}: it already exists.`);
+    }
   }
 }

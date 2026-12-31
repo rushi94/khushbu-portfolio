@@ -7,12 +7,14 @@ import axe from 'axe-core';
 import useRevealOnScroll from '../src/hooks/useRevealOnScroll';
 import PortfolioHeader from '../src/components/PortfolioHeader';
 import { ContactFooter, WorkSection } from '../src/components/PortfolioSections';
+import CaseStudyMedia from '../src/components/CaseStudyMedia';
 import PortfolioPage from '../src/pages/PortfolioPage';
 import CaseStudyPage from '../src/pages/CaseStudyPage';
 import { AppLink, AppRouter, useAppRouter } from '../src/routing/AppRouter';
 import { PROJECTS, CATEGORIES, CONTACT_EMAIL } from '../src/data/projects';
 
 beforeEach(() => {
+  window.sessionStorage.clear();
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     value: vi.fn().mockImplementation((query: string) => ({
@@ -183,12 +185,41 @@ describe('accessibility behavior', () => {
     const user = userEvent.setup();
     render(<AppRouter><PortfolioPage /></AppRouter>);
     const introButton = screen.getByRole('button', { name: 'Scroll to explore' });
+    // jsdom does not enforce inert, so check for it explicitly.
+    expect(introButton.closest('[inert]')).toBeNull();
     introButton.focus();
     await user.keyboard(' ');
     await waitFor(() => {
       expect(screen.getByRole('main').hasAttribute('inert')).toBe(false);
       expect(document.activeElement).toBe(screen.getByRole('main'));
     });
+  });
+
+  it('shows the intro once per session and skips it for section links', () => {
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    expect(screen.getByRole('main').closest('[inert]')).not.toBeNull();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    cleanup();
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    expect(screen.getByRole('main').closest('[inert]')).toBeNull();
+
+    cleanup();
+    window.sessionStorage.clear();
+    window.history.replaceState({}, '', '/#contact');
+    Element.prototype.scrollIntoView ??= () => undefined;
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    expect(screen.getByRole('main').closest('[inert]')).toBeNull();
+  });
+
+  it('hides unfinished galleries and falls back when a video fails', () => {
+    const { container, unmount } = render(<AppRouter><CaseStudyPage project={PROJECTS[0]} /></AppRouter>);
+    expect(container.querySelector('figure')).toBeNull();
+    expect(screen.queryByText('Process & Screens')).toBeNull();
+    unmount();
+
+    render(<CaseStudyMedia label="Demo" bg="" media={{ type: 'video', src: '/missing.mp4', alt: 'Demo video' }} />);
+    fireEvent.error(screen.getByLabelText('Demo video'));
+    expect(screen.queryByLabelText('Demo video')).toBeNull();
   });
 
   it('moves focus into the page when keyboard scrolling completes the intro', async () => {

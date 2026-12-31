@@ -33,4 +33,4 @@ For a video:
 
 Place media under `public/case-studies/<project-id>/`.
 
-The case-study layout currently uses the objective, challenge, solution, outcome, and learnings fields. Gallery media can be supplied explicitly with the `media` object; otherwise the gallery tries the documented numbered filenames automatically.
+The case-study layout currently uses the objective, challenge, solution, outcome, and learnings fields. A gallery item appears only once it has a `media` object, and the whole gallery section is hidden until at least one item has one.
