@@ -4,12 +4,12 @@ Technical SEO is in place, but rankings depend on the deployed site, useful port
 
 ## Configure at deployment
 
-Set `VITE_SITE_URL` to the canonical public origin, including a trailing slash, for production builds. Use the actual HTTPS domain configured for the portfolio. The build writes the homepage content into `dist/index.html` so crawlers and AI tools can read it without running JavaScript. It also generates a static HTML page for every project under `dist/case-studies/`, then writes canonical links and absolute social preview URLs to those pages, plus `dist/sitemap.xml` and the sitemap line in `dist/robots.txt`. Without this setting, static case-study pages are still generated, but the sitemap and absolute canonical URLs are omitted. Do not use a test or example domain in production.
+Builds use `https://lifeofkhushbudesigns.com/` as the canonical public origin. If the domain changes, set `VITE_SITE_URL` to the new HTTPS origin, including a trailing slash, or update the default in `scripts/generate-seo-assets.mjs`. The build writes the homepage content into `dist/index.html` so crawlers and AI tools can read it without running JavaScript. It also generates a static HTML page for every project under `dist/case-studies/`, then writes canonical links and absolute social preview URLs to those pages, plus `dist/sitemap.xml` and the sitemap line in `dist/robots.txt`. Projects marked `hiddenOnHome` are left out of the sitemap. Do not use a test or example domain in production.
 
 ## Submit and monitor
 
 1. Verify the production domain in Google Search Console and Bing Webmaster Tools.
-2. Submit `https://YOUR-DOMAIN/sitemap.xml` in both services.
+2. Submit `https://lifeofkhushbudesigns.com/sitemap.xml` in both services.
 3. Use URL Inspection to request indexing of the homepage after deployment and check for crawl/rendering issues.
 4. Check indexing and search query reports over time; use impressions and click-through rate to refine the page title and description.
 5. Share the live portfolio link from the existing LinkedIn profile and other professional profiles. Keep the name, role, location, and link consistent.

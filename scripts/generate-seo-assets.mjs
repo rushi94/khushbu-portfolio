@@ -4,7 +4,8 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
 
-const rawSiteUrl = process.env.VITE_SITE_URL ?? process.env.SITE_URL;
+// The live address, so every build gets a sitemap and canonical links. Set VITE_SITE_URL to override it.
+const rawSiteUrl = process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://lifeofkhushbudesigns.com/';
 let siteUrl;
 if (rawSiteUrl) {
   try {
@@ -130,7 +131,8 @@ try {
     const projectDirectory = resolve(outputDirectory, 'case-studies', project.id);
     await mkdir(projectDirectory, { recursive: true });
     await writeFile(resolve(projectDirectory, 'index.html'), page);
-    projectUrls.push(pageUrl);
+    // Projects hidden on the landing page keep their page but are not submitted to search engines.
+    if (!project.hiddenOnHome) projectUrls.push(pageUrl);
   }
 
   if (canonicalUrl) {
