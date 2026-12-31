@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import Wordmark from './Wordmark';
 
 interface PortfolioHeaderProps {
   mobileMenuOpen: boolean;
@@ -67,7 +68,7 @@ export default function PortfolioHeader({
             width="40"
             height="40"
           />
-          <span>Khushbu Patel</span>
+          <Wordmark />
         </a>
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-[#52525B]" aria-label="Primary navigation">

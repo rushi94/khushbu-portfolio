@@ -230,3 +230,90 @@ h5.heading-5 {
     display: none;
   }
 }
+
+.wordmark {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.45rem 0.15rem 0.45rem 0.45rem;
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.7rem, 3.5vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111827;
+  transition: letter-spacing 0.5s var(--ease);
+}
+
+.wordmark em {
+  font-style: normal;
+  color: #93315e;
+}
+
+.wordmark-frame {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #93315e;
+  opacity: 0;
+  scale: 1.1;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease) 0.1s, scale 0.35s var(--ease) 0.1s;
+}
+
+.wordmark-frame i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #93315e;
+  background: #fff;
+}
+
+.wordmark-frame i:nth-child(1) { top: -5px; left: -5px; }
+.wordmark-frame i:nth-child(2) { top: -5px; right: -5px; }
+.wordmark-frame i:nth-child(3) { bottom: -5px; left: -5px; }
+.wordmark-frame i:nth-child(4) { right: -5px; bottom: -5px; }
+
+.wordmark-tag {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: calc(100% - 4px);
+  border-radius: 2px 10px 10px 10px;
+  background: #93315e;
+  padding: 5px 8px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0;
+  translate: 18px 14px;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease) 0.25s, translate 0.45s var(--ease) 0.25s;
+}
+
+/* On narrow screens the tag tucks under the name so it cannot run off the edge. */
+@media (max-width: 480px) {
+  .wordmark-tag {
+    right: 0;
+    left: auto;
+  }
+}
+
+a:hover .wordmark,
+a:focus-visible .wordmark {
+  letter-spacing: 0.24em;
+}
+
+a:hover .wordmark-frame,
+a:focus-visible .wordmark-frame {
+  opacity: 1;
+  scale: 1;
+}
+
+a:hover .wordmark-tag,
+a:focus-visible .wordmark-tag {
+  opacity: 1;
+  translate: 0 0;
+}

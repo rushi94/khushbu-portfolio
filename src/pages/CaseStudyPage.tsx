@@ -4,6 +4,7 @@ import ProjectPager from '../components/ProjectPager';
 import { PROJECTS } from '../data/projects';
 import { getFinishedGallery } from '../content/case-study-schema';
 import type { Project } from '../types/project';
+import Wordmark from '../components/Wordmark';
 import { AppLink } from '../routing/AppRouter';
 
 interface CaseStudyPageProps {
@@ -39,7 +40,8 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
               width="36"
               height="36"
             />
-            <span className="truncate text-sm font-semibold tracking-tight">Khushbu Patel <span className="hidden font-normal text-[#71717A] sm:inline">/ {project.title}</span></span>
+            <Wordmark />
+            <span className="hidden truncate text-sm text-[#71717A] sm:inline">/ {project.title}</span>
           </AppLink>
           <AppLink to="/#work" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-medium text-[#52525B] transition-colors hover:border-[#93315E] hover:text-[#93315E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93315E]">
             <ArrowLeft className="h-3.5 w-3.5" />
