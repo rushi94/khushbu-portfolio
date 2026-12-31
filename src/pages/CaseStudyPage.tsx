@@ -25,7 +25,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FAFAFA] text-[#111827] antialiased selection:bg-[#B45309]/15 selection:text-[#111827]">
+    <div className="min-h-screen w-full bg-[#FAFAFA] text-[#111827] antialiased selection:bg-[#B45309]/15 selection:text-[#111827]">
       <header className="sticky top-0 z-30 border-b border-[#E5E7EB]/80 bg-[#FAFAFA]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
           <AppLink to="/#work" className="group inline-flex min-w-0 items-center gap-3" aria-label="Back to Khushbu Patel portfolio">

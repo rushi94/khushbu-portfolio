@@ -295,7 +295,7 @@ export default function PortfolioPage() {
   }, [dismissIntro]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#111827] antialiased selection:bg-[#B45309]/15 selection:text-[#111827] overflow-x-clip">
+    <div className="min-h-screen w-full bg-[#FAFAFA] text-[#111827] antialiased selection:bg-[#B45309]/15 selection:text-[#111827]">
       <a href="#main-content" className="skip-link" onClick={(event) => { event.preventDefault(); dismissIntro(true); }}>
         Skip to main content
       </a>
@@ -364,7 +364,7 @@ export default function PortfolioPage() {
             >
               {HERO_INTRODUCTION}
             </p>
-            <div className="flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="flex flex-col min-[480px]:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#work"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-[#93315E] text-white text-sm font-medium hover:bg-[#93315E]/90 hover:font-semibold transition-all duration-200"
