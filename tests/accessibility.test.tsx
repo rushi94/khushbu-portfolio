@@ -256,6 +256,18 @@ describe('accessibility behavior', () => {
     await waitFor(() => expect(window.location.pathname).toBe('/case-studies/digital-kiosk/'));
   });
 
+  it('opens the pop-up from the Quick look button and returns focus to it', async () => {
+    const user = userEvent.setup();
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    const quickLook = await screen.findByRole('button', { name: 'Quick look: Digital Kiosk' });
+    await user.click(quickLook);
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Close case study' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(document.activeElement).toBe(quickLook);
+  });
+
   it('does not expose an invalid aria-label on the hero heading', () => {
     render(<AppRouter><PortfolioPage /></AppRouter>);
     const heading = screen.getByRole('heading', { level: 1 });

@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Eye } from 'lucide-react';
 import type { Project } from '../types/project';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
 import { AppLink } from '../routing/AppRouter';
@@ -47,7 +47,17 @@ export default function ProjectCard({ project, index, onOpen }: ProjectCardProps
         </div>
       </div>
 
-      <div className="flex justify-end mt-4 pt-3.5 border-t border-[#E5E7EB]/80">
+      <div className="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-[#E5E7EB]/80">
+        <button
+          type="button"
+          onClick={(event) => onOpen(project, event.currentTarget.closest('article')!.querySelector<HTMLElement>('.project-artwork-trigger')!)}
+          aria-haspopup="dialog"
+          aria-label={`Quick look: ${project.title}`}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white px-4 text-xs font-medium text-[#111827] transition-colors hover:border-[#93315E] hover:text-[#93315E]"
+        >
+          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+          Quick look
+        </button>
         <AppLink
           to={`/case-studies/${project.id}/`}
           aria-label={`Read full case study: ${project.title}`}
