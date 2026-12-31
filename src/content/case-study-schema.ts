@@ -12,12 +12,19 @@ export interface CaseStudyMedia {
 export interface CaseStudyGalleryItem {
   label: string;
   bg: string;
+  /** Spans both gallery columns, for images with fine detail. */
+  wide?: boolean;
   media?: CaseStudyMedia;
 }
 
 export interface CaseStudyDetailSection {
   title: string;
   points: string[];
+}
+
+export interface CaseStudyComparison {
+  before: { label: string; text: string };
+  after: { label: string; text: string };
 }
 
 export interface CaseStudyContent {
@@ -28,6 +35,14 @@ export interface CaseStudyContent {
   learnings: string;
   gallery: CaseStudyGalleryItem[];
   detailSections?: CaseStudyDetailSection[];
+  /** Heading beside the detail sections. Defaults to "Design notes". */
+  detailLabel?: string;
+  detailDotColor?: 'amber' | 'rose';
+  scope?: string;
+  /** Replaces "Designed with <tools>" under "My contribution". */
+  contributionNote?: string;
+  /** Shown under the Process & Screens heading, so it needs at least one finished gallery item. */
+  comparison?: CaseStudyComparison;
 }
 
 export type FinishedGalleryItem = CaseStudyGalleryItem & { media: CaseStudyMedia };

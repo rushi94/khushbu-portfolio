@@ -1,12 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type AnchorHTMLAttributes } from 'react';
 import { Menu, X } from 'lucide-react';
 import Wordmark from './Wordmark';
+import { AppLink } from '../routing/AppRouter';
 
 interface PortfolioHeaderProps {
   mobileMenuOpen: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
   ready?: boolean;
+  /** False on case-study pages, where the links lead back to the homepage. */
+  onHomepage?: boolean;
+}
+
+interface SectionLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  hash: string;
+  onHomepage: boolean;
+}
+
+function SectionLink({ hash, onHomepage, ...props }: SectionLinkProps) {
+  return onHomepage ? <a {...props} href={hash} /> : <AppLink {...props} to={`/${hash}`} />;
 }
 
 export default function PortfolioHeader({
@@ -14,6 +26,7 @@ export default function PortfolioHeader({
   onToggleMenu,
   onCloseMenu,
   ready,
+  onHomepage = true,
 }: PortfolioHeaderProps) {
   const [activeSection, setActiveSection] = useState<string>('');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -52,6 +65,9 @@ export default function PortfolioHeader({
     return () => window.removeEventListener('keydown', handleMenuEscape);
   }, [mobileMenuOpen, onCloseMenu]);
 
+  // Case studies belong to Projects.
+  const currentSection = onHomepage ? activeSection : 'work';
+
   const navigationItems = [
     { label: 'Projects', hash: '#work' },
     { label: 'Capabilities', hash: '#capabilities' },
@@ -59,34 +75,43 @@ export default function PortfolioHeader({
     { label: 'Contact', hash: '#contact' },
   ];
 
+  const brandClass = 'text-sm sm:text-base font-medium tracking-tight text-[#111827] flex items-center gap-2 shrink-0';
+  const brand = (
+    <>
+      <img
+        src="/assets/khushbu-badhiwala-logo.png"
+        alt="Khushbu Patel logo"
+        className="h-10 w-10 object-contain rounded-sm"
+        width="40"
+        height="40"
+      />
+      <Wordmark ready={ready} />
+    </>
+  );
+
   return (
     <header className="sticky top-0 z-40 w-full bg-[#FAFAFA]/90 backdrop-blur-md border-b border-[#E5E7EB]/80">
       <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="/" aria-label="Khushbu Patel home" className="text-sm sm:text-base font-medium tracking-tight text-[#111827] flex items-center gap-2 shrink-0">
-          <img
-            src="/assets/khushbu-badhiwala-logo.png"
-            alt="Khushbu Patel logo"
-            className="h-10 w-10 object-contain rounded-sm"
-            width="40"
-            height="40"
-          />
-          <Wordmark ready={ready} />
-        </a>
+        {onHomepage
+          ? <a href="/" aria-label="Khushbu Patel home" className={brandClass}>{brand}</a>
+          : <AppLink to="/" aria-label="Khushbu Patel home" className={brandClass} onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>{brand}</AppLink>}
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-[#52525B]" aria-label="Primary navigation">
           {navigationItems.map(({ label, hash }) => (
-            <a
+            <SectionLink
               key={hash}
-              href={hash}
+              onHomepage={onHomepage}
+              hash={hash}
+              aria-current={currentSection === hash.slice(1) ? 'true' : undefined}
               onClick={() => setActiveSection(hash.slice(1))}
               className={`transition-colors hover:text-[#93315E] hover:font-bold ${
-                activeSection === hash.slice(1)
+                currentSection === hash.slice(1)
                   ? 'text-[#93315E] font-bold'
                   : 'text-[#52525B] font-medium'
               }`}
             >
               {label}
-            </a>
+            </SectionLink>
           ))}
         </nav>
 
@@ -110,21 +135,23 @@ export default function PortfolioHeader({
           aria-label="Mobile navigation"
         >
           {navigationItems.map(({ label, hash }) => (
-            <a
+            <SectionLink
               key={hash}
-              href={hash}
+              onHomepage={onHomepage}
+              hash={hash}
+              aria-current={currentSection === hash.slice(1) ? 'true' : undefined}
               onClick={() => {
                 setActiveSection(hash.slice(1));
                 onCloseMenu();
               }}
               className={`block min-h-11 py-3 px-3 rounded-lg hover:text-[#93315E] hover:font-bold transition-colors ${
-                activeSection === hash.slice(1)
+                currentSection === hash.slice(1)
                   ? 'text-[#93315E] font-bold'
                   : 'text-[#52525B] font-medium'
               }`}
             >
               {label}
-            </a>
+            </SectionLink>
           ))}
         </nav>
       )}

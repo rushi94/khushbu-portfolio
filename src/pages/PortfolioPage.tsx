@@ -392,7 +392,7 @@ export default function PortfolioPage() {
           <div className="max-w-6xl hero-animate">
             <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#93315E] mb-4 sm:mb-5 inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#93315E]" aria-hidden="true" />
-              UX/UI &amp; Graphic Designer — Toronto
+              UX/UI &amp; Graphic Designer · Toronto
             </p>
             <h1
               className="heading-1 max-w-5xl text-balance font-display fluid-hero-title tracking-tight text-[#111827] mb-5 sm:mb-6"

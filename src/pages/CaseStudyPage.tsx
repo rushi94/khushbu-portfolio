@@ -1,10 +1,13 @@
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import BeforeAfterNotes from '../components/BeforeAfterNotes';
 import CaseStudyMedia from '../components/CaseStudyMedia';
+import CaseStudyNav, { type CaseStudyNavItem } from '../components/CaseStudyNav';
 import ProjectPager from '../components/ProjectPager';
 import { PROJECTS } from '../data/projects';
 import { getFinishedGallery } from '../content/case-study-schema';
 import type { Project } from '../types/project';
-import Wordmark from '../components/Wordmark';
+import PortfolioHeader from '../components/PortfolioHeader';
 import { AppLink } from '../routing/AppRouter';
 
 interface CaseStudyPageProps {
@@ -23,42 +26,39 @@ function ProjectArtwork({ project }: { project: Project }) {
 }
 
 export default function CaseStudyPage({ project }: CaseStudyPageProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
   const finishedGallery = getFinishedGallery(project.gallery);
   const projectIndex = PROJECTS.findIndex((item) => item.id === project.id);
   const previousProject = PROJECTS[(projectIndex - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
 
+  const navItems: CaseStudyNavItem[] = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'brief', label: 'Brief' },
+    { id: 'story', label: 'Story' },
+    ...(finishedGallery.length > 0 ? [{ id: 'screens', label: 'Screens' }] : []),
+    ...(project.detailSections ? [{ id: 'notes', label: 'Notes' }] : []),
+    { id: 'learnings', label: 'Learnings' },
+  ];
+
   return (
     <div className="min-h-screen w-full bg-[#FAFAFA] text-[#111827] antialiased selection:bg-[#B45309]/15 selection:text-[#111827]">
-      <header className="sticky top-0 z-30 border-b border-[#E5E7EB]/80 bg-[#FAFAFA]/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <AppLink to="/#work" className="group inline-flex min-w-0 items-center gap-3" aria-label="Back to Khushbu Patel portfolio">
-            <img
-              src="/assets/khushbu-badhiwala-logo.png"
-              alt="Khushbu Patel logo"
-              className="h-9 w-9 shrink-0 object-contain rounded-sm"
-              width="36"
-              height="36"
-            />
-            <Wordmark />
-            <span className="hidden truncate text-sm text-[#71717A] sm:inline">/ {project.title}</span>
-          </AppLink>
-          <AppLink to="/#work" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-2.5 text-xs font-medium text-[#52525B] transition-colors hover:border-[#93315E] hover:text-[#93315E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93315E]">
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Back to portfolio</span>
-            <span className="sm:hidden">Portfolio</span>
-          </AppLink>
-        </div>
-      </header>
+      <PortfolioHeader
+        onHomepage={false}
+        mobileMenuOpen={mobileMenuOpen}
+        onToggleMenu={() => setMobileMenuOpen((previous) => !previous)}
+        onCloseMenu={closeMobileMenu}
+      />
 
-      <main id="main-content" className="mx-auto max-w-7xl px-4 pb-16 pt-7 sm:px-8 sm:pb-24 sm:pt-10">
+      <main id="main-content" className="case-study-main mx-auto max-w-6xl px-4 pb-28 pt-7 sm:px-6 lg:px-8 2xl:max-w-7xl sm:pt-10 lg:pb-16">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#71717A]">
           <AppLink to="/#work" className="transition-colors hover:text-[#93315E]">Portfolio</AppLink>
           <span aria-hidden="true">/</span>
           <span className="text-[#52525B]">{project.title}</span>
         </nav>
 
-        <section className="grid items-end gap-8 pb-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 lg:pb-10">
+        <section id="overview" className="scroll-mt-40 grid items-end gap-8 pb-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12 lg:pb-10">
           <div className="max-w-4xl">
             <p className="mb-4 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#93315E] sm:text-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B45309]" />
@@ -70,13 +70,13 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
           <div className="hidden border-l border-[#E5E7EB] pl-6 pb-1 lg:block">
             <p className="text-xs font-medium uppercase tracking-wider text-[#52525B]">My contribution</p>
             <p className="mt-2 text-sm font-medium text-[#111827]">{project.role}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#71717A]">Designed with {project.tools}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#71717A]">{project.contributionNote ?? `Designed with ${project.tools}`}</p>
           </div>
         </section>
 
         <ProjectArtwork project={project} />
 
-        <section className="grid gap-8 border-b border-[#E5E7EB] py-8 sm:grid-cols-[minmax(0,1.4fr)_minmax(15rem,0.6fr)] sm:items-start sm:py-10">
+        <section id="brief" className="scroll-mt-20 grid gap-8 border-b border-[#E5E7EB] py-8 sm:grid-cols-[minmax(0,1.4fr)_minmax(15rem,0.6fr)] sm:items-start sm:py-10">
           <div>
             <h2 className="heading-3 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">The brief</h2>
             <p className="max-w-3xl text-sm leading-relaxed text-[#111827]/90 sm:text-base">{project.objective}</p>
@@ -85,10 +85,11 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
             <div><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Role</dt><dd className="mt-1.5 text-sm font-medium">{project.role}</dd></div>
             <div><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Year</dt><dd className="mt-1.5 text-sm font-medium">{project.year}</dd></div>
             <div className="col-span-2"><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Tools</dt><dd className="mt-1.5 text-sm font-medium">{project.tools}</dd></div>
+            {project.scope && <div className="col-span-2"><dt className="text-xs font-medium uppercase tracking-wider text-[#52525B]">Scope</dt><dd className="mt-1.5 text-sm font-medium">{project.scope}</dd></div>}
           </dl>
         </section>
 
-        <section className="grid gap-8 py-10 sm:grid-cols-3 sm:gap-10 sm:py-14">
+        <section id="story" className="scroll-mt-20 grid gap-8 py-10 sm:grid-cols-3 sm:gap-10 sm:py-14">
           {[
             { number: '01', title: 'Challenge', content: project.challenge },
             { number: '02', title: 'Approach', content: project.solution },
@@ -96,24 +97,39 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
           ].map((item) => (
             <article key={item.number} className="border-t border-[#D8D8DC] pt-4">
               <h2 className="heading-3 mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">
-                {item.number} <span aria-hidden="true">—</span> {item.title}
+                {item.number}. {item.title}
               </h2>
               <p className="text-sm leading-relaxed text-[#52525B]">{item.content}</p>
             </article>
           ))}
         </section>
 
+        {finishedGallery.length > 0 && (
+        <section id="screens" className="scroll-mt-20 grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
+          {/* Stays in view beside the taller gallery. */}
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h2>
+            {project.comparison && <BeforeAfterNotes comparison={project.comparison} className="mt-5 max-w-sm space-y-6" />}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {finishedGallery.map((item) => (
+              <CaseStudyMedia key={`${project.id}-${item.label}`} label={item.label} bg={item.bg} media={item.media} wide={item.wide} />
+            ))}
+          </div>
+        </section>
+        )}
+
         {project.detailSections && (
-          <section className="grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
+          <section id="notes" className="scroll-mt-20 grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
             <div>
-              <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Design notes</h2>
+              <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">{project.detailLabel ?? 'Design notes'}</h2>
             </div>
             <div className="grid gap-8 md:grid-cols-2">
               {project.detailSections.map((section) => (
                 <article key={section.title}>
                   <h3 className="heading-3 mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">{section.title}</h3>
                   <ul className="space-y-3">
-                    {section.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-relaxed text-[#52525B]"><span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />{point}</li>)}
+                    {section.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-relaxed text-[#52525B]"><span className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${project.detailDotColor === 'rose' ? 'bg-[#93315E]' : 'bg-[#B45309]'}`} aria-hidden="true" />{point}</li>)}
                   </ul>
                 </article>
               ))}
@@ -121,20 +137,7 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
           </section>
         )}
 
-        {finishedGallery.length > 0 && (
-        <section className="grid gap-8 border-t border-[#E5E7EB] py-10 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:py-14">
-          <div>
-            <h2 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h2>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {finishedGallery.map((item) => (
-              <CaseStudyMedia key={`${project.id}-${item.label}`} label={item.label} bg={item.bg} media={item.media} />
-            ))}
-          </div>
-        </section>
-        )}
-
-        <section className="grid gap-8 rounded-[1.5rem] border border-[#E5E7EB] bg-white p-6 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:p-9">
+        <section id="learnings" className="scroll-mt-28 grid gap-8 rounded-[1.5rem] border border-[#E5E7EB] bg-white p-6 sm:grid-cols-[minmax(12rem,0.65fr)_minmax(0,1.35fr)] sm:p-9">
           <div>
             <h2 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Key Learnings</h2>
           </div>
@@ -148,6 +151,9 @@ export default function CaseStudyPage({ project }: CaseStudyPageProps) {
           <AppLink to="/#work" className="group inline-flex items-center gap-2 font-medium text-[#93315E] hover:text-[#111827]">Explore all selected work <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></AppLink>
         </footer>
       </main>
+
+      {/* Remounts with each project, so it starts again from the overview. */}
+      <CaseStudyNav key={project.id} items={navItems} />
     </div>
   );
 }

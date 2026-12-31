@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent, type RefObject } from 'react';
 import { X } from 'lucide-react';
+import BeforeAfterNotes from './BeforeAfterNotes';
 import CaseStudyMedia from './CaseStudyMedia';
 import { AppLink, useAppRouter } from '../routing/AppRouter';
 import { getFinishedGallery } from '../content/case-study-schema';
@@ -83,7 +84,7 @@ export default function CaseStudyModal({
       >
         <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-8 lg:px-10 h-16 pt-[env(safe-area-inset-top)] bg-[#FAFAFA]/95 backdrop-blur border-b border-[#E5E7EB]">
           <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#93315E] truncate">
-            {project.category} — {project.year}
+            {project.category} · {project.year}
           </span>
           <div className="flex shrink-0 items-center gap-2">
             <AppLink
@@ -139,6 +140,12 @@ export default function CaseStudyModal({
               <p className="text-xs font-medium uppercase tracking-wider text-[#52525B] mb-1">Tools</p>
               <p className="text-[#111827] font-medium">{project.tools}</p>
             </div>
+            {project.scope && (
+              <div className="sm:col-span-3">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#52525B] mb-1">Scope</p>
+                <p className="text-[#111827] font-medium">{project.scope}</p>
+              </div>
+            )}
           </div>
 
           <div className="mb-8 sm:mb-10 space-y-2.5">
@@ -150,18 +157,36 @@ export default function CaseStudyModal({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-14">
             <article className="space-y-2.5">
-              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">01 — Challenge</h3>
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">01. Challenge</h3>
               <p className="text-sm text-[#52525B] leading-relaxed">{project.challenge}</p>
             </article>
             <article className="space-y-2.5">
-              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">02 — Solution</h3>
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">02. Solution</h3>
               <p className="text-sm text-[#52525B] leading-relaxed">{project.solution}</p>
             </article>
             <article className="space-y-2.5">
-              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">03 — Outcome</h3>
+              <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">03. Outcome</h3>
               <p className="text-sm text-[#52525B] leading-relaxed">{project.outcome}</p>
             </article>
           </div>
+
+          {finishedGallery.length > 0 && (
+          <div className="space-y-5 sm:space-y-6 mb-10 sm:mb-14">
+            <h3 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h3>
+            {project.comparison && <BeforeAfterNotes comparison={project.comparison} className="grid gap-5 sm:grid-cols-2 sm:gap-6" />}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              {finishedGallery.map((item) => (
+                <CaseStudyMedia
+                  key={`${project.id}-${item.label}`}
+                  label={item.label}
+                  bg={item.bg}
+                  media={item.media}
+                  wide={item.wide}
+                />
+              ))}
+            </div>
+          </div>
+          )}
 
           {project.detailSections && (
             <div className="space-y-8 mb-10 sm:mb-14">
@@ -173,7 +198,7 @@ export default function CaseStudyModal({
                   <ul className="space-y-2 text-sm text-[#52525B] leading-relaxed">
                     {section.points.map((point) => (
                       <li key={point} className="flex gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" aria-hidden="true" />
+                        <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${project.detailDotColor === 'rose' ? 'bg-[#93315E]' : 'bg-[#B45309]'}`} aria-hidden="true" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -187,22 +212,6 @@ export default function CaseStudyModal({
             <h3 className="heading-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#93315E]">Key Learnings</h3>
             <p className="text-sm text-[#52525B] leading-relaxed">{project.learnings}</p>
           </div>
-
-          {finishedGallery.length > 0 && (
-          <div className="space-y-5 sm:space-y-6 mb-10 sm:mb-14">
-            <h3 className="heading-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">Process &amp; Screens</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              {finishedGallery.map((item) => (
-                <CaseStudyMedia
-                  key={`${project.id}-${item.label}`}
-                  label={item.label}
-                  bg={item.bg}
-                  media={item.media}
-                />
-              ))}
-            </div>
-          </div>
-          )}
 
         </div>
       </div>

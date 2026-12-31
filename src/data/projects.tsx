@@ -109,28 +109,110 @@ export const PROJECTS = [
 	},
 	{
 		id: 'website-migration-redesign',
-		title: 'Website Migration & Redesign',
+		title: 'Accessible Web Platform Migration',
 		category: 'Web',
-		year: '2024',
-		role: 'Web & UX Designer',
-		tools: 'Figma, WordPress, Webflow',
-		summary: 'End-to-end architecture audit, visual redesign, and seamless platform migration for a content-heavy corporate website.',
-		objective: 'Consolidate 40+ legacy pages into a faster, maintainable design system without losing search equity.',
-		challenge: 'An outdated legacy site suffered from broken navigation, slow mobile load times, and inconsistent page templates across 40+ URLs.',
-		solution: 'Consolidated the sitemap, designed a modular component library in Figma, preserved SEO equity with redirect mapping, and launched responsive layouts.',
-		outcome: 'Improved mobile usability scores significantly, reduced bounce rates, and empowered the internal marketing team to publish pages independently.',
-		learnings: 'Auditing content hierarchy before visual polish prevents carrying legacy clutter into the new system.',
+		year: '2026',
+		role: 'Product Designer',
+		tools: 'Figma, WordPress (Elementor), HTML, CSS, JavaScript',
+		contributionNote: 'Figma, WordPress Elementor, HTML/CSS/JS, WCAG 2.0 Audit',
+		scope: 'Kentico to WordPress Migration, WCAG 2.0, Core Page Redesign',
+		summary: 'Migrating Van der Graaf from Kentico to WordPress while designing new, WCAG 2.0 compliant templates for core pages.',
+		objective: 'Move Van der Graaf off an outdated, inflexible Kentico site and onto WordPress. Along with the migration, redesign four key templates (Homepage banner and grid, Careers, Literature, and Trade Show Detail) with built in WCAG 2.0 accessibility across English, French, and Spanish.',
+		challenge: 'Kentico had become a bottleneck: rigid, carrying security risks, and dependent on IT for even small updates. Customers, engineers, and applicants met disconnected layouts and inconsistent accessibility, while the Literature page offered no search, filters, or language options.',
+		solution: 'I focused the redesign on four high-traffic templates and moved lower-traffic pages over largely as they were, so we could leave Kentico sooner. Reusable Elementor templates carried WCAG 2.0 checks from the start. For Literature, I designed and coded a searchable table with filters for language, type, and industry.',
+		outcome: 'Kentico is retired, along with its security risks. Marketing and HR now publish without waiting on IT, and visitors can find literature, trade shows, and open roles with less effort in English, French, and Spanish.',
+		comparison: {
+			before: {
+				label: 'Legacy Kentico',
+				text: 'Crowded layouts, heavy text blocks, uneven color contrast, and a static Literature page with no search, language options, or filters.',
+			},
+			after: {
+				label: 'WordPress Block System',
+				text: 'Consistent UI built from reusable Elementor cards and grids, WCAG 2.0 color contrast and readable type, and a custom coded Literature table with search plus Language, Type, and Industry filters.',
+			},
+		},
+		detailLabel: 'Migration notes',
+		detailDotColor: 'rose',
+		detailSections: [
+			{
+				title: 'Scope, Seamless UI & WCAG 2.0',
+				points: [
+					'Prioritized four templates for launch: Homepage (banner and grid), Careers, Literature, and Trade Show Detail. Lower traffic pages moved over as is after a content cleanup so we could get off Kentico sooner.',
+					'Built WCAG 2.0 Level AA checks into every template and verified them with contrast checker tools and full keyboard walkthroughs covering focus states, skip to content navigation, and A- / 100% / A+ text scaling.',
+					'Tuned responsive logo scaling and header spacing for both desktop and mobile viewports so the brand mark stayed crisp, legible, and balanced alongside multilingual navigation and accessibility controls.',
+					'Used the same spacing, cards, and button styles across every redesigned page so switching between products, Literature downloads, Trade Shows, and Careers feels unified.',
+					'Reviewed layouts and language flows with sales, engineers, and clients across global regions so English, French, and Spanish copy and filtering worked smoothly without breaking the grid.',
+				],
+			},
+			{
+				title: 'System, Trade Offs & Collaboration',
+				points: [
+					'Built reusable page templates in Elementor on WordPress so non technical marketing and HR staff can update banners, jobs, and trade show details (dates, venues, booth numbers) without breaking layout spacing or accessibility.',
+					'Replaced a static Literature page that had no filters or language options with a custom HTML, CSS, and JavaScript table inside WordPress, letting visitors search and filter brochures, catalogs, white papers, and manuals by Language, Type, and Industry.',
+					"Designed around Elementor's native widgets and grid structure rather than custom coded legacy layouts to keep ongoing maintenance low and editing fast.",
+					'Removed outdated content during the move instead of copying old clutter into the new site.',
+					'Worked with internal stakeholders and IT to keep Trade Show Detail pages aligned with booth materials like the Digital Kiosk.',
+				],
+			},
+		],
+		learnings: 'A good migration is not a copy and paste job. It is a chance to clear out old clutter, build WCAG 2.0 accessibility right into the templates, validate real workflows with global teams, and leave behind a site the business can actually update and maintain.',
 		artwork: () => (
-			<div className="w-full h-full bg-gradient-to-br from-[#F4F4F5] to-[#E4E4E7] flex items-center justify-center p-4 sm:p-6 lg:p-8">
-				<div className="w-full max-w-[245px] sm:max-w-[275px] bg-white rounded-xl shadow-[0_20px_40px_-14px_rgba(0,0,0,0.14)] border border-black/5 overflow-hidden transition-transform duration-500 ease-out group-hover:-translate-y-1">
-					<div className="h-5 sm:h-6 bg-[#FAFAFA] border-b border-[#E5E7EB] flex items-center px-3 gap-1.5"><span className="w-2 h-2 rounded-full bg-zinc-300" /><span className="w-2 h-2 rounded-full bg-zinc-300" /><span className="w-2 h-2 rounded-full bg-zinc-300" /></div>
-					<div className="p-4 space-y-3"><div className="flex justify-between items-center"><div className="h-2 w-14 bg-[#111827] rounded" /><div className="flex gap-1.5"><div className="h-1.5 w-7 bg-zinc-200 rounded" /><div className="h-1.5 w-7 bg-zinc-200 rounded" /></div></div><div className="space-y-1.5 py-1"><div className="h-4 w-4/5 bg-[#111827] rounded" /><div className="h-4 w-3/5 bg-[#B45309]/85 rounded" /></div><div className="grid grid-cols-3 gap-2"><div className="h-11 rounded-lg bg-[#F4F4F5] border border-[#E5E7EB]" /><div className="h-11 rounded-lg bg-[#FEF3C7] border border-amber-200/70" /><div className="h-11 rounded-lg bg-[#F4F4F5] border border-[#E5E7EB]" /></div></div>
-				</div>
-			</div>
+			<img
+				src="/case-studies/website-migration-redesign/images/website-migration-main.webp"
+				alt="Van der Graaf website homepage shown in a desktop browser and on a phone"
+				className="w-full h-full object-cover object-center"
+			/>
+		),
+		thumbnailArtwork: () => (
+			<img
+				src="/case-studies/website-migration-redesign/images/website-migration-card.webp"
+				alt="Van der Graaf website homepage shown in a desktop browser and on a phone"
+				className="w-full h-full object-cover object-center"
+			/>
 		),
 		gallery: [
-			{ label: 'Before/After Sitemap Architecture', bg: 'from-[#F4F4F5] to-[#E5E7EB]' },
-			{ label: 'Responsive Component Library', bg: 'from-[#E0E7FF] to-[#F3F4F6]' },
+			{
+				label: 'Literature Table & Filters',
+				bg: 'from-[#F1F0EC] to-[#DDDCD6]',
+				wide: true,
+				media: {
+					type: 'image',
+					src: '/case-studies/website-migration-redesign/images/website-migration-literature.webp',
+					alt: 'Literature table with language checkboxes, plus open Type and Industry menus for filtering documents',
+					caption: 'Literature: a custom coded table with searchable, multi-select filters for type and industry.',
+				},
+			},
+			{
+				label: 'Trade Show Detail Template',
+				bg: 'from-[#F1F0EC] to-[#DDDCD6]',
+				media: {
+					type: 'image',
+					src: '/case-studies/website-migration-redesign/images/website-migration-event.webp',
+					alt: 'Trade show page with event details, a map, a countdown, and buttons to book a meeting, save, and share',
+					caption: 'Trade Show Detail: event facts on one side, actions on the other.',
+				},
+			},
+			{
+				label: 'Careers Page',
+				bg: 'from-[#F1F0EC] to-[#DDDCD6]',
+				media: {
+					type: 'image',
+					src: '/case-studies/website-migration-redesign/images/website-migration-careers.webp',
+					alt: 'Careers page design with a Build Your Career With Van der Graaf banner and a Join Our Team button',
+					caption: 'Careers: a clear message and one primary action up front.',
+				},
+			},
+			{
+				label: 'Careers Page Modules',
+				bg: 'from-[#F1F0EC] to-[#DDDCD6]',
+				wide: true,
+				media: {
+					type: 'image',
+					src: '/case-studies/website-migration-redesign/images/website-migration-careers-modules.webp',
+					alt: 'Careers page sections showing career areas, team photos, reasons to join, and employee benefits',
+					caption: 'Careers modules: reusable cards for career areas, team culture, and benefits.',
+				},
+			},
 		],
 	},
 	{
@@ -233,7 +315,7 @@ export const PROJECTS = [
 		tools: 'Adobe Illustrator',
 		summary: 'A clear, colour-coded map infographic showing Van der Graaf client presence across the Food Processing, Mining, and Packaging industries.',
 		objective: 'Clearly show where Van der Graaf (VDG) clients are located across Food Processing, Mining, and Packaging so prospective customers and partners can quickly understand VDG’s reach in each sector.',
-		challenge: 'VDG serves clients across geographically dispersed regions and three distinct industries. Showing all locations on one map without visual clutter, overlapping pins, or confusing labels—while keeping the artwork clean and scalable for print and web—was the core design challenge.',
+		challenge: 'VDG serves clients across geographically dispersed regions and three distinct industries. The core design challenge was showing all locations on one map without visual clutter, overlapping pins, or confusing labels, while keeping the artwork clean and scalable for print and web.',
 		solution: 'Created a clean, colour-coded map infographic in Adobe Illustrator using organized vector layers and distinct markers for Food Processing, Mining, and Packaging. Balanced spacing, legends, and typographic hierarchy to keep dense regions readable across formats.',
 		outcome: 'Delivered an easy-to-scan map infographic that communicates VDG client locations across all three industries. The scalable vector asset gives sales and marketing teams a practical visual that builds credibility by showing real-world client presence in each sector.',
 		learnings: 'Keeping the focus on client locations made the data faster to scan. High-contrast sector colours paired with a simple legend separated industries clearly, while organizing regions, markers, and labels into Illustrator layers kept edits and exports efficient.',

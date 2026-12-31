@@ -5,13 +5,14 @@ interface CaseStudyMediaProps {
   label: string;
   bg: string;
   media: CaseStudyMediaContent;
+  wide?: boolean;
 }
 
-export default function CaseStudyMedia({ label, bg, media }: CaseStudyMediaProps) {
+export default function CaseStudyMedia({ label, bg, media, wide }: CaseStudyMediaProps) {
   const [hasFallback, setHasFallback] = useState(false);
 
   return (
-    <figure className="rounded-xl overflow-hidden border border-[#E5E7EB] bg-white">
+    <figure className={`rounded-xl overflow-hidden border border-[#E5E7EB] bg-white ${wide ? 'sm:col-span-2' : ''}`}>
       <div className={`aspect-[16/10] bg-gradient-to-br ${bg} flex items-center justify-center overflow-hidden`}>
         {!hasFallback && media.type === 'image' && (
           <img

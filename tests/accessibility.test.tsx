@@ -234,6 +234,8 @@ describe('accessibility behavior', () => {
     const caseStudy = await loadAt('/case-studies/digital-kiosk/');
     window.history.replaceState({}, '', '/#work');
     expect(caseStudy.shouldSkipIntro()).toBe(true);
+    window.history.replaceState({}, '', '/');
+    expect(caseStudy.shouldSkipIntro()).toBe(true);
   });
 
   it('scrolls to the top from the header name without reloading or replaying the intro', () => {
@@ -246,6 +248,37 @@ describe('accessibility behavior', () => {
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
     expect(window.location.hash).toBe('');
     expect(screen.getByRole('main').closest('[inert]')).toBeNull();
+  });
+
+  it('shows the homepage menu on case studies, with links back to the homepage sections', () => {
+    render(<AppRouter><CaseStudyPage project={PROJECTS[0]} /></AppRouter>);
+    const menu = screen.getByRole('navigation', { name: 'Primary navigation' });
+    expect([...menu.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual(['/#work', '/#capabilities', '/#about', '/#contact']);
+    expect([...menu.querySelectorAll('[aria-current]')].map((link) => link.textContent)).toEqual(['Projects']);
+    fireEvent.click(screen.getByRole('link', { name: 'Khushbu Patel home' }));
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('offers a floating case-study navigation that follows the page and lists only its sections', () => {
+    const migration = PROJECTS.find((project) => project.id === 'website-migration-redesign')!;
+    render(<AppRouter><CaseStudyPage project={migration} /></AppRouter>);
+    const nav = document.querySelector<HTMLElement>('nav[aria-label="Case study sections"]')!;
+    const links = [...nav.querySelectorAll('a')];
+    expect(links.map((link) => link.textContent)).toEqual(['Overview', 'Brief', 'Story', 'Screens', 'Notes', 'Learnings']);
+    for (const link of links) expect(document.querySelector(link.getAttribute('href')!)).not.toBeNull();
+    // It is there from the top of the page.
+    expect(nav.hasAttribute('inert')).toBe(false);
+    expect(nav.querySelector('[aria-current]')?.textContent).toBe('Overview');
+    const sections = [...document.querySelectorAll('main > section[id]')].map((section) => `#${section.id}`);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(sections);
+
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(900);
+    for (const id of ['overview', 'brief', 'story', 'screens', 'notes', 'learnings']) {
+      const top = ['overview', 'brief', 'story'].includes(id) ? 0 : 5000;
+      vi.spyOn(document.getElementById(id)!, 'getBoundingClientRect').mockReturnValue({ top } as DOMRect);
+    }
+    fireEvent.scroll(window);
+    expect(nav.querySelector('[aria-current]')?.textContent).toBe('Story');
   });
 
   it('hides unfinished galleries and falls back when a video fails', () => {

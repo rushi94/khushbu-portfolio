@@ -71,6 +71,12 @@ function RoutedPortfolio() {
 
   useEffect(() => {
     if (!match) return;
+    // A shared link such as /case-studies/x/#screens opens on that section.
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section) {
+      section.scrollIntoView({ behavior: 'instant' });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
