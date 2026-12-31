@@ -53,9 +53,9 @@ export default function Wordmark({ ready = true }: WordmarkProps) {
   useEffect(() => {
     const link = ref.current?.closest('a');
     if (!link) return;
-    const handleTap = (event: MouseEvent) => {
-      if (!matches(SMALL_OR_TOUCH) || event.metaKey || event.ctrlKey || event.shiftKey) return;
-      // Already home: scroll up instead of reloading, so the effect is not cut off.
+    const handleClick = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // Already home: scroll up instead of reloading the page.
       if (window.location.pathname === '/') {
         event.preventDefault();
         window.history.replaceState(window.history.state, '', '/');
@@ -63,8 +63,8 @@ export default function Wordmark({ ready = true }: WordmarkProps) {
       }
       play();
     };
-    link.addEventListener('click', handleTap);
-    return () => link.removeEventListener('click', handleTap);
+    link.addEventListener('click', handleClick);
+    return () => link.removeEventListener('click', handleClick);
   }, [play]);
 
   return (

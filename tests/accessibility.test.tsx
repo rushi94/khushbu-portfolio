@@ -218,6 +218,36 @@ describe('accessibility behavior', () => {
     expect(screen.getByRole('main').closest('[inert]')).toBeNull();
   });
 
+  it('replays the intro after a refresh on a homepage section, but not after one on a case study', async () => {
+    vi.stubGlobal('performance', { getEntriesByType: () => [{ type: 'reload' }] });
+    const loadAt = async (url: string) => {
+      window.history.replaceState({}, '', url);
+      vi.resetModules();
+      return import('../src/hooks/introSeen');
+    };
+
+    const home = await loadAt('/#about');
+    expect(home.shouldSkipIntro()).toBe(false);
+    home.rememberIntroSeen();
+    expect(home.shouldSkipIntro()).toBe(true);
+
+    const caseStudy = await loadAt('/case-studies/digital-kiosk/');
+    window.history.replaceState({}, '', '/#work');
+    expect(caseStudy.shouldSkipIntro()).toBe(true);
+  });
+
+  it('scrolls to the top from the header name without reloading or replaying the intro', () => {
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    window.history.replaceState({}, '', '/#about');
+    vi.mocked(window.scrollTo).mockClear();
+    // fireEvent returns false when the browser's own navigation was prevented.
+    expect(fireEvent.click(screen.getByRole('link', { name: 'Khushbu Patel home' }))).toBe(false);
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    expect(window.location.hash).toBe('');
+    expect(screen.getByRole('main').closest('[inert]')).toBeNull();
+  });
+
   it('hides unfinished galleries and falls back when a video fails', () => {
     const { container, unmount } = render(<AppRouter><CaseStudyPage project={PROJECTS[0]} /></AppRouter>);
     expect(container.querySelector('figure')).toBeNull();
