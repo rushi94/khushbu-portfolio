@@ -56,7 +56,7 @@ export const PROJECTS = [
 		),
 		thumbnailArtwork: () => (
 			<img
-				src="/case-studies/website-migration-redesign/images/website-migration-card.webp"
+				src="/case-studies/website-migration-redesign/images/website-migration-card-padded.webp"
 				alt="Van der Graaf website homepage shown in a desktop browser and on a phone"
 				className="w-full h-full object-cover object-center"
 			/>
@@ -150,9 +150,9 @@ export const PROJECTS = [
 		],
 		artwork: () => (
 			<img
-				src="/case-studies/digital-kiosk/images/digital-kiosk-primary.webp"
-				alt="Digital kiosk product and packaging presentation"
-				className="w-full h-full bg-[#D7D7D7] object-contain object-center"
+				src="/case-studies/digital-kiosk/images/digital-kiosk-cutout.webp"
+				alt="Touchscreen kiosk showing the Van der Graaf Standard Series drum motors page"
+				className="w-full h-full bg-[radial-gradient(ellipse_at_38%_28%,#F1F0EC,#E8E7E2_60%,#DDDCD6)] object-contain object-center"
 			/>
 		),
 		gallery: [

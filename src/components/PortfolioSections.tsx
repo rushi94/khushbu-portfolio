@@ -114,7 +114,7 @@ export function WorkSection({
           })}
         </div>
       </div>
-      <div className="space-y-14 sm:space-y-20">
+      <div className="space-y-8 sm:space-y-10">
         {featured.map((project) => (
           <ProjectCard key={`${activeFilter}-${project.id}`} project={project} layout="featured" onOpen={onOpenProject} />
         ))}

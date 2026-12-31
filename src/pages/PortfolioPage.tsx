@@ -450,7 +450,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* =================================================================== */}
-        {/* 4. FILTERABLE WORK: FULL-WIDTH FEATURES, THEN TILES                 */}
+        {/* 4. FILTERABLE WORK: FEATURED ROWS, THEN TILES                       */}
         {/* =================================================================== */}
         <WorkSection
           sectionRef={workRef}

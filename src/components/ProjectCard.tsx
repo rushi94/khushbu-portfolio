@@ -6,7 +6,7 @@ import { AppLink } from '../routing/AppRouter';
 interface ProjectCardProps {
   project: Project;
   index?: number;
-  /** featured: full-width artwork. wide: artwork beside the text. tile: a column in the grid. */
+  /** featured: one full-row card, text on the left and artwork flush to the right. wide: artwork beside the text. tile: a column in the grid. */
   layout?: 'featured' | 'wide' | 'tile';
   onOpen: (project: Project, artworkElement: HTMLElement) => void;
 }
@@ -14,18 +14,21 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, index = 0, layout = 'tile', onOpen }: ProjectCardProps) {
   const [cardRef, cardVisible] = useRevealOnScroll();
   const isFeatured = layout === 'featured';
-  const artwork = isFeatured ? project.artwork : project.thumbnailArtwork ?? project.artwork;
+  const artwork = project.thumbnailArtwork ?? project.artwork;
   const articleLayout = {
-    featured: '',
+    featured: 'overflow-hidden border border-[#E5E7EB] bg-white shadow-[0_8px_24px_-16px_rgba(17,24,39,0.12)] hover:shadow-[0_24px_48px_-20px_rgba(17,24,39,0.22)] sm:rounded-[1.75rem] lg:flex-row-reverse',
     wide: 'md:flex-row md:items-center md:gap-10 lg:gap-14',
     // With two columns, a leftover third tile fills its row instead of leaving a gap.
     tile: 'md:max-lg:last:odd:col-span-2 md:max-lg:last:odd:flex-row md:max-lg:last:odd:items-center md:max-lg:last:odd:gap-6',
   }[layout];
   const artworkLayout = {
-    featured: 'aspect-[16/10] md:aspect-[2/1] mb-5 sm:mb-7',
+    featured: 'aspect-[16/10] lg:w-[60%] lg:shrink-0 focus-visible:ring-inset',
     wide: 'aspect-[4/3] mb-4 sm:mb-5 md:mb-0 md:w-1/2 md:shrink-0',
     tile: 'aspect-[4/3] mb-4 sm:mb-5 md:max-lg:group-[:last-child:nth-child(odd)]:mb-0 md:max-lg:group-[:last-child:nth-child(odd)]:w-1/2 md:max-lg:group-[:last-child:nth-child(odd)]:shrink-0',
   }[layout];
+
+  // A featured card frames its artwork; the others frame the artwork itself.
+  const artworkFrame = isFeatured ? '' : 'rounded-2xl border border-[#E5E7EB] shadow-[0_8px_24px_-16px_rgba(17,24,39,0.12)] group-hover:shadow-[0_20px_40px_-18px_rgba(17,24,39,0.2)] focus-visible:ring-offset-2';
 
   return (
     <article
@@ -38,15 +41,15 @@ export default function ProjectCard({ project, index = 0, layout = 'tile', onOpe
         onClick={(event) => onOpen(project, event.currentTarget)}
         aria-haspopup="dialog"
         aria-label={`Preview case study: ${project.title}`}
-        className={`project-artwork-trigger relative w-full ${artworkLayout} rounded-2xl overflow-hidden border border-[#E5E7EB] bg-white shadow-[0_8px_24px_-16px_rgba(17,24,39,0.12)] transition-shadow duration-500 group-hover:shadow-[0_20px_40px_-18px_rgba(17,24,39,0.2)] cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#93315E] focus-visible:ring-offset-2`}
+        className={`project-artwork-trigger relative w-full ${artworkLayout} ${artworkFrame} overflow-hidden bg-white transition-shadow duration-500 cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#93315E]`}
       >
         <div className="card-zoom w-full h-full">
           {artwork()}
         </div>
       </button>
 
-      <div className={isFeatured ? 'grid gap-4 md:grid-cols-12 md:gap-x-10' : 'flex min-w-0 flex-1 flex-col'}>
-        <div className={isFeatured ? 'md:col-span-5' : ''}>
+      <div className={`flex min-w-0 flex-1 flex-col ${isFeatured ? 'p-5 sm:p-8 lg:justify-center lg:p-9 xl:p-12' : ''}`}>
+        <div>
           <p className="flex items-center gap-2 text-xs text-[#52525B]">
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#E5E7EB] bg-white">
               {project.category}
@@ -54,16 +57,16 @@ export default function ProjectCard({ project, index = 0, layout = 'tile', onOpe
             <span className="font-mono">{project.year}</span>
           </p>
           <h3 className={`heading-3 mt-2.5 tracking-tight text-[#111827] group-hover:text-[#93315E] transition-colors ${
-            isFeatured ? 'text-2xl sm:text-3xl lg:text-4xl leading-tight' : 'text-base sm:text-xl font-medium'
+            isFeatured ? 'text-2xl sm:text-3xl xl:text-4xl leading-tight' : 'text-base sm:text-xl font-medium'
           }`}>
             {project.title}
           </h3>
         </div>
-        <div className={isFeatured ? 'md:col-span-7' : 'mt-1.5 flex flex-1 flex-col'}>
-          <p className={isFeatured ? 'text-sm sm:text-base text-[#52525B] leading-relaxed' : `text-xs sm:text-sm text-[#52525B] ${layout === 'tile' ? 'line-clamp-3' : ''}`}>
+        <div className={isFeatured ? 'mt-3 lg:mt-4' : 'mt-1.5 flex flex-1 flex-col'}>
+          <p className={isFeatured ? 'text-sm lg:text-base text-[#52525B] leading-relaxed' : `text-xs sm:text-sm text-[#52525B] ${layout === 'tile' ? 'line-clamp-3' : ''}`}>
             {project.summary}
           </p>
-          <div className={`flex items-center justify-between gap-3 pt-3.5 border-t border-[#E5E7EB]/80 ${isFeatured ? 'mt-5' : 'mt-4'}`}>
+          <div className={`flex items-center justify-between gap-3 pt-3.5 border-t border-[#E5E7EB]/80 ${isFeatured ? 'mt-5 lg:mt-7' : 'mt-4'}`}>
             <button
               type="button"
               onClick={(event) => onOpen(project, event.currentTarget.closest('article')!.querySelector<HTMLElement>('.project-artwork-trigger')!)}
