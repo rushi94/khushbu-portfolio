@@ -8,13 +8,14 @@ import useRevealOnScroll from '../src/hooks/useRevealOnScroll';
 import PortfolioHeader from '../src/components/PortfolioHeader';
 import { ContactFooter, WorkSection } from '../src/components/PortfolioSections';
 import CaseStudyMedia from '../src/components/CaseStudyMedia';
+import { resetIntroSeen } from '../src/hooks/introSeen';
 import PortfolioPage from '../src/pages/PortfolioPage';
 import CaseStudyPage from '../src/pages/CaseStudyPage';
 import { AppLink, AppRouter, useAppRouter } from '../src/routing/AppRouter';
 import { PROJECTS, CATEGORIES, CONTACT_EMAIL } from '../src/data/projects';
 
 beforeEach(() => {
-  window.sessionStorage.clear();
+  resetIntroSeen();
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     value: vi.fn().mockImplementation((query: string) => ({
@@ -195,7 +196,7 @@ describe('accessibility behavior', () => {
     });
   });
 
-  it('shows the intro once per session and skips it for section links', () => {
+  it('plays the intro on each fresh visit, not on in-site returns or section links', () => {
     render(<AppRouter><PortfolioPage /></AppRouter>);
     expect(screen.getByRole('main').closest('[inert]')).not.toBeNull();
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -203,8 +204,14 @@ describe('accessibility behavior', () => {
     render(<AppRouter><PortfolioPage /></AppRouter>);
     expect(screen.getByRole('main').closest('[inert]')).toBeNull();
 
+    // A reload forgets that the intro was seen.
     cleanup();
-    window.sessionStorage.clear();
+    resetIntroSeen();
+    render(<AppRouter><PortfolioPage /></AppRouter>);
+    expect(screen.getByRole('main').closest('[inert]')).not.toBeNull();
+
+    cleanup();
+    resetIntroSeen();
     window.history.replaceState({}, '', '/#contact');
     Element.prototype.scrollIntoView ??= () => undefined;
     render(<AppRouter><PortfolioPage /></AppRouter>);

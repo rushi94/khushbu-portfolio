@@ -6,6 +6,7 @@ import { PROJECTS, CONTACT_EMAIL, HERO_INTRODUCTION } from '../data/projects';
 import type { Project } from '../types/project';
 import { CapabilitiesSection, WorkSection, AboutSection, ContactFooter } from '../components/PortfolioSections';
 import useRevealOnScroll from '../hooks/useRevealOnScroll';
+import { rememberIntroSeen, shouldSkipIntro } from '../hooks/introSeen';
 
 const HERO_HEADLINE_PREFIX = 'Designing calm, intuitive interfaces for ';
 const HERO_HEADLINE_EMPHASIS = 'real-world';
@@ -16,25 +17,6 @@ const HEADLINE_PARTS = [
   { text: HERO_HEADLINE_EMPHASIS, start: HERO_HEADLINE_PREFIX.length, emphasized: true },
   { text: HERO_HEADLINE_SUFFIX, start: HERO_HEADLINE_PREFIX.length + HERO_HEADLINE_EMPHASIS.length, emphasized: false },
 ];
-
-const INTRO_SEEN_KEY = 'portfolio-intro-seen';
-
-function shouldSkipIntro() {
-  if (window.location.hash.length > 1) return true;
-  try {
-    return window.sessionStorage.getItem(INTRO_SEEN_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
-function rememberIntroSeen() {
-  try {
-    window.sessionStorage.setItem(INTRO_SEEN_KEY, 'true');
-  } catch {
-    // Storage can be unavailable; the intro will simply show again.
-  }
-}
 
 export default function PortfolioPage() {
   const [activeFilter, setActiveFilter] = useState('All');
